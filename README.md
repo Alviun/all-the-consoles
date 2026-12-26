@@ -13,11 +13,11 @@ All the Consoles is a mod for Game Dev Tycoon with over 200 real platforms, mult
 - `all_consoles_mod` is the whole mod: code, translations and pictures. It can be a little ahead of the Workshop version.
 - `images` holds the pictures of the Workshop page.
 
-The `sounds` folder is not here, because the music is licensed for use in the mod and may not be shared as separate files. The mod works without it, only without its music and sound effects.
+The `sounds` folder is not among the files here, because the music is licensed for use in the mod and may not be shared as separate files. The zip under [Releases](https://github.com/Alviun/all-the-consoles/releases) is the complete mod with its music.
 
 ## Install without Steam
 
-1. Press **Code** and **Download ZIP**, then unpack it.
+1. Download the zip from the [latest release](https://github.com/Alviun/all-the-consoles/releases/latest) and unpack it.
 2. Copy the folder `all_consoles_mod` into the `mods` folder of the game.
 3. Start the game, turn the mod on under Mods and restart.
 
