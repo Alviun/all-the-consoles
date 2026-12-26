@@ -1,0 +1,857 @@
+/* ==========================================================================
+   ALL THE CONSOLES — Dark Mode (Darkerer)
+   Single class: .ac-dark-mode on <body> activates everything.
+
+   Design: GDT-authentic dark with warm brown palette.
+     Deep bg:       #181410   (near-black warm brown)
+     Panel bg:      #201d15   (dark parchment)
+     Card bg:       #252015   (slightly lighter card)
+     Gold border:   #7a5c12   (55 % of #FFD17B — still clearly gold)
+     Navy underline:#1b4878   (60 % of #004E8D — recognizably navy)
+     Warm border:   #5a5040   (dark warm gray)
+     Text:          #ddd5b5   (warm off-white)
+   ========================================================================== */
+
+/* ── DARK BACKGROUND (independent toggle, class ac-dark-bg) ─────────────── */
+.ac-dark-bg .mainBackgroundOverlay {
+    background-image: none !important;
+    background-color: transparent !important;
+}
+
+.ac-dark-bg #mainBackground img,
+.ac-dark-bg #mainBackground canvas {
+    /* Chromium 30 only implements the prefixed filter property, so the
+       unprefixed one alone left Dark Background doing nothing on the
+       engine the game actually ships with. Both are kept so the rule also
+       works on the modding branch's newer Chromium. */
+    -webkit-filter: brightness(0.25) saturate(0.4) !important;
+    filter: brightness(0.25) saturate(0.4) !important;
+}
+
+/* =========================================================================
+   EVERYTHING BELOW = .ac-dark-mode
+   ========================================================================= */
+
+/* ── Body — only text color, NOT background (dark-bg handles that) ───────── */
+.ac-dark-mode {
+    color: #ddd5b5 !important;
+}
+
+/* ── Main shell / non-gameplay containers ─────────────────────────────────── */
+.ac-dark-mode #introScreen,
+.ac-dark-mode #startScene,
+.ac-dark-mode #splashScreen,
+.ac-dark-mode #researchButtonContainer,
+.ac-dark-mode .dialogScreen1ContentContainer,
+.ac-dark-mode .createEngineContainer,
+.ac-dark-mode .enginePartsContainer {
+    background: #181410 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+}
+
+/* ── Splash screen orange backdrop ───────────────────────────────────────── */
+.ac-dark-mode #splashStaticBackdrop {
+    background-color: #181410 !important;
+}
+
+/* ── Main dialogs / panels / windows ─────────────────────────────────────── */
+/* GDT vanilla: #FFF9EF + 5px #FFD17B gold border                           */
+.ac-dark-mode .windowBorder,
+.ac-dark-mode .selectionOverlayContainer,
+.ac-dark-mode .staffInfoPanel,
+.ac-dark-mode .ui-dialog,
+.ac-dark-mode .featureSelectionContainer,
+.ac-dark-mode .featureSelectionPanel,
+.ac-dark-mode .featureStaffAsignPanel,
+.ac-dark-mode .tm-modal-side-panel,
+.ac-dark-mode .tm-modal-side-panel-left,
+.ac-dark-mode .tm-modal-side-panel-right {
+    background: #201d15 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: #7a5c12 !important;
+}
+
+/* ── jQuery UI widget content (dialogs, tabs content pane) ───────────────── */
+.ac-dark-mode .ui-widget-content {
+    background: #201d15 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: #7a5c12 !important;
+}
+
+
+/* ── Notification popups ─────────────────────────────────────────────────── */
+.ac-dark-mode .notificationContent,
+.ac-dark-mode .notificationHeader,
+.ac-dark-mode .notificationText,
+.ac-dark-mode .notificationContainer,
+.ac-dark-mode .notificationTextArea,
+.ac-dark-mode .notificationImageContainer {
+    background: #201d15 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: #7a5c12 !important;
+}
+
+/* ── "Card" elements (white + #A4A4A4 border in vanilla) ─────────────────── */
+.ac-dark-mode .sidebarNotificationItem {
+    background: linear-gradient(to bottom, #252015 0%, #1e1a10 100%) !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+.ac-dark-mode .sidebarNotificationItem::after {
+    background: linear-gradient(to bottom, #252015 0%, #1e1a10 100%) !important;
+}
+
+.ac-dark-mode .projectStatusCard,
+.ac-dark-mode .gameSalesCard,
+.ac-dark-mode .achievementBubble,
+.ac-dark-mode .consoleMainCard,
+.ac-dark-mode #trendContainer,
+.ac-dark-mode #cashLogContainer,
+.ac-dark-mode #gameHistoryDialog {
+    background: #252015 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+/* Game sales container — no visible border, seamless behind the sales card */
+.ac-dark-mode #gameSalesContainer {
+    background: transparent !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: transparent !important;
+}
+
+/* ── HUD status bar ───────────────────────────────────────────────────────── */
+.ac-dark-mode #statusBar,
+.ac-dark-mode #statusBarContainer,
+.ac-dark-mode .statusBarItem,
+.ac-dark-mode .statusBar {
+    background-color: #252015 !important;
+    border-color: #5a5040 !important;
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .tagStatusBarItem {
+    background: linear-gradient(to bottom, #252015 0%, #1e1a10 100%) !important;
+    background-image: linear-gradient(to bottom, #252015 0%, #1e1a10 100%) !important;
+    color: #ddd5b5 !important;
+}
+
+/* ── Window title ─────────────────────────────────────────────────────────── */
+/* Vanilla: color #252525, border-bottom-color #004E8D (distinctive navy)   */
+.ac-dark-mode .windowTitle,
+.ac-dark-mode .windowBorder .windowTitle *,
+.ac-dark-mode .featureWindowTitle,
+.ac-dark-mode .smallerWindowTitle {
+    color: #ddd5b5 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border-bottom-color: #1b4878 !important;
+}
+
+/* ── Sub-labels within cards ─────────────────────────────────────────────── */
+.ac-dark-mode .projectCardLabel,
+.ac-dark-mode .projectTitle,
+.ac-dark-mode .tm-maintenance-card-status,
+.ac-dark-mode .tm-sales-card-item,
+.ac-dark-mode .gameSalesLabelContainer {
+    color: #ddd5b5 !important;
+    background: transparent !important;
+}
+
+/* ── Feature selection items ─────────────────────────────────────────────── */
+.ac-dark-mode .featureSelectionCategoryHeading {
+    background: #7a5a10 !important;
+    background-image: none !important;
+    color: #f5dfa0 !important;
+}
+
+.ac-dark-mode .featureSelectionItem,
+.ac-dark-mode .featureSelectionItem * {
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .selectableGameFeatureItem,
+.ac-dark-mode .selectableFeatureItem {
+    background: #2e2818 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+.ac-dark-mode .selectableGameFeatureItem.selectedFeature {
+    background: #0e2e45 !important;
+    background-image: none !important;
+    color: #a0d0ec !important;
+}
+
+.ac-dark-mode .selectableGameFeatureItem.selectedFeature .selectionPip {
+    background: #2a6888 !important;
+}
+
+/* ── NEUTRAL buttons (white → ededed in vanilla) ─────────────────────────── */
+.ac-dark-mode .whiteButton,
+.ac-dark-mode .loadSaveButton,
+.ac-dark-mode .mainMenuButton,
+.ac-dark-mode .mainMenuButtonSmall,
+.ac-dark-mode .modsSelectionButton,
+.ac-dark-mode .windowSmallOkButton,
+.ac-dark-mode .windowLargeOkButton,
+.ac-dark-mode .windowMainActionButton,
+.ac-dark-mode .okButton,
+.ac-dark-mode .pickTopicListButton,
+.ac-dark-mode .selectableFeatureItem,
+.ac-dark-mode .selectableGameFeatureItem {
+    background: #2e2818 !important;
+    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%) !important;
+    color: #ddd5b5 !important;
+    border: 1px solid #5a5040 !important;
+}
+
+.ac-dark-mode .whiteButton:not(.no-hover):hover,
+.ac-dark-mode .loadSaveButton:hover,
+.ac-dark-mode .mainMenuButton:hover,
+.ac-dark-mode .pickTopicListButton:hover,
+.ac-dark-mode .selectableGameFeatureItem:hover {
+    background: #3d3520 !important;
+    background-image: -webkit-linear-gradient(top left, #45391e 0%, #302818 100%) !important;
+    color: #eae0c2 !important;
+}
+
+/* Preserve vanilla's blue "enabled mod" highlight in the mods panel. The neutral-
+   button rule above zeroes the background of ALL .modsSelectionButton entries,
+   which hides the .activeMod state. Re-assert the blue here with higher specificity. */
+.ac-dark-mode .modsSelectionButton.activeMod {
+    background: #8CE2FF !important;
+    background-image: -webkit-linear-gradient(top left, #b0ecff 0%, #66cfee 100%) !important;
+    color: #1a1a1a !important;
+    border: 1px solid #4E7E8E !important;
+}
+
+/* ── Selection/platform buttons ──────────────────────────────────────────── */
+.ac-dark-mode .selectorButton,
+.ac-dark-mode .selectorButtonInactive,
+.ac-dark-mode .platformButton,
+.ac-dark-mode .removePlatformButton {
+    color: #ddd5b5 !important;
+}
+
+/* Platform titles carry their own color in vanilla css, so the inherited
+   row color above never reaches them: near-black bold on the dark rows.
+   Slightly brighter than body text, as headings should be. */
+.ac-dark-mode .platformButton h3,
+.ac-dark-mode .platformTitle,
+.ac-dark-mode .platformButton strong {
+    color: #efe8cc !important;
+}
+
+/* ── ORANGE / action buttons ─────────────────────────────────────────────── */
+.ac-dark-mode .orangeButton {
+    background: #c04f00 !important;
+    background-image: linear-gradient(top, #d45800 0%, #a04200 100%) !important;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%) !important;
+    color: #fff5e0 !important;
+    border-color: #8a3800 !important;
+    filter: none !important;
+}
+
+.ac-dark-mode .orangeButton:hover {
+    background: #e07000 !important;
+    background-image: -webkit-linear-gradient(top, #f08010 0%, #c86000 100%) !important;
+    color: #fff !important;
+    filter: brightness(1.15) !important;
+    box-shadow: 0 0 8px rgba(220, 120, 0, 0.4) !important;
+}
+
+/* GDT "Next" button: selectorButton+orangeButton without removing disabledButton */
+.ac-dark-mode .selectorButton.orangeButton {
+    background: #c04f00 !important;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%) !important;
+    color: #fff5e0 !important;
+    border-color: #8a3800 !important;
+}
+
+/* Only .dialogNextButton is safe to force opacity */
+.ac-dark-mode .dialogNextButton.orangeButton {
+    opacity: 1 !important;
+    cursor: pointer !important;
+}
+
+/* ── GREEN button ─────────────────────────────────────────────────────────── */
+.ac-dark-mode .greenButton {
+    background: #1e6b18 !important;
+    background-image: -webkit-linear-gradient(top, #238022 0%, #186012 100%) !important;
+    color: #dfffde !important;
+    border-color: #124e10 !important;
+    filter: none !important;
+}
+
+.ac-dark-mode .greenButton:hover {
+    background: #28821f !important;
+    background-image: -webkit-linear-gradient(top, #2e952a 0%, #1f7518 100%) !important;
+    color: #fff !important;
+    filter: brightness(1.15) !important;
+    box-shadow: 0 0 8px rgba(40, 140, 30, 0.4) !important;
+}
+
+/* ── DELETE button ────────────────────────────────────────────────────────── */
+.ac-dark-mode .deleteButton {
+    background: #8a1010 !important;
+    background-image: -webkit-linear-gradient(top, #a01414 0%, #760c0c 100%) !important;
+    color: #ffe0e0 !important;
+    border-color: #600c0c !important;
+    filter: none !important;
+}
+
+.ac-dark-mode .deleteButton:hover {
+    background: #8a1010 !important;
+    background-image: -webkit-linear-gradient(top, #a01414 0%, #760c0c 100%) !important;
+    border-color: #600c0c !important;
+    filter: brightness(1.15) !important;
+    box-shadow: 0 0 8px rgba(180, 30, 20, 0.4) !important;
+    color: #fff !important;
+}
+
+/* ── DISABLED button ──────────────────────────────────────────────────────── */
+/* ORDER MATTERS: must come before orangeButton in specificity battle        */
+.ac-dark-mode .disabledButton {
+    background: #2e2818 !important;
+    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%) !important;
+    color: #9a8e78 !important;
+    border: 1px solid #5a5040 !important;
+    opacity: 0.65 !important;
+    cursor: default !important;
+}
+
+/* ── SELECTED / highlighted button ───────────────────────────────────────── */
+.ac-dark-mode .buttonSelected,
+.ac-dark-mode button.buttonSelected {
+    background: #c04f00 !important;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%) !important;
+    color: #fff5e0 !important;
+    border-color: #8a3800 !important;
+    filter: none !important;
+}
+
+/* ── Game size buttons in the game concept ───────────────────────────────── */
+/* Vanilla gives them a light blue gradient (yellow when selected) and no text
+   colour, so they inherited the light dark-mode text and could hardly be read.
+   The MMO toggle shares the class. */
+.ac-dark-mode .gameSizeButton {
+    background: #2e2818 !important;
+    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%) !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+.ac-dark-mode .gameSizeButton:hover {
+    background-image: -webkit-linear-gradient(top left, #45391e 0%, #302818 100%) !important;
+    color: #eae0c2 !important;
+    border-color: #c86000 !important;
+}
+.ac-dark-mode .gameSizeButton.selected {
+    background: #c04f00 !important;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%) !important;
+    color: #fff5e0 !important;
+    border-color: #f08010 !important;
+}
+
+/* ── windowStepActionButton (light-blue in vanilla) ─────────────────────── */
+.ac-dark-mode .windowStepActionButton {
+    background: #0f2840 !important;
+    background-image: -webkit-linear-gradient(top, #162e4a 0%, #0a1e30 100%) !important;
+    color: #a0c8e8 !important;
+    border-color: #1e4060 !important;
+}
+.ac-dark-mode .windowStepActionButton:hover {
+    background: #183450 !important;
+    background-image: -webkit-linear-gradient(top, #1e3c58 0%, #102840 100%) !important;
+}
+
+/* ── Generic <button> elements ────────────────────────────────────────────── */
+.ac-dark-mode button:not(.orangeButton):not(.greenButton):not(.deleteButton):not(.buttonSelected) {
+    background: #2e2818 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border: 1px solid #5a5040 !important;
+}
+
+.ac-dark-mode button:not(.orangeButton):not(.greenButton):not(.deleteButton):not(.buttonSelected):not(.closeDialogButton):not(.closeDialogButtonWin8):hover {
+    filter: brightness(1.15) !important;
+    color: #eae0c2 !important;
+}
+
+/* ── Close (X) dialog buttons ─────────────────────────────────────────────── */
+/* Vanilla: round cream circle (#FFF9EF) with golden border (#FFD17B).
+   Dark-mode equivalent: round dark brown circle with golden border, mirroring
+   the vanilla pattern in the dark palette. Force display:inline-block so
+   FontAwesome's class-based display:inline override does not collapse the
+   round box. */
+.ac-dark-mode .closeDialogButton,
+.ac-dark-mode .closeDialogButtonWin8 {
+    display: inline-block !important;
+    background: #201d15 !important;
+    background-image: none !important;
+    border: 5px solid #7a5c12 !important;
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .closeDialogButton:hover,
+.ac-dark-mode .closeDialogButtonWin8:hover {
+    background: #2c2720 !important;
+    border-color: #9c761c !important;
+    color: #fff !important;
+}
+
+/* ── fontCharacter/metro icon buttons (div-based arrows) ─────────────────── */
+/* Exclude .closeDialogButton — that gets transparent bg to hide FA sizing bug */
+.ac-dark-mode .fontCharacterButton:not(.closeDialogButton),
+.ac-dark-mode .metroCharacterButton {
+    background: #2e2818 !important;
+    border-color: #7a5c12 !important;
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .fontCharacterButton:not(.closeDialogButton):hover,
+.ac-dark-mode .metroCharacterButton:hover {
+    background: #3d3520 !important;
+    color: #eae0c2 !important;
+}
+
+/* ── Character creation buttons ───────────────────────────────────────────── */
+.ac-dark-mode .characterPreviewArrowButton,
+.ac-dark-mode .characterSexSelectionButton {
+    background: #2e2818 !important;
+    background-image: -webkit-linear-gradient(top, #352e1c 0%, #221d12 100%) !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+/* ── Context menu ─────────────────────────────────────────────────────────── */
+.ac-dark-mode .contextMenuButton {
+    background: #2e2818 !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+/* ── Hire staff buttons ───────────────────────────────────────────────────── */
+.ac-dark-mode .hireStaffButtonBase {
+    background: #2e2818 !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+/* ── TAG btn-tm-* buttons ─────────────────────────────────────────────────── */
+.ac-dark-mode .btn-tm-icon,
+.ac-dark-mode .btn-tm-action,
+.ac-dark-mode .btn-tm-action-light {
+    background: linear-gradient(to bottom, #3d3520 0%, #2e2818 100%) !important;
+    background-image: linear-gradient(to bottom, #3d3520 0%, #2e2818 100%) !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+/* ── TAG staff list items ─────────────────────────────────────────────────── */
+.ac-dark-mode .tm-staff-item {
+    background: #252015 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+/* ── Tabs (settings, game info etc.) ─────────────────────────────────────── */
+.ac-dark-mode .ui-tabs-nav {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+.ac-dark-mode .ui-tabs .ui-tabs-nav li {
+    background: #252015 !important;
+    background-image: none !important;
+    border-color: #5a5040 !important;
+}
+
+.ac-dark-mode .ui-tabs .ui-tabs-nav li a {
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .ui-tabs .ui-tabs-nav li.ui-tabs-selected {
+    background: #3d3418 !important;
+    background-image: none !important;
+}
+
+/* ── Form inputs ──────────────────────────────────────────────────────────── */
+.ac-dark-mode input[type=text],
+.ac-dark-mode textarea {
+    color: #ddd5b5 !important;
+    background: rgba(255, 240, 190, 0.06) !important;
+    background-image: none !important;
+    border: 1px solid #5a5040 !important;
+}
+
+.ac-dark-mode select,
+.ac-dark-mode option {
+    background: #201d15 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+.ac-dark-mode option:checked {
+    background: #3d3418 !important;
+}
+
+/* ── Progress bars ────────────────────────────────────────────────────────── */
+.ac-dark-mode .progressBarContainer,
+.ac-dark-mode .progressBarBorder,
+.ac-dark-mode .ui-slider,
+.ac-dark-mode .featureProgressContainer {
+    background: #201d15 !important;
+    border-color: #5a5040 !important;
+}
+
+/* ── General text overrides ───────────────────────────────────────────────── */
+.ac-dark-mode .topicButtonText,
+.ac-dark-mode .topicButtonWrapper,
+.ac-dark-mode .releaseGameNameDisplay,
+.ac-dark-mode .slot,
+.ac-dark-mode .cashLogAmount,
+.ac-dark-mode .cashLogLabel,
+.ac-dark-mode .gameSalesUnitsLabel,
+.ac-dark-mode .gameSalesRankLabel,
+.ac-dark-mode .gameNameLabel {
+    color: #ddd5b5 !important;
+}
+
+/* ── Messages log grid ────────────────────────────────────────────────────── */
+.ac-dark-mode .messagesGrid {
+    border-color: #5a5040 !important;
+}
+
+.ac-dark-mode .messagesGrid .cell.odd {
+    background: #252015 !important;
+    border-color: #352e1c !important;
+}
+
+.ac-dark-mode .messagesGrid .cell.even {
+    background: #201d15 !important;
+    border-color: #2e2818 !important;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────────────────── */
+.ac-dark-mode ::-webkit-scrollbar-track {
+    background: #252015 !important;
+}
+
+.ac-dark-mode ::-webkit-scrollbar-thumb {
+    background: #5a5040 !important;
+}
+
+/* ── RoyalSlider arrow icons ──────────────────────────────────────────────── */
+.ac-dark-mode .rsDefaultInv .rsArrowIcn {
+    background-color: rgba(45, 36, 18, 0.88) !important;
+}
+
+.ac-dark-mode .rsDefaultInv .rsArrowDisabled .rsArrowIcn {
+    opacity: 0.25 !important;
+}
+
+/* ── ROYALSLIDER — Console Development image/variation slider ────────────── */
+/* rs-default-inverted.css sets background: #FFF on these — must override.  */
+.ac-dark-mode .rsDefaultInv .rsOverflow,
+.ac-dark-mode .rsDefaultInv .rsSlide,
+.ac-dark-mode .rsDefaultInv .rsVideoFrameHolder,
+.ac-dark-mode .rsDefaultInv .rsThumbs {
+    background: #252015 !important;
+    color: #ddd5b5 !important;
+}
+
+/* Variation tabs (Variation 1 / 2 / 3 strip below the image) */
+.ac-dark-mode .rsDefaultInv .rsTab {
+    background-color: #2e2818 !important;
+    background-image: -webkit-linear-gradient(top, #352e1c 0%, #221d12 100%) !important;
+    border-color: #5a5040 !important;
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .rsDefaultInv .rsTab.rsNavSelected {
+    background: #1b4878 !important;
+    background-image: -webkit-linear-gradient(top, #1b4878 0%, #153860 100%) !important;
+    border-color: #0f2840 !important;
+    color: #c8dff5 !important;
+    text-shadow: none !important;
+}
+
+.ac-dark-mode .rsDefaultInv .rsTab:hover {
+    background-color: #3d3520 !important;
+    background-image: -webkit-linear-gradient(top, #45391e 0%, #302818 100%) !important;
+    color: #eae0c2 !important;
+}
+
+.ac-dark-mode .rsDefaultInv .rsThumb {
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .rsDefaultInv .rsThumb.rsNavSelected {
+    background: #1b4878 !important;
+    color: #c8dff5 !important;
+}
+
+/* ── Console variation container + applicant container ───────────────────── */
+.ac-dark-mode .consoleVariationContainer,
+.ac-dark-mode .applicantContainer {
+    background: #201d15 !important;
+    color: #ddd5b5 !important;
+}
+
+/* ── TAG info/stats panels ────────────────────────────────────────────────── */
+.ac-dark-mode .tagInfoStatsWindow,
+.ac-dark-mode .tagInfStTab,
+.ac-dark-mode .tagChartOptionsSlide,
+.ac-dark-mode .tagReviewCircleOuter,
+.ac-dark-mode .tagStaffModuleInfo,
+.ac-dark-mode .tagStaffModuleList {
+    background: #252015 !important;
+    background-image: none !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+/* =========================================================================
+   MOD-SPECIFIC ELEMENTS (sidebar, rivals, market share, etc.)
+   ========================================================================= */
+
+/* ── Guide + Notes windows ─────────────────────────────────────────────────
+   Their light CSS is deliberately self-contained rather than using
+   .windowBorder, so the vanilla-dark equivalents must be equally explicit. */
+.ac-dark-mode #acGuideWindow,
+.ac-dark-mode #acNotesWindow {
+    background: #201d15 !important;
+    background-image: none !important;
+    border-color: #7a5c12 !important;
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode #acGuideWindow .acGuideTitle,
+.ac-dark-mode #acNotesWindow .acNotesTitle {
+    color: #ddd5b5 !important;
+    border-bottom-color: #1b4878 !important;
+}
+
+.ac-dark-mode .acGuideBody,
+.ac-dark-mode .acNotesBody {
+    border-color: #5a5040 !important;
+}
+
+.ac-dark-mode .acGuideNav,
+.ac-dark-mode .acNotesList {
+    background: rgba(255, 240, 190, 0.03) !important;
+    border-right-color: #5a5040 !important;
+}
+
+.ac-dark-mode .acGuideSearchWrap {
+    border-bottom-color: #5a5040 !important;
+}
+
+.ac-dark-mode .acGuideCatHeader {
+    color: #c0a860 !important;
+}
+
+.ac-dark-mode .acGuideTopicRow,
+.ac-dark-mode .acNotesRow {
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .acGuideTopicRow:hover,
+.ac-dark-mode .acNotesRow:hover {
+    background: #3d3520 !important;
+    background-image: none !important;
+}
+
+.ac-dark-mode .acGuideTopicRowActive,
+.ac-dark-mode .acNotesRowActive {
+    background: #3d3418 !important;
+    background-image: none !important;
+    border-left-color: #7a5c12 !important;
+    color: #f5dfa0 !important;
+}
+
+.ac-dark-mode .acGuideTopicTitle {
+    color: #f5dfa0 !important;
+}
+
+.ac-dark-mode .acGuideIntro,
+.ac-dark-mode .acGuideBullets li,
+.ac-dark-mode .acGuideTip,
+.ac-dark-mode .acNotesEmpty {
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .acGuideTip {
+    background: rgba(122, 92, 18, 0.18) !important;
+    border-left-color: #7a5c12 !important;
+}
+
+.ac-dark-mode .acGuideTipLabel {
+    color: #c0a860 !important;
+}
+
+.ac-dark-mode .acGuideLink {
+    color: #a0c8e8 !important;
+}
+
+.ac-dark-mode .acGuideLink:hover {
+    color: #c8dff5 !important;
+}
+
+.ac-dark-mode .acGuideFooter {
+    border-top-color: #5a5040 !important;
+    color: #aaa184 !important;
+}
+
+.ac-dark-mode .acGuideFooterLink {
+    color: #a0c8e8 !important;
+}
+
+.ac-dark-mode .acGuideFooterLink:hover {
+    color: #c8dff5 !important;
+}
+
+.ac-dark-mode .acNotesNewBox {
+    color: #c0a860 !important;
+    background: rgba(122, 92, 18, 0.18) !important;
+    border-color: #7a5c12 !important;
+}
+
+.ac-dark-mode .acNotesNewBox:hover {
+    background: rgba(122, 92, 18, 0.3) !important;
+}
+
+.ac-dark-mode .acNotesNewBox:active {
+    background: rgba(122, 92, 18, 0.45) !important;
+}
+
+.ac-dark-mode .acNotesEmpty,
+.ac-dark-mode .acNotesRowLabelEmpty,
+.ac-dark-mode .acGuideNoMatch {
+    color: #9a8e78 !important;
+}
+
+/* ── Market share window ──────────────────────────────────────────────────── */
+.ac-dark-mode #acMarketShareWindow {
+    background-color: #201d15 !important;
+    border-color: #7a5c12 !important;
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode #acMarketShareWindow .acTitle {
+    color: #ddd5b5 !important;
+    border-bottom-color: #1b4878 !important;
+}
+
+.ac-dark-mode #acMarketShareWindow .acCloseBtn,
+.ac-dark-mode #acIndustryOverlay .acCloseBtn,
+.ac-dark-mode #acGameStatsOverlay .acCloseBtn {
+    background: #2e2818 !important;
+    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%) !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+/* ── Sidebar buttons ──────────────────────────────────────────────────────── */
+.ac-dark-mode .acSidebarBtn {
+    background: linear-gradient(135deg, rgba(90,70,15,0.65) 0%, rgba(60,48,10,0.65) 100%) !important;
+    background-image: -webkit-linear-gradient(135deg, rgba(90,70,15,0.65) 0%, rgba(60,48,10,0.65) 100%) !important;
+    border: 1px solid rgba(200,170,80,0.35) !important;
+    color: #ddd5b5 !important;
+}
+
+.ac-dark-mode .acSidebarBtn:hover {
+    background: linear-gradient(135deg, rgba(120,90,20,0.80) 0%, rgba(85,65,15,0.80) 100%) !important;
+    background-image: -webkit-linear-gradient(135deg, rgba(120,90,20,0.80) 0%, rgba(85,65,15,0.80) 100%) !important;
+    border-color: rgba(200,170,80,0.60) !important;
+}
+
+/* ── Rival cards (inline bg from getCardStyle()) ──────────────────────────── */
+.ac-dark-mode .acRivalCard {
+    background: #201d15 !important;
+    border-color: #5a5040 !important;
+    color: #ddd5b5 !important;
+}
+
+/* ── Rival sidebar rank widget ────────────────────────────────────────────── */
+.ac-dark-mode #acRivalsWidget {
+    background: rgba(28,22,10,0.92) !important;
+    border-color: #7a5c12 !important;
+    color: #c0a860 !important;
+}
+
+/* ── Sidebar dropdown menus ───────────────────────────────────────────────── */
+.ac-dark-mode #acChartMenu,
+.ac-dark-mode #acStudioMenu {
+    background: #201d15 !important;
+    border-color: #7a5c12 !important;
+}
+
+.ac-dark-mode .acChartMenuItem,
+.ac-dark-mode .acStudioMenuItem {
+    color: #ddd5b5 !important;
+    border-bottom-color: rgba(122,92,18,0.4) !important;
+}
+
+.ac-dark-mode .acChartMenuItem:not(.acChartMenuItemDisabled):hover,
+.ac-dark-mode .acStudioMenuItem:not(.acStudioMenuItemDisabled):hover {
+    background: linear-gradient(135deg, #3d3418 0%, #2e2510 100%) !important;
+    background-image: -webkit-linear-gradient(135deg, #3d3418 0%, #2e2510 100%) !important;
+    color: #eae0c2 !important;
+}
+
+.ac-dark-mode .acChartMenuItemDisabled:hover,
+.ac-dark-mode .acStudioMenuItemDisabled:hover {
+    background: none !important;
+    background-image: none !important;
+    color: #9a8e78 !important;
+}
+
+.ac-dark-mode #acStudioNewDot {
+    border-color: #201d15;
+}
+
+/* ── Settings panel ───────────────────────────────────────────────────────── */
+.acSettingsPanel h2 {
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+.ac-dark-mode .acSettingsPanel h2 {
+    color: #a88a40 !important;
+}
+
+.ac-dark-mode .acSettingsPanel h3 {
+    color: #c0a860 !important;
+}
+
+.ac-dark-mode .acSettingsPanel select {
+    background: #201d15 !important;
+    color: #ddd5b5 !important;
+    border: 1px solid #7a5c12 !important;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-bottom: 10px;
+}
+
+.ac-dark-mode .acSettingsPanel option {
+    background: #201d15 !important;
+    color: #ddd5b5 !important;
+}
+
+/* =========================================================================
+   SUPER EVENT
+   The newspaper front page in superEvent.css is a physical object (newsprint)
+   and stays identical in dark mode. No overrides.
+   ========================================================================= */

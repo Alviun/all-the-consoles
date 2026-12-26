@@ -1,0 +1,265 @@
+/* ******************************************************************************************
+   Super Event Overlay – Newspaper front page
+   The event renders as a physical newspaper that spins in over a dimmed screen.
+   Newsprint is a physical object, so the design is intentionally identical in
+   vanilla, TAG and dark mode (no theme variants).
+
+   Chromium 30 notes:
+   - No CSS keyframes here. Unprefixed @keyframes/animation do not run in
+     Chromium 30; all motion is driven by TweenMax inline tweens in superEvent.js.
+   - Filters use the -webkit-filter prefix (unprefixed added for future runtimes).
+   - Columns use -webkit-column-* prefixes.
+   - No CSS custom properties, no conic-gradient, no inset shorthand, no flex gap.
+   ****************************************************************************************** */
+
+.super-event-backdrop {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* The paper enters at ~2.8x scale; clip it so no scrollbars appear */
+    overflow: hidden;
+}
+
+/* =================== PAPER =================== */
+
+.super-event-paper {
+    position: relative;
+    width: 680px;
+    box-sizing: border-box;
+    background: #f2ecda;
+    background-image: linear-gradient(160deg, #f4eeda 0%, #efe6cd 55%, #e7dcbe 100%);
+    color: #221d14;
+    padding: 26px 30px 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    /* Game popup, not a document: no I-beam over the text and no text
+       selection. The button overrides with its own pointer cursor. */
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* =================== MASTHEAD + DATELINE =================== */
+
+.se-np-masthead {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border-bottom: 3px double #221d14;
+    padding-bottom: 8px;
+}
+
+.se-np-dateline {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #4a4232;
+    border-bottom: 1px solid #221d14;
+    padding: 5px 2px;
+}
+
+/* =================== STAMP =================== */
+/* Resting rotation is also applied by the TweenMax thump (rotation: 8). The
+   static transform here covers the non-TweenMax fallback path. */
+
+.se-np-stamp {
+    position: absolute;
+    top: 84px;
+    right: -14px;
+    -webkit-transform: rotate(8deg);
+    transform: rotate(8deg);
+    border: 3px solid #221d14;
+    color: #221d14;
+    font-family: Impact, Haettenschweiler, "Arial Narrow", sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    padding: 4px 14px;
+    text-transform: uppercase;
+    background: rgba(244, 238, 218, 0.85);
+    z-index: 5;
+    opacity: 0;
+}
+
+.super-event-negative .se-np-stamp {
+    border-color: #a3271d;
+    color: #a3271d;
+}
+
+.super-event-positive .se-np-stamp {
+    border-color: #8a6414;
+    color: #8a6414;
+}
+
+/* =================== HEADLINE + DECK =================== */
+/* The sizer span reserves the final layout size while the typewriter fills
+   the live span layered on top of it. */
+
+.se-np-headline {
+    position: relative;
+    font-family: Impact, Haettenschweiler, "Arial Narrow", sans-serif;
+    font-size: 50px;
+    line-height: 0.98;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 18px 0 6px;
+    letter-spacing: 1px;
+}
+
+.se-np-headline-sizer {
+    visibility: hidden;
+}
+
+.se-np-headline-live {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+}
+
+.se-np-deck {
+    text-align: center;
+    font-style: italic;
+    font-size: 14px;
+    color: #40382a;
+    margin-bottom: 12px;
+}
+
+/* =================== PRESS PHOTO =================== */
+
+.se-np-photo {
+    position: relative;
+    height: 180px;
+    margin: 8px 0 4px;
+    overflow: hidden;
+    background: #3d3d3d;
+}
+
+.se-np-photo-img {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    -webkit-filter: grayscale(1) contrast(1.12);
+    filter: grayscale(1) contrast(1.12);
+}
+
+.se-np-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    text-align: center;
+    color: #ddd;
+    font-size: 11px;
+    font-style: italic;
+    padding: 4px;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 2;
+}
+
+/* =================== BODY COLUMNS =================== */
+
+.se-np-columns {
+    -webkit-column-count: 2;
+    -webkit-column-gap: 22px;
+    -webkit-column-rule: 1px solid #b9ad8f;
+    column-count: 2;
+    column-gap: 22px;
+    column-rule: 1px solid #b9ad8f;
+    font-size: 12.5px;
+    line-height: 1.55;
+    text-align: justify;
+    margin-top: 10px;
+}
+
+.se-np-columns p {
+    margin: 0 0 9px;
+}
+
+.se-np-columns p:first-child::first-letter {
+    font-size: 34px;
+    float: left;
+    line-height: 0.85;
+    padding-right: 5px;
+    font-weight: 700;
+}
+
+/* Applied by superEvent.js when even the minimum fit scale cannot fit the
+   page in the viewport: the column block scrolls instead of cutting text. */
+.se-np-scroll .se-np-columns {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.se-np-scroll .se-np-columns::-webkit-scrollbar {
+    width: 7px;
+}
+
+.se-np-scroll .se-np-columns::-webkit-scrollbar-thumb {
+    background: #b9ad8f;
+}
+
+.se-np-scroll .se-np-columns::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+/* =================== BUTTON =================== */
+
+.se-np-btnrow {
+    text-align: center;
+    margin-top: 16px;
+}
+
+/* Tactile print-button: hard offset shadow gives it physical depth at
+   rest, hover lifts it, click presses it down onto the paper.
+   The OUTER element is the hit area and never moves; the inner face does
+   the lifting and pressing. Moving the hit box itself (the earlier
+   version shifted the button -1/+3px on hover/active, with a transition)
+   let the mouseup land outside the element that got the mousedown, and
+   the click never fired: the button felt unresponsive near its edges. */
+.se-np-button {
+    display: inline-block;
+    position: relative;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.se-np-button-face {
+    display: block;
+    min-width: 170px;
+    text-align: center;
+    border: 2px solid #221d14;
+    padding: 8px 24px;
+    box-sizing: border-box;
+    font-family: Impact, Haettenschweiler, "Arial Narrow", sans-serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: #221d14;
+    color: #f4eeda;
+    box-shadow: 4px 4px 0 rgba(34, 29, 20, 0.30);
+    position: relative;
+    transition: background 0.12s ease, box-shadow 0.12s ease,
+                left 0.12s ease, top 0.12s ease;
+    left: 0; top: 0;
+}
+
+.se-np-button:hover .se-np-button-face {
+    background: #3a3222;
+    left: -1px; top: -1px;
+    box-shadow: 6px 6px 0 rgba(34, 29, 20, 0.35);
+}
+
+.se-np-button:active .se-np-button-face {
+    background: #16120c;
+    left: 3px; top: 3px;
+    box-shadow: 1px 1px 0 rgba(34, 29, 20, 0.30);
+}

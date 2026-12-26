@@ -1,0 +1,154 @@
+/* ************************************************************************************
+ * FILE: pauseButton.css
+ * MOD:  All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+ * ************************************************************************************
+ * Pause, play and double speed in the status bar (pauseButton.js) and
+ * vanilla's "Paused" overlay as the mod shows it, in the four display modes.
+ * The icons are drawn with borders in currentColor (Chromium 30 has no
+ * reliable glyphs for them), so they take the status bar's own text colour;
+ * the lit button takes the accent colour.
+ * ********************************************************************************** */
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+#acSpeedCtl {
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: middle;
+    white-space: nowrap;
+    line-height: 0;
+}
+/* Vanilla: bottom-right corner of the status box (.statusBarRight is
+   position: relative), level with the cash line, outside the text flow, so
+   the box keeps vanilla's two lines. */
+#statusBar > #acSpeedCtl {
+    position: absolute;
+    right: 5px;
+    bottom: 6px;
+    margin-left: 0;
+}
+/* The cash text reaches the buttons (pauseButton.js fitCashLine). */
+#statusBar.acSpdRow { padding-bottom: 27px; }
+#acSpeedCtl .acSpd {
+    display: inline-block;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin-left: 1px;
+    vertical-align: middle;
+    border-radius: 4px;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.55;
+}
+#acSpeedCtl .acSpd:first-child { margin-left: 0; }
+#acSpeedCtl .acSpd:hover { background: rgba(0,0,0,0.09); opacity: 0.9; }
+#acSpeedCtl .acSpd.acOn { color: #F47A20; opacity: 1; }
+#acSpeedCtl .acSpd:before,
+#acSpeedCtl .acSpd:after {
+    content: "";
+    position: absolute;
+}
+
+/* Pause: two bars. */
+#acPauseBtn:before,
+#acPauseBtn:after {
+    top: 5px;
+    width: 3px;
+    height: 10px;
+    background: currentColor;
+}
+#acPauseBtn:before { left: 6px; }
+#acPauseBtn:after { left: 11px; }
+
+/* Play: one triangle. */
+#acPlayBtn:before {
+    left: 7px;
+    top: 4px;
+    width: 0;
+    height: 0;
+    border-left: 9px solid currentColor;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+}
+#acPlayBtn:after { display: none; }
+
+/* Double speed: two triangles. */
+#acFastBtn:before,
+#acFastBtn:after {
+    top: 5px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid currentColor;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+}
+#acFastBtn:before { left: 3px; }
+#acFastBtn:after { left: 10px; }
+
+.ac-dark-mode #acSpeedCtl .acSpd:hover,
+body.acTagMod.dark-mode #acSpeedCtl .acSpd:hover { background: rgba(255,255,255,0.12); }
+.ac-dark-mode #acSpeedCtl .acSpd.acOn { color: #F0A040; }
+
+/* TAG: the buttons sit in the clock group of TAG's bottom bar. */
+body.acTagMod #acSpeedCtl { margin-left: 10px; }
+body.acTagMod #acSpeedCtl .acSpd { width: 22px; height: 22px; }
+body.acTagMod #acSpeedCtl .acSpd.acOn { color: #00aeef; }
+body.acTagMod #acPauseBtn:before { top: 6px; left: 7px; }
+body.acTagMod #acPauseBtn:after { top: 6px; left: 12px; }
+body.acTagMod #acPlayBtn:before { top: 5px; left: 8px; }
+body.acTagMod #acFastBtn:before { top: 6px; left: 4px; }
+body.acTagMod #acFastBtn:after { top: 6px; left: 11px; }
+
+/* ── "Paused" label ─────────────────────────────────────────────── */
+/* Vanilla's #gamePausedOverlay (position: absolute, z-index 5800, h1 in black
+   at the left edge). Shown by the mod it becomes a status-bar box centred over
+   the office; clicking it resumes. The overlay itself takes no clicks. */
+#gamePausedOverlay.acUserPaused {
+    /* Below notification popups (simplemodal 4500): vanilla's 5800 put the
+       label, now centred over the office, on top of a popup. */
+    z-index: 4400;
+    left: 0;
+    right: 0;
+    height: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+#gamePausedOverlay.acUserPaused h1 {
+    position: absolute;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    margin: 0;
+    padding: 4px 26px 6px;
+    font-size: 22pt;
+    color: #212121;
+    background-color: #FFFFFF;
+    border: 2px solid #A4A4A4;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    white-space: nowrap;
+    cursor: pointer;
+    pointer-events: auto;
+}
+#gamePausedOverlay.acUserPaused h1 .acPausedBy {
+    font-size: 11pt;
+    text-align: center;
+    opacity: 0.75;
+    margin-top: -2px;
+}
+.ac-dark-mode #gamePausedOverlay.acUserPaused h1 {
+    color: #ddd5b5;
+    background-color: #201d15;
+    border-color: #7a5c12;
+}
+body.acTagMod #gamePausedOverlay.acUserPaused h1 {
+    color: #4c5660;
+    background: -webkit-linear-gradient(top, #f2f2f2, #e5eef3);
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+    font-weight: 500;
+}
+body.acTagMod.dark-mode #gamePausedOverlay.acUserPaused h1 {
+    color: #c1cedf;
+    background: -webkit-linear-gradient(top, #474b53, #363940);
+}

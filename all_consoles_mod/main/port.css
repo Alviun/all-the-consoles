@@ -1,0 +1,1158 @@
+/* port.css — Port Workshop dialog styling.
+   Base rules follow vanilla's window palette (layout.css: .windowBorder,
+   .windowTitle, grid cells, #b7b7b7 card borders); the ACM dark, TAG light
+   and TAG dark blocks below override per display mode. */
+
+/* ── Port badge in game history panel ─────────────────────────────────
+   Injected by UI._getElementForGameDetail patch in port.js (vanilla)
+   and the tagMod.setupListDisplay wrap (TAG) for any gameLog entry
+   with flags.portOf set. Chip-style with the same blue gradient as
+   the port.svg icon, so the badge reads as part of the same visual
+   language as the "Port Game..." context-menu entry. */
+.acPortBadge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px 2px 5px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #00b1ff, #004977);
+    border-radius: 10px;
+    vertical-align: middle;
+    line-height: 1.3;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.acPortBadgeIcon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+.acPortBadgeText {
+    vertical-align: middle;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+.acPortSubline {
+    font-size: 9pt;
+    color: inherit;
+    font-style: italic;
+    /* Sits as its own line under the game title. The earlier
+       margin-top:-2px pulled it up into the title's descenders in
+       vanilla's gameDetailsTemplate layout — the subline overlapped
+       the title baseline. Positive top margin gives it clear air. */
+    margin-top: 3px;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+body.ac-dark-mode .acPortSubline { color: #ddd5b5; }
+body.dark-mode .acPortSubline { color: #c1cedf; }
+
+.acPortBackdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 49999;
+}
+.acPortWorkshop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    /* Chromium 30 / NW.js 0.8 needs the -webkit- prefix; without it the
+       translate is a no-op and the dialog renders bottom-right of viewport
+       (since top:50% left:50% places the top-left corner at center). */
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    width: 720px;
+    /* overflow: visible so the theme-native close button positioned above the
+       dialog edge (-20px vanilla / -28px TAG) is not clipped. Content fits a normal
+       screen so internal scrolling is not needed. */
+    overflow: visible;
+    background: #FFF9EF;
+    border: 5px solid #FFD17B;
+    border-radius: 4px;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    color: #212121;
+    box-shadow: 0 0 30px rgba(255, 209, 123, 0.25), 0 4px 16px rgba(0,0,0,0.3);
+    z-index: 50000;
+}
+/* Header follows vanilla's .windowTitle: no title bar, text on the window
+   background with the blue 1px underline. */
+.acPortWorkshop .pw-header {
+    background: transparent;
+    padding: 8px 14px;
+    border-bottom: 1px solid #004E8D;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.acPortWorkshop .pw-title {
+    font-weight: bold;
+    font-size: 14pt;
+    color: #252525;
+}
+.acPortWorkshop .pw-subtitle {
+    font-size: 9.5pt;
+    color: #212121;
+    opacity: 0.7;
+}
+/* Workshop close button — styled by vanilla's .closeDialogButton (layout.css
+   line 1448: cream circle with the icon-remove glyph, position:absolute
+   top:-20px right:-20px). When TAG is active TAG's UI.closeButtonTemplate
+   provides the full bubble (.btn-tm-icon-only-lg.btn-velvet-red), styled
+   by TAG's buttons.css. Either way matches every other dialog. A z-index
+   keeps the bubble on top of the workshop chrome. */
+.acPortWorkshop .closeDialogButton { z-index: 50001; cursor: pointer; }
+.acPortWorkshop .pw-buttons {
+    display: flex;
+    padding: 8px 14px;
+    background: rgba(249, 229, 197, 0.5);
+    border-top: 1px solid #FFD17B;
+    justify-content: flex-end;
+}
+.acPortWorkshop .pw-buttons > * + * { margin-left: 10px; }
+.acPortWorkshop .acPortBtn {
+    padding: 6px 18px;
+    font-size: 10.5pt;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 120px;
+    text-align: center;
+    box-sizing: border-box;
+}
+.acPortWorkshop .acPortBtnDisabled { opacity: 0.4; cursor: default; }
+
+.acPortWorkshop .pw-section {
+    padding: 8px 14px;
+    border-bottom: 1px solid #FFD17B;
+}
+.acPortWorkshop .pw-pickerRow {
+    display: flex;
+    align-items: center;
+}
+.acPortWorkshop .pw-pickerRow > * + * { margin-left: 10px; }
+.acPortWorkshop .pw-pickerLabel {
+    width: 110px;
+    font-size: 10pt;
+    font-weight: bold;
+    color: #212121;
+}
+.acPortWorkshop .pw-pickerSelect {
+    flex: 1;
+    padding: 6px 10px;
+    background: #fff;
+    border: 2px solid #b7b7b7;
+    border-radius: 4px;
+    font-size: 10pt;
+    font-family: 'Segoe UI', sans-serif;
+    color: #212121;
+    cursor: pointer;
+}
+.acPortWorkshop .pw-pickerInfo {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: #F9E5C5;
+    border-radius: 3px;
+    font-size: 9.5pt;
+    color: #212121;
+    opacity: 0.7;
+}
+.acPortWorkshop .pw-section h4 {
+    margin: 0 0 4px;
+    font-size: 9.5pt;
+    color: #212121;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+.acPortWorkshop .pw-sliderRow {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2px;
+}
+.acPortWorkshop .pw-sliderRow > * + * { margin-left: 10px; }
+.acPortWorkshop .pw-sliderLabel {
+    width: 110px;
+    font-size: 10pt;
+}
+.acPortWorkshop .pw-sliderTrack {
+    flex: 1;
+    height: 20px;
+    background: #F9E5C5;
+    border: 1px solid #b7b7b7;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+}
+.acPortWorkshop .pw-sliderFill {
+    height: 100%;
+    background: linear-gradient(to right, #FAA51A, #F47A20);
+    border-radius: 9px;
+}
+/* Per-slider fill colours so the three roles are visually distinct.
+   Dev = orange (hammer / building), Polish = teal (clean / shiny),
+   Hype = purple (marketing / buzz). Mirrors vanilla's role-colour
+   convention (Design orange / Speed green / Research purple). */
+.acPortWorkshop .pw-sliderKey-dev    .pw-sliderFill { background: linear-gradient(to right, #f7941d, #ed6620); }
+.acPortWorkshop .pw-sliderKey-polish .pw-sliderFill { background: linear-gradient(to right, #2bc4b0, #16a085); }
+.acPortWorkshop .pw-sliderKey-hype   .pw-sliderFill { background: linear-gradient(to right, #ce93d8, #8b61ff); }
+.acPortWorkshop .pw-sliderKey-dev    .pw-sliderThumb { border-color: #b04e10; }
+.acPortWorkshop .pw-sliderKey-polish .pw-sliderThumb { border-color: #0e6a58; }
+.acPortWorkshop .pw-sliderKey-hype   .pw-sliderThumb { border-color: #5b3aae; }
+.acPortWorkshop .pw-sliderThumb {
+    position: absolute;
+    top: -4px;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border: 2px solid #b7b7b7;
+    border-radius: 50%;
+    transform: translateX(-14px);
+    -webkit-transform: translateX(-14px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    cursor: grab;
+}
+.acPortWorkshop .pw-sliderTrack:active .pw-sliderThumb,
+.acPortWorkshop .pw-sliderThumb:active { cursor: grabbing; }
+.acPortWorkshop .pw-sliderValue {
+    width: 110px;
+    text-align: right;
+    font-size: 10pt;
+    font-weight: bold;
+}
+.acPortWorkshop .pw-sliderHint {
+    font-size: 8pt;
+    color: #212121;
+    opacity: 0.7;
+    padding-left: 120px;
+    margin-bottom: 4px;
+    font-style: italic;
+}
+/* The shelf holds one card per employee, so its height grew with the
+   studio and pushed the whole dialog past the bottom of smaller screens,
+   leaving Begin Port unreachable. Capping it and scrolling inside keeps
+   the dialog a stable size at any headcount, which in turn means the
+   viewport-fit zoom in port.js almost never has to engage: CSS zoom
+   breaks jQuery UI's pointer math for the drag-and-drop and sliders. */
+.acPortWorkshop .pw-staffShelf {
+    display: flex;
+    flex-wrap: wrap;
+    max-height: 132px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.acPortWorkshop .pw-staffShelf > * { margin: 0 8px 8px 0; }
+
+/* Scrollbar for the capped shelf, themed for all four display modes.
+   Chromium 30 renders an unstyled scrollbar as a wide grey control that
+   reads as broken against the dark palettes. */
+.acPortWorkshop .pw-staffShelf::-webkit-scrollbar { width: 9px; }
+.acPortWorkshop .pw-staffShelf::-webkit-scrollbar-track {
+    background: #F9E5C5;
+    border-radius: 4px;
+    margin: 2px;
+}
+.acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb {
+    background: #fcb540;
+    border-radius: 4px;
+}
+body.ac-dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-track { background: #252015; }
+body.ac-dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb { background: #5a5040; }
+body.acTagMod .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-track { background: #e8eef2; }
+body.acTagMod .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb { background: #b8c4cf; }
+body.dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-track { background: #2c2f35; }
+body.dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb { background: #50545c; }
+.acPortWorkshop .pw-staffCard {
+    background: #fff;
+    border: 2px solid #b7b7b7;
+    border-radius: 5px;
+    padding: 5px 7px;
+    width: 96px;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-size: 9pt;
+}
+.acPortWorkshop .pw-staffCardInSlot { opacity: 0.4; cursor: default; }
+/* Staff who just finished a task and are now in auto-polish from another
+   active port — still draggable here but flagged so the player knows
+   they were just doing port work. */
+.acPortWorkshop .pw-staffCardPolishing::after {
+    content: "polishing";
+    display: block;
+    margin-top: 2px;
+    font-size: 7.5pt;
+    color: #2bc4b0;
+    font-style: italic;
+    text-align: center;
+}
+.acPortWorkshop .pw-staffCardDragging { opacity: 0.35; }
+.acPortWorkshop .pw-staffName { font-weight: bold; font-size: 9pt; margin-bottom: 2px; }
+.acPortWorkshop .pw-staffStats { font-size: 8pt; line-height: 1.2; }
+
+/* Dragged staff clone — jQuery UI clones the card and appends it to <body>
+   with helper:"clone", which puts it OUTSIDE .acPortWorkshop, so the
+   scoped .acPortWorkshop .pw-staffCard rule above never matches and the
+   clone renders as bare black text on no background. Reapply the base
+   look on .ui-draggable-helper / .ui-draggable-dragging directly.
+   Vanilla palette by default; TAG palette via .pw-staffCardTag. */
+.pw-staffCard.ui-draggable-helper,
+.pw-staffCard.ui-draggable-dragging {
+    background: #fff;
+    border: 2px solid #b7b7b7;
+    border-radius: 5px;
+    padding: 5px 7px;
+    width: 96px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    font-size: 9pt;
+    color: #212121;
+    z-index: 50050 !important;
+    pointer-events: none;
+}
+/* TAG palette for the dragged clone (matches TAG's .tm-staff-card styling
+   in TAG's own UI). Picked up automatically because the clone retains the
+   pw-staffCardTag class set on the original. */
+.pw-staffCard.pw-staffCardTag.ui-draggable-helper,
+.pw-staffCard.pw-staffCardTag.ui-draggable-dragging {
+    background: linear-gradient(to bottom, #f2f2f2 0, #e5eef3 100%);
+    border: 0;
+    border-radius: 5px;
+    color: #4c5660;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging {
+    background: linear-gradient(to bottom, #474b53 0, #363940 100%);
+    color: #c1cedf;
+}
+.pw-staffCard.ui-draggable-helper .pw-staffName,
+.pw-staffCard.ui-draggable-dragging .pw-staffName {
+    font-weight: bold; font-size: 9pt; margin-bottom: 2px; color: inherit;
+}
+.pw-staffCard.ui-draggable-helper .pw-staffStats,
+.pw-staffCard.ui-draggable-dragging .pw-staffStats {
+    font-size: 8pt; line-height: 1.2; color: inherit;
+}
+/* TAG dark mode: clone keeps the white text of its origin card. */
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper .pw-staffName,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-staffName {
+    color: #c1cedf;
+}
+.pw-staffCard.ui-draggable-helper .pw-statT,
+.pw-staffCard.ui-draggable-dragging .pw-statT { color: #1a5499; }
+.pw-staffCard.ui-draggable-helper .pw-statD,
+.pw-staffCard.ui-draggable-dragging .pw-statD { color: #b56b1a; }
+.pw-staffCard.ui-draggable-helper .pw-statS,
+.pw-staffCard.ui-draggable-dragging .pw-statS { color: #1a7a3a; }
+.pw-staffCard.ui-draggable-helper .pw-statR,
+.pw-staffCard.ui-draggable-dragging .pw-statR { color: #8E44AD; }
+.pw-staffCard.ui-draggable-helper .pw-statLow,
+.pw-staffCard.ui-draggable-dragging .pw-statLow { color: #c0392b; font-weight: bold; }
+.pw-staffCard.ui-draggable-helper .pw-statOk,
+.pw-staffCard.ui-draggable-dragging .pw-statOk { color: #b56b1a; font-weight: bold; }
+.pw-staffCard.ui-draggable-helper .pw-statGood,
+.pw-staffCard.ui-draggable-dragging .pw-statGood { color: #1a7a3a; font-weight: bold; }
+.acPortWorkshop .pw-statT { color: #1a5499; }
+.acPortWorkshop .pw-statD { color: #b56b1a; }
+.acPortWorkshop .pw-statS { color: #1a7a3a; }
+.acPortWorkshop .pw-statR { color: #8E44AD; }
+/* Stat value tiers (visual indicator only — actual math uses raw value):
+   < 280 = weak, 280-320 = ok, > 320 = good. */
+.acPortWorkshop .pw-statLow  { color: #c0392b; font-weight: bold; }
+.acPortWorkshop .pw-statOk   { color: #b56b1a; font-weight: bold; }
+.acPortWorkshop .pw-statGood { color: #1a7a3a; font-weight: bold; }
+
+/* TAG-mode styling for Port Game... is now handled in port.js (post-render
+   class swap to btn-research-blue + icon img patching), matching the pattern
+   vacation.js uses for "Send ALL staff on vacation". No custom CSS needed. */
+/* Task slots laid out 3-across so they fit one row. Single column was
+   wasting vertical space and forcing scroll on smaller screens. */
+.acPortWorkshop .pw-tasksGrid {
+    display: flex;
+}
+.acPortWorkshop .pw-tasksGrid > * + * { margin-left: 8px; }
+.acPortWorkshop .pw-task {
+    background: #fff;
+    border: 2px solid #b7b7b7;
+    border-radius: 5px;
+    padding: 6px 8px;
+    flex: 1;
+    min-width: 0;
+}
+.acPortWorkshop .pw-taskHeader {
+    display: block;
+    font-size: 9.5pt; margin-bottom: 4px;
+}
+.acPortWorkshop .pw-taskName { font-weight: bold; display: block; margin-bottom: 2px; }
+.acPortWorkshop .pw-taskStats { display: block; font-size: 9pt; color: #212121; opacity: 0.7; }
+.acPortWorkshop .pw-statTag {
+    display: inline-block; padding: 1px 6px; background: #F9E5C5;
+    border-radius: 3px; margin-left: 3px; font-size: 8.5pt; font-weight: bold;
+}
+.acPortWorkshop .pw-statTag-T { background: #d4e1f5; color: #1a5499; }
+.acPortWorkshop .pw-statTag-D { background: #f5d8c0; color: #b56b1a; }
+.acPortWorkshop .pw-statTag-S { background: #d4f0d8; color: #1a7a3a; }
+.acPortWorkshop .pw-statTag-R { background: #e8d8f0; color: #8E44AD; }
+.acPortWorkshop .pw-slot {
+    background: #F9E5C5;
+    border: 2px dashed #b7b7b7;
+    border-radius: 4px;
+    padding: 6px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.acPortWorkshop .pw-slotFilled {
+    border-style: solid;
+    background: #fff;
+    cursor: pointer;
+}
+.acPortWorkshop .pw-slotHover {
+    background: #F9CE89;
+    border-color: #FAA51A;
+}
+.acPortWorkshop .pw-slotContent {
+    display: flex; align-items: center;
+    font-size: 10pt;
+}
+.acPortWorkshop .pw-slotContent > * + * { margin-left: 12px; }
+.acPortWorkshop .pw-slotStaff { font-weight: bold; font-size: 11pt; }
+.acPortWorkshop .pw-slotFit { font-size: 9pt; }
+.acPortWorkshop .pw-fitGreat { color: #1a7a3a; }
+.acPortWorkshop .pw-fitOk    { color: #b56b1a; }
+.acPortWorkshop .pw-fitPoor  { color: #c0392b; }
+.acPortWorkshop .pw-emptyHint {
+    color: #212121; opacity: 0.55; font-size: 10pt; font-style: italic;
+}
+.acPortWorkshop .pw-preview {
+    background: #F9E5C5;
+    border: 1px solid #FFD17B;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 11pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.acPortWorkshop .pw-preview > * + * { margin-left: 30px; }
+.acPortWorkshop .pw-previewRow {
+    display: flex;
+    align-items: baseline;
+}
+.acPortWorkshop .pw-previewRow > * + * { margin-left: 6px; }
+.acPortWorkshop .pw-previewLabel { color: #212121; opacity: 0.7; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; }
+.acPortWorkshop .pw-previewValue { font-weight: bold; font-size: 13pt; color: #212121; }
+
+/* ── Dark mode (ACM) ─────────────────────────── */
+body.ac-dark-mode .acPortWorkshop {
+    background: #201d15;
+    border-color: #7a5c12;
+    color: #ddd5b5;
+    box-shadow: 0 0 30px rgba(122, 92, 18, 0.16), 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+body.ac-dark-mode .acPortWorkshop .pw-header {
+    background: transparent;
+    border-bottom-color: #1b4878;
+}
+body.ac-dark-mode .acPortWorkshop .pw-title { color: #ddd5b5; }
+body.ac-dark-mode .acPortWorkshop .pw-subtitle { color: #a89a72; }
+/* dark mode keeps the red close bubble — same colour as light theme */
+body.ac-dark-mode .acPortWorkshop .pw-pickerSelect,
+body.ac-dark-mode .acPortWorkshop .pw-staffCard,
+body.ac-dark-mode .acPortWorkshop .pw-task,
+body.ac-dark-mode .acPortWorkshop .pw-slotFilled {
+    background: #252015;
+    color: #ddd5b5;
+    border-color: #5a5040;
+}
+body.ac-dark-mode .acPortWorkshop .pw-slot {
+    background: #201d15;
+    border-color: #5a5040;
+}
+body.ac-dark-mode .acPortWorkshop .pw-slot.pw-slotFilled {
+    background: #252015;
+    border-color: #5a5040;
+    border-style: solid;
+}
+body.ac-dark-mode .acPortWorkshop .pw-slot.pw-slotHover {
+    background: #3d3418;
+    border-color: #c04f00;
+}
+body.ac-dark-mode .acPortWorkshop .pw-sliderTrack { background: #252015; border-color: #5a5040; }
+body.ac-dark-mode .acPortWorkshop .pw-preview {
+    background: rgba(255, 240, 190, 0.06);
+    border-color: #5a5040;
+}
+body.ac-dark-mode .acPortWorkshop .pw-pickerInfo {
+    background: rgba(255, 240, 190, 0.06);
+    color: #a89a72;
+}
+body.ac-dark-mode .acPortWorkshop .pw-buttons {
+    background: rgba(255, 240, 190, 0.04);
+    border-top-color: #5a5040;
+}
+body.ac-dark-mode .acPortWorkshop .pw-section { border-bottom-color: rgba(255, 220, 150, 0.18); }
+body.ac-dark-mode .acPortWorkshop .pw-section h4,
+body.ac-dark-mode .acPortWorkshop .pw-sliderLabel,
+body.ac-dark-mode .acPortWorkshop .pw-sliderValue,
+body.ac-dark-mode .acPortWorkshop .pw-previewValue,
+body.ac-dark-mode .acPortWorkshop .pw-pickPlatformName,
+body.ac-dark-mode .acPortWorkshop .pw-staffName,
+body.ac-dark-mode .acPortWorkshop .pw-taskName,
+body.ac-dark-mode .acPortWorkshop .pw-pickerLabel {
+    color: #ddd5b5;
+}
+body.ac-dark-mode .acPortWorkshop .pw-sliderHint,
+body.ac-dark-mode .acPortWorkshop .pw-previewLabel,
+body.ac-dark-mode .acPortWorkshop .pw-pickPlatformSub,
+body.ac-dark-mode .acPortWorkshop .pw-pickPlatformHint,
+body.ac-dark-mode .acPortWorkshop .pw-taskStats,
+body.ac-dark-mode .acPortWorkshop .pw-emptyHint {
+    color: #a89a72;
+}
+body.ac-dark-mode .acPortWorkshop .pw-fitGreat { color: #6cdd97; }
+body.ac-dark-mode .acPortWorkshop .pw-fitOk { color: #e3a15b; }
+body.ac-dark-mode .acPortWorkshop .pw-fitPoor { color: #ef766a; }
+body.ac-dark-mode .acPortWorkshop .pw-pickPlatformBtn {
+    background: #252015;
+    border-color: #5a5040;
+    color: #ddd5b5;
+}
+body.ac-dark-mode .acPortWorkshop .pw-pickPlatformBtn:hover {
+    background: #3d3418;
+    border-color: #7a5c12;
+}
+body.ac-dark-mode .pw-staffCard.ui-draggable-helper,
+body.ac-dark-mode .pw-staffCard.ui-draggable-dragging {
+    background: #252015;
+    border-color: #5a5040;
+    color: #ddd5b5;
+}
+body.ac-dark-mode .acPortWorkshop .pw-statT,
+body.ac-dark-mode .pw-staffCard.ui-draggable-helper .pw-statT,
+body.ac-dark-mode .pw-staffCard.ui-draggable-dragging .pw-statT { color: #63a7e8; }
+body.ac-dark-mode .acPortWorkshop .pw-statD,
+body.ac-dark-mode .pw-staffCard.ui-draggable-helper .pw-statD,
+body.ac-dark-mode .pw-staffCard.ui-draggable-dragging .pw-statD { color: #e3a15b; }
+body.ac-dark-mode .acPortWorkshop .pw-statS,
+body.ac-dark-mode .pw-staffCard.ui-draggable-helper .pw-statS,
+body.ac-dark-mode .pw-staffCard.ui-draggable-dragging .pw-statS { color: #6cdd97; }
+body.ac-dark-mode .acPortWorkshop .pw-statR,
+body.ac-dark-mode .pw-staffCard.ui-draggable-helper .pw-statR,
+body.ac-dark-mode .pw-staffCard.ui-draggable-dragging .pw-statR { color: #ce93d8; }
+body.ac-dark-mode .acPortWorkshop .pw-statLow,
+body.ac-dark-mode .pw-staffCard.ui-draggable-helper .pw-statLow,
+body.ac-dark-mode .pw-staffCard.ui-draggable-dragging .pw-statLow { color: #ef766a; }
+body.ac-dark-mode .acPortWorkshop .pw-statOk,
+body.ac-dark-mode .pw-staffCard.ui-draggable-helper .pw-statOk,
+body.ac-dark-mode .pw-staffCard.ui-draggable-dragging .pw-statOk { color: #e3a15b; }
+body.ac-dark-mode .acPortWorkshop .pw-statGood,
+body.ac-dark-mode .pw-staffCard.ui-draggable-helper .pw-statGood,
+body.ac-dark-mode .pw-staffCard.ui-draggable-dragging .pw-statGood { color: #6cdd97; }
+/* Task stat chips: the base pastel fills carry dark text, so they are
+   replaced by a translucent chip with the lightened stat colours above. */
+body.ac-dark-mode .acPortWorkshop .pw-statTag { background: rgba(255, 255, 255, 0.08); }
+body.ac-dark-mode .acPortWorkshop .pw-statTag-T { color: #63a7e8; }
+body.ac-dark-mode .acPortWorkshop .pw-statTag-D { color: #e3a15b; }
+body.ac-dark-mode .acPortWorkshop .pw-statTag-S { color: #6cdd97; }
+body.ac-dark-mode .acPortWorkshop .pw-statTag-R { color: #ce93d8; }
+/* The base rules mute secondary text with opacity; this block sets its own
+   muted colours, so the opacity is reset to keep them at full strength. */
+body.ac-dark-mode .acPortWorkshop .pw-subtitle,
+body.ac-dark-mode .acPortWorkshop .pw-pickerInfo,
+body.ac-dark-mode .acPortWorkshop .pw-sliderHint,
+body.ac-dark-mode .acPortWorkshop .pw-previewLabel,
+body.ac-dark-mode .acPortWorkshop .pw-pickPlatformSub,
+body.ac-dark-mode .acPortWorkshop .pw-taskStats,
+body.ac-dark-mode .acPortWorkshop .pw-emptyHint { opacity: 1; }
+
+/* ── TAG-mode styling — pixel-matches TAG's .windowBorder ──
+   Sourced from TAG modals.css + general.css + buttons.css. Each rule
+   either copies a TAG selector verbatim or mirrors its gradient/color
+   so the workshop is visually indistinguishable from a native TAG dialog.
+   Applied only when the dialog has the acPortWorkshopTag class (port.js
+   adds it when tagMod is detected). */
+.acPortWorkshop.acPortWorkshopTag {
+    /* TAG .windowBorder */
+    background: linear-gradient(to bottom, #f2f2f2 0, #e5eef3 100%) !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    color: #4c5660 !important;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3) !important;
+    font-family: 'Roboto', 'Open Sans', 'Segoe UI', sans-serif !important;
+    /* Close button positions outside the dialog top-right; both axes must
+       be visible (overflow-y: auto on the base rule would otherwise clip). */
+    overflow: visible !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
+.acPortWorkshop.acPortWorkshopTag * {
+    font-family: 'Roboto', 'Open Sans', 'Segoe UI', sans-serif !important;
+}
+/* TAG title is centered + bordered-bottom, no left/right header layout */
+.acPortWorkshop.acPortWorkshopTag .pw-header {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid #d0d3d5;
+    padding: 15px 0 !important;
+    display: block;
+    text-align: center;
+    position: relative;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-title {
+    color: #4c5660 !important;
+    font-weight: 600 !important;
+    font-size: 1.1rem;
+    text-align: center;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-subtitle {
+    color: #8a9398;
+    font-size: 0.7rem;
+    text-align: center;
+    margin-top: 2px;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-pickerLabel,
+.acPortWorkshop.acPortWorkshopTag .pw-staffName,
+.acPortWorkshop.acPortWorkshopTag .pw-taskName {
+    color: #4c5660;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-pickerInfo,
+.acPortWorkshop.acPortWorkshopTag .pw-taskStats,
+.acPortWorkshop.acPortWorkshopTag .pw-emptyHint {
+    color: #8a9398;
+}
+/* The base rules mute secondary text with opacity; TAG uses its own muted
+   colour (#8a9398), so the opacity is reset. Covers TAG light and dark. */
+.acPortWorkshop.acPortWorkshopTag .pw-subtitle,
+.acPortWorkshop.acPortWorkshopTag .pw-pickerInfo,
+.acPortWorkshop.acPortWorkshopTag .pw-sliderHint,
+.acPortWorkshop.acPortWorkshopTag .pw-previewLabel,
+.acPortWorkshop.acPortWorkshopTag .pw-platformShare,
+.acPortWorkshop.acPortWorkshopTag .pw-pickPlatformSub,
+.acPortWorkshop.acPortWorkshopTag .pw-taskStats,
+.acPortWorkshop.acPortWorkshopTag .pw-emptyHint { opacity: 1; }
+/* Close button styling now owned by TAG/vanilla via UI.closeButtonTemplate. */
+/* Sections: just bottom-border, no own background. TAG dialogs are
+   one flat pane. */
+.acPortWorkshop.acPortWorkshopTag .pw-section {
+    border-bottom: 2px solid #d0d3d5;
+    background: transparent;
+    padding: 12px 18px;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-section h4 {
+    color: #4c5660;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    margin: 0 0 8px;
+}
+/* Picker select, staff cards, tasks, filled slots — all use the same
+   TAG light-grey gradient panel (matches selectableGameFeatureItem). */
+.acPortWorkshop.acPortWorkshopTag .pw-pickerSelect,
+.acPortWorkshop.acPortWorkshopTag .pw-staffCard,
+.acPortWorkshop.acPortWorkshopTag .pw-task,
+.acPortWorkshop.acPortWorkshopTag .pw-slotFilled {
+    background: linear-gradient(to bottom, #f2f2f2 0, #e5eef3 100%);
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.20);
+    color: #4c5660;
+    border-radius: 5px;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-slot {
+    background: rgba(138, 147, 152, 0.10);
+    border: 2px dashed #8a9398;
+    color: #4c5660;
+    border-radius: 5px;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-slot.pw-slotFilled {
+    background: linear-gradient(to bottom, #f2f2f2 0, #e5eef3 100%);
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.20);
+}
+.acPortWorkshop.acPortWorkshopTag .pw-slot.pw-slotHover {
+    background: linear-gradient(#cff0ff, #bdecff);
+    border-color: #00aeef;
+}
+/* TAG slider: 30px tall, yellow-orange range gradient, tall vertical handle */
+.acPortWorkshop.acPortWorkshopTag .pw-sliderTrack {
+    background: #8a9398;
+    border: 0;
+    border-radius: 5px;
+    height: 30px;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-sliderFill {
+    height: 30px;
+    border-radius: 5px;
+}
+/* TAG mode: re-assert per-slider colours, otherwise the bare TAG fill
+   rule above replaces the role-colours with a single yellow gradient. */
+.acPortWorkshop.acPortWorkshopTag .pw-sliderKey-dev    .pw-sliderFill { background: linear-gradient(to right, #f7941d, #ed6620); }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderKey-polish .pw-sliderFill { background: linear-gradient(to right, #2bc4b0, #16a085); }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderKey-hype   .pw-sliderFill { background: linear-gradient(to right, #ce93d8, #8b61ff); }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderKey-dev    .pw-sliderThumb { background: #b04e10; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderKey-polish .pw-sliderThumb { background: #0e6a58; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderKey-hype   .pw-sliderThumb { background: #5b3aae; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderThumb {
+    background: #4c5660;
+    border: 0;
+    border-radius: 2px;
+    width: 12px;
+    height: 45px;
+    top: -7.5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    transform: translateX(-6px);
+    -webkit-transform: translateX(-6px);
+}
+.acPortWorkshop.acPortWorkshopTag .pw-sliderRow { margin-bottom: 6px; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderLabel { color: #4c5660; font-weight: bold; font-size: 0.8rem; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderValue { color: #4c5660; font-size: 0.8rem; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderHint { color: #8a9398; font-size: 0.7rem; }
+.acPortWorkshop.acPortWorkshopTag .pw-preview {
+    background: rgba(138, 147, 152, 0.10);
+    border: 0;
+    border-top: 2px solid #d0d3d5;
+    border-bottom: 2px solid #d0d3d5;
+    border-radius: 0;
+    color: #4c5660;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-previewLabel { color: #8a9398; }
+.acPortWorkshop.acPortWorkshopTag .pw-previewValue { color: #4c5660; }
+/* Footer buttons centered, no top border to match TAG dialog flow */
+.acPortWorkshop.acPortWorkshopTag .pw-buttons {
+    background: transparent;
+    border: 0;
+    padding: 15px;
+    justify-content: center;
+}
+/* Native TAG button classes own all colours and interaction states. */
+.acPortWorkshop.acPortWorkshopTag .acPortBtn {
+    border-radius: 5px;
+    font-weight: 600;
+    padding: 10px 15px;
+    font-size: 0.8rem;
+}
+
+/* ── TAG dark ─ TAG itself adds body.dark-mode when its dark mode is on.
+   Mirrors TAG's .dark-mode .windowBorder gradient + colors.            */
+body.dark-mode .acPortWorkshop.acPortWorkshopTag {
+    background: linear-gradient(to bottom, #474b53 0, #363940 100%) !important;
+    color: #c1cedf !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-header {
+    border-bottom-color: #232323 !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-title { color: #c1cedf !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-subtitle { color: #8a9398 !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-section {
+    border-bottom-color: #232323 !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag h4,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-section h4 {
+    color: #c1cedf !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-sliderLabel { color: #c1cedf !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-sliderValue { color: #c1cedf !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-previewValue { color: #c1cedf !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-staffName { color: #c1cedf !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-taskName { color: #c1cedf !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickPlatformName { color: #c1cedf !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickerLabel { color: #c1cedf !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-sliderHint,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-previewLabel,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickPlatformSub,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickPlatformHint,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickerInfo,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-taskStats,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-emptyHint {
+    color: #8a9398 !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickerSelect,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-staffCard,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-task,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-slotFilled {
+    background: linear-gradient(to bottom, #474b53 0, #363940 100%) !important;
+    border: 0 !important;
+    color: #c1cedf !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-slot {
+    background: rgba(193, 206, 223, 0.06) !important;
+    border-color: #50545c !important;
+    color: #c1cedf !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-slot.pw-slotFilled {
+    background: linear-gradient(to bottom, #474b53 0, #363940 100%) !important;
+    border: 0 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.20);
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-slot.pw-slotHover {
+    background: linear-gradient(#50545c, #40434a) !important;
+    border: 2px dashed #8a9398 !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-sliderTrack { background: #50545c !important; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-preview {
+    background: rgba(193, 206, 223, 0.06) !important;
+    border-color: #232323 !important;
+    color: #c1cedf !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-buttons { border-top-color: #232323 !important; }
+/* Stat, tier and fit colours lightened for the dark gradient, same set as
+   the ACM dark block. The dragged clone lives outside .acPortWorkshop and
+   keeps the pw-staffCardTag class, so it is matched separately. */
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statT,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper .pw-statT,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-statT { color: #63a7e8; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statD,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper .pw-statD,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-statD { color: #e3a15b; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statS,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper .pw-statS,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-statS { color: #6cdd97; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statR,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper .pw-statR,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-statR { color: #ce93d8; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statLow,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper .pw-statLow,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-statLow { color: #ef766a; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statOk,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper .pw-statOk,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-statOk { color: #e3a15b; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statGood,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-helper .pw-statGood,
+body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-statGood { color: #6cdd97; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-fitGreat { color: #6cdd97; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-fitOk { color: #e3a15b; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-fitPoor { color: #ef766a; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statTag { background: rgba(255, 255, 255, 0.08); }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statTag-T { color: #63a7e8; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statTag-D { color: #e3a15b; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statTag-S { color: #6cdd97; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statTag-R { color: #ce93d8; }
+
+
+/* ── HOVER + visual platform picker + TAG close button ───────────────── */
+
+/* Visual platform picker (matches vanilla new-game platform selector). */
+.acPortWorkshop .pw-platformGrid {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+}
+.acPortWorkshop .pw-platformGrid > * + * { margin-left: 6px; }
+.acPortWorkshop .pw-platformCard {
+    flex: 0 0 auto;
+    width: 92px;
+    background: #fff;
+    border: 2px solid #b7b7b7;
+    border-radius: 5px;
+    padding: 4px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.10);
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.acPortWorkshop .pw-platformCard:hover {
+    border-color: #FAA51A;
+    background: #F9CE89;
+    transform: translateY(-1px);
+}
+.acPortWorkshop .pw-platformCard[data-selected="1"] {
+    border-color: #1a7a3a;
+    background: #e8f5ec;
+    box-shadow: 0 2px 6px rgba(26, 122, 58, 0.3);
+}
+.acPortWorkshop .pw-platformImgBox {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.acPortWorkshop .pw-platformImg {
+    max-width: 100%;
+    max-height: 44px;
+}
+.acPortWorkshop .pw-platformName {
+    font-size: 8.5pt;
+    font-weight: bold;
+    color: #212121;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.acPortWorkshop .pw-platformShare {
+    font-size: 8pt;
+    color: #212121;
+    opacity: 0.7;
+}
+
+/* ── TAG hover + platform card + close button ──────────────────────── */
+
+.acPortWorkshop.acPortWorkshopTag .pw-platformCard {
+    background: linear-gradient(to bottom, #f2f2f2 0, #e5eef3 100%);
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.20);
+    color: #4c5660;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-platformCard:hover {
+    background: linear-gradient(#cff0ff, #bdecff);
+}
+.acPortWorkshop.acPortWorkshopTag .pw-platformCard[data-selected="1"] {
+    background: linear-gradient(#cff0ff, #bdecff);
+    box-shadow: 0 2px 6px rgba(0, 174, 239, 0.4);
+}
+.acPortWorkshop.acPortWorkshopTag .pw-platformName { color: #4c5660; }
+.acPortWorkshop.acPortWorkshopTag .pw-platformShare { color: #8a9398; }
+
+/* Better TAG text contrast for h4 + value text */
+.acPortWorkshop.acPortWorkshopTag .pw-section h4 {
+    color: #4c5660;
+    font-size: 10pt;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-previewLabel { color: #8a9398; }
+.acPortWorkshop.acPortWorkshopTag .pw-previewValue { color: #4c5660; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderLabel { color: #4c5660; font-weight: bold; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderHint { color: #8a9398; }
+.acPortWorkshop.acPortWorkshopTag .pw-sliderValue { color: #4c5660; }
+
+
+/* darkMode.css has important hover rules for native buttons. Keep the
+   disabled primary visibly disabled when the pointer happens to be over it. */
+body.ac-dark-mode .acPortWorkshop .acPortBtnDisabled:hover {
+    background: #2e2818 !important;
+    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%) !important;
+    border-color: #5a5040 !important;
+    color: #9a8e78 !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-platformCard {
+    background: linear-gradient(to bottom, #474b53 0, #363940 100%);
+    color: #c1cedf;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-platformCard:hover {
+    background: linear-gradient(#50545c, #40434a);
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-platformCard[data-selected="1"] {
+    background: linear-gradient(#1a4860, #003d5c);
+    box-shadow: 0 2px 6px rgba(0, 174, 239, 0.4);
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-platformName { color: #c1cedf; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-platformShare { color: #8a9398; }
+
+
+/* ── Pick Platform button (inside workshop) ─────────────────────────── */
+.acPortWorkshop .pw-pickPlatformBtn {
+    display: block;
+    width: 100%;
+    background: #fff;
+    border: 2px solid #b7b7b7;
+    border-radius: 5px;
+    padding: 6px 10px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: left;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+}
+.acPortWorkshop .pw-pickPlatformBtn:hover {
+    background: #F9CE89;
+    border-color: #FAA51A;
+}
+.acPortWorkshop .pw-pickPlatformInner {
+    display: flex;
+    align-items: center;
+}
+.acPortWorkshop .pw-pickPlatformInner > * + * { margin-left: 12px; }
+.acPortWorkshop .pw-pickPlatformImg {
+    max-width: 48px;
+    max-height: 36px;
+}
+.acPortWorkshop .pw-pickPlatformMeta {
+    flex: 1;
+    min-width: 0;
+}
+.acPortWorkshop .pw-pickPlatformName {
+    font-weight: bold;
+    font-size: 11pt;
+    color: #212121;
+}
+.acPortWorkshop .pw-pickPlatformSub {
+    font-size: 9pt;
+    color: #212121;
+    opacity: 0.7;
+}
+/* Genre/audience knowledge rows (vanilla's Knowledge hint markup, which
+   carries its own .green/.red spans) below the target platform. Muted via
+   the colour's alpha rather than opacity so the coloured spans stay at
+   full strength. */
+.acPortWorkshop .pw-pickPlatformHint {
+    font-size: 8.5pt;
+    line-height: 1.3;
+    margin-top: 2px;
+    color: rgba(33, 33, 33, 0.7);
+}
+
+/* TAG variants for Pick Platform button */
+.acPortWorkshop.acPortWorkshopTag .pw-pickPlatformBtn {
+    background: linear-gradient(to bottom, #f2f2f2 0, #e5eef3 100%);
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.20);
+    color: #4c5660;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-pickPlatformBtn:hover {
+    background: linear-gradient(#cff0ff, #bdecff);
+}
+.acPortWorkshop.acPortWorkshopTag .pw-pickPlatformName { color: #4c5660; }
+.acPortWorkshop.acPortWorkshopTag .pw-pickPlatformSub,
+.acPortWorkshop.acPortWorkshopTag .pw-pickPlatformHint { color: #8a9398; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickPlatformBtn {
+    background: linear-gradient(to bottom, #474b53 0, #363940 100%);
+    color: #c1cedf;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickPlatformBtn:hover {
+    background: linear-gradient(#50545c, #40434a);
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickPlatformName { color: #c1cedf; }
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickPlatformSub,
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-pickPlatformHint { color: #8a9398; }
+
+/* ── Pick Platform modal (custom, z-index 50100+) ──
+   The dialog itself is positioned/sized inline from port.js so vanilla +
+   TAG CSS for .windowBorder / .selectionOverlayContainer / .platformButton
+   does the heavy styling. Only the selected-row highlight is added here. */
+#acPortPickerDialog .platformButton {
+    display: block;
+    width: auto;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+#acPortPickerDialog .platformButton[data-selected="1"] {
+    box-shadow: 0 0 0 3px rgba(244, 122, 32, 0.75), 0 1px 3px rgba(0,0,0,0.20);
+}
+body.ac-dark-mode #acPortPickerDialog .platformButton[data-selected="1"] {
+    box-shadow: 0 0 0 3px rgba(192, 79, 0, 0.8), 0 1px 3px rgba(0,0,0,0.20);
+}
+body.acTagMod #acPortPickerDialog .platformButton[data-selected="1"] {
+    box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.7), 0 1px 3px rgba(0,0,0,0.20);
+}
+/* ── Workshop port-title rename ────────────────────────────────────────
+   Pencil button next to the auto-generated port title in the workshop
+   header. Click the pencil (or the title itself) to switch the title
+   display for an inline input; Enter or blur commits, Escape cancels.
+   Styled to read like vanilla GDT's "is ready!" rename pencil — small
+   themed button next to the title.
+   ──────────────────────────────────────────────────────────────────── */
+.acPortWorkshop .pw-titleRow {
+    display: inline-block;
+    vertical-align: middle;
+}
+.acPortWorkshop .pw-titleRow .pw-title {
+    display: inline-block;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.acPortWorkshop .pw-titleEdit {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 10px;
+    padding: 4px 7px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    line-height: 0;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.75;
+    -webkit-user-select: none;
+    -webkit-transition: opacity 0.15s ease, background 0.15s ease;
+    transition: opacity 0.15s ease, background 0.15s ease;
+}
+.acPortWorkshop .pw-titleEdit svg {
+    display: block;
+}
+.acPortWorkshop .pw-titleEdit:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.16);
+}
+.acPortWorkshop .pw-titleInput {
+    display: inline-block;
+    vertical-align: middle;
+    width: 70%;
+    max-width: 540px;
+    font-family: inherit;
+    font-size: 14pt;
+    font-weight: bold;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid #b7b7b7;
+    border-radius: 3px;
+    padding: 4px 10px;
+    margin: 0;
+    outline: none;
+    box-sizing: border-box;
+}
+.acPortWorkshop .pw-titleInput:focus {
+    border-color: #F47A20;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* ACM dark mode (vanilla cream theme darkened) */
+body.ac-dark-mode .acPortWorkshop .pw-titleEdit {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: #5a5040;
+}
+body.ac-dark-mode .acPortWorkshop .pw-titleEdit:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+body.ac-dark-mode .acPortWorkshop .pw-titleInput {
+    background: rgba(255, 240, 190, 0.06);
+    border-color: #5a5040;
+    color: #ddd5b5;
+}
+body.ac-dark-mode .acPortWorkshop .pw-titleInput:focus {
+    border-color: #7a5c12;
+    background: rgba(255, 240, 190, 0.10);
+}
+
+/* TAG mode (slate-blue palette) */
+.acPortWorkshop.acPortWorkshopTag .pw-titleEdit {
+    background: linear-gradient(to bottom, #f2f2f2 0, #e5eef3 100%);
+    border: 0;
+    border-radius: 5px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+    color: #4c5660;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-titleEdit:hover {
+    background: linear-gradient(#cff0ff, #bdecff);
+}
+.acPortWorkshop.acPortWorkshopTag .pw-titleInput {
+    background: #fff;
+    border: 0;
+    border-radius: 5px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+    color: #4c5660;
+}
+.acPortWorkshop.acPortWorkshopTag .pw-titleInput:focus {
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(0, 174, 239, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-titleEdit {
+    background: linear-gradient(to bottom, #474b53 0, #363940 100%);
+    color: #c1cedf;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-titleEdit:hover {
+    background: linear-gradient(#50545c, #40434a);
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-titleInput {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 0 !important;
+    color: #c1cedf !important;
+}
+body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-titleInput:focus {
+    background: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 0 0 2px rgba(0, 174, 239, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,365 @@
+/* ************************************************************************************
+ * FILE: notes.css
+ * MOD:  All the Consoles – Definitive Edition
+ * ************************************************************************************
+ * Two-pane "Notes" panel. Reuses the cream / TAG / TAG-dark theming pattern from
+ * helpGuide.css. The acShow / acHide animation is scoped to #acNotesWindow here.
+ * ********************************************************************************** */
+
+/* ─── BACKDROP ───────────────────────────────────────────────── */
+#acNotesBackdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+}
+
+/* ─── WINDOW ─────────────────────────────────────────────────── */
+#acNotesWindow {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    z-index: 9999;
+    width: 720px;
+    color: #212121;
+    cursor: default;
+    background-color: #FFF9EF;
+    border: 5px solid #FFD17B;
+    opacity: 0.2;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transform-origin: 50% 50%;
+    -webkit-transform-origin: 50% 50%;
+    -webkit-transform: translate(-50%, -50%) perspective(500px) scale(0.85) rotateX(10deg);
+}
+
+    #acNotesWindow.acShow {
+        opacity: 1;
+        transform: translate(-50%, -50%) perspective(500px) scale(1) rotateX(0deg);
+        -webkit-transform: translate(-50%, -50%) perspective(500px) scale(1) rotateX(0deg);
+        transition: 0.2s ease-out;
+        -webkit-transition: 0.2s ease-out;
+    }
+
+    #acNotesWindow.acHide {
+        opacity: 0.2;
+        transform: translate(-50%, -50%) perspective(500px) scale(0.85) rotateX(10deg);
+        -webkit-transform: translate(-50%, -50%) perspective(500px) scale(0.85) rotateX(10deg);
+        transition: 0.1s ease-out;
+        -webkit-transition: 0.1s ease-out;
+    }
+
+/* ─── TITLE BAR ──────────────────────────────────────────────── */
+/* The size of the game's window titles, as the charts window's. */
+.acNotesTitle {
+    color: #252525;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 26pt;
+    line-height: 1.36;
+    font-weight: bolder;
+    letter-spacing: 0.02em;
+    text-align: center;
+    border-bottom: 1px solid #004E8D;
+    margin: 8px 24px 0;
+    padding-bottom: 6px;
+}
+
+/* ─── BODY: TWO PANES ────────────────────────────────────────── */
+.acNotesBody {
+    display: flex;
+    height: 62vh;
+    margin: 10px 14px 0;
+    border: 1px solid rgba(0, 78, 141, 0.25);
+}
+
+/* ─── LEFT PANE: NEW-NOTE BOX + LIST ─────────────────────────── */
+.acNotesList {
+    width: 38%;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.03);
+    border-right: 1px solid rgba(0, 78, 141, 0.25);
+}
+
+.acNotesNewBox {
+    flex: none;
+    margin: 8px;
+    padding: 11px 8px;
+    text-align: center;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 10.5pt;
+    font-weight: bold;
+    color: #9a6a00;
+    background: rgba(255, 209, 123, 0.25);
+    border: 2px dashed #FFD17B;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+    .acNotesNewBox:hover {
+        background: rgba(255, 209, 123, 0.5);
+    }
+
+    .acNotesNewBox:active {
+        background: rgba(255, 209, 123, 0.7);
+    }
+
+.acNotesRows {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 8px;
+}
+
+.acNotesRow {
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 10.5pt;
+    color: #212121;
+    padding: 5px 8px 5px 15px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+}
+
+    .acNotesRow:hover {
+        background: rgba(255, 209, 123, 0.35);
+    }
+
+    .acNotesRowActive {
+        background: rgba(255, 209, 123, 0.6);
+        border-left-color: #FFD17B;
+        color: #111;
+        font-weight: bold;
+    }
+
+.acNotesRowLabel {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.acNotesRowLabelEmpty {
+    font-style: italic;
+    opacity: 0.55;
+    font-weight: normal;
+}
+
+.acNotesDelBtn {
+    flex: none;
+    margin-left: 6px;
+    padding: 0 5px;
+    font-size: 11pt;
+    line-height: 1;
+    color: #c0392b;
+    opacity: 0;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+    .acNotesRow:hover .acNotesDelBtn {
+        opacity: 0.7;
+    }
+
+    .acNotesDelBtn:hover {
+        opacity: 1;
+        background: rgba(192, 57, 43, 0.15);
+    }
+
+.acNotesDelArmed {
+    opacity: 1;
+    font-size: 8pt;
+    font-weight: bold;
+    color: #fff;
+    background: #c0392b;
+    padding: 2px 6px;
+}
+
+    .acNotesDelArmed:hover {
+        opacity: 1;
+        background: #a5311f;
+    }
+
+/* ─── RIGHT PANE: EDITOR ─────────────────────────────────────── */
+.acNotesEditor {
+    width: 62%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 12px 14px;
+}
+
+.acNotesTitleInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 9px;
+    margin-bottom: 8px;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 12pt;
+    font-weight: bold;
+    border: 1px solid #b7b7b7;
+    border-radius: 3px;
+    background: #fff;
+    color: #212121;
+    outline: none;
+}
+
+.acNotesBodyArea {
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 9px;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    border: 1px solid #b7b7b7;
+    border-radius: 3px;
+    background: #fff;
+    color: #212121;
+    outline: none;
+    resize: none;
+}
+
+.acNotesEmpty {
+    margin: auto;
+    text-align: center;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 10.5pt;
+    font-style: italic;
+    opacity: 0.6;
+    padding: 20px;
+}
+
+/* ─── CLOSE BUTTON (matches helpGuide.css .acCloseBtn) ────────── */
+#acNotesWindow .acCloseBtn {
+    display: block;
+    width: 200px;
+    height: 38px;
+    margin: 10px auto 14px;
+    outline: none;
+    cursor: pointer;
+    font-size: 14pt;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    line-height: 38px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    color: black;
+    border: solid 1px #b7b7b7;
+    background: white;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
+}
+
+    #acNotesWindow .acCloseBtn:hover {
+        background: #ededed;
+        background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
+    }
+
+    #acNotesWindow .acCloseBtn:active {
+        color: #999;
+        background-image: -webkit-linear-gradient(top left, #ededed 0%, #fff 100%);
+    }
+
+/* ═══════════════════════════════════════════════════════════════
+   TAG MOD OVERRIDES (light mode)
+   ═══════════════════════════════════════════════════════════════ */
+body.acTagMod .acNotesList {
+    background: rgba(0, 0, 0, 0.04);
+    border-right-color: #d0d3d5;
+}
+
+body.acTagMod .acNotesBody {
+    border-color: #d0d3d5;
+}
+
+body.acTagMod .acNotesNewBox {
+    color: #1f6391;
+    background: rgba(168, 216, 234, 0.3);
+    border-color: #2980b9;
+}
+
+    body.acTagMod .acNotesNewBox:hover {
+        background: rgba(168, 216, 234, 0.55);
+    }
+
+body.acTagMod .acNotesRow {
+    color: #4c5660;
+}
+
+    body.acTagMod .acNotesRow:hover {
+        background: linear-gradient(to bottom, #cff0ff 0%, #bdecff 100%);
+        background-image: -webkit-linear-gradient(top, #cff0ff 0%, #bdecff 100%);
+    }
+
+    body.acTagMod .acNotesRowActive {
+        background: linear-gradient(to bottom, #cff0ff 0%, #bdecff 100%);
+        background-image: -webkit-linear-gradient(top, #cff0ff 0%, #bdecff 100%);
+        border-left-color: #00aeef;
+        color: #4c5660;
+    }
+
+/* Mirrors TAG forms.css input[type=text] (border 0, 5px radius, soft
+   shadow, slate text) so the textarea matches the title input above it,
+   which TAG styles natively. */
+body.acTagMod .acNotesTitleInput,
+body.acTagMod .acNotesBodyArea {
+    background: #fff;
+    border: 0;
+    border-radius: 5px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+    color: #4c5660;
+}
+
+body.acTagMod .acNotesEmpty {
+    color: #4c5660;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TAG MOD DARK MODE OVERRIDES
+   ═══════════════════════════════════════════════════════════════ */
+body.acTagMod.dark-mode .acNotesList {
+    background: rgba(0, 0, 0, 0.18);
+    border-right-color: #232323;
+}
+
+body.acTagMod.dark-mode .acNotesBody {
+    border-color: #232323;
+}
+
+body.acTagMod.dark-mode .acNotesNewBox {
+    color: #7fc4ef;
+    background: rgba(0, 150, 220, 0.15);
+    border-color: #4aa3df;
+}
+
+    body.acTagMod.dark-mode .acNotesNewBox:hover {
+        background: rgba(0, 150, 220, 0.3);
+    }
+
+body.acTagMod.dark-mode .acNotesRow {
+    color: #c1cedf;
+}
+
+    body.acTagMod.dark-mode .acNotesRow:hover {
+        background: linear-gradient(to bottom, #50545c 0%, #40434a 100%);
+        background-image: -webkit-linear-gradient(top, #50545c 0%, #40434a 100%);
+    }
+
+    body.acTagMod.dark-mode .acNotesRowActive {
+        background: linear-gradient(to bottom, #50545c 0%, #40434a 100%);
+        background-image: -webkit-linear-gradient(top, #50545c 0%, #40434a 100%);
+        border-left-color: #00aeef;
+        color: #c1cedf;
+    }
+
+body.acTagMod.dark-mode .acNotesTitleInput,
+body.acTagMod.dark-mode .acNotesBodyArea {
+    background: #2b2e34;
+    border-color: #232323;
+    color: #c1cedf;
+}
+
+body.acTagMod.dark-mode .acNotesEmpty {
+    color: #c1cedf;
+}

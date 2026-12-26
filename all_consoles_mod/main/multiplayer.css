@@ -1,0 +1,608 @@
+/* ************************************************************************************
+ * FILE: multiplayer.css
+ * MOD:  All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+ * ************************************************************************************
+ * Multiplayer sidebar button + window (mpWindow.js). The window frame, text
+ * colour and fonts come from vanilla's .windowBorder, which vanilla, the mod's
+ * dark mode and TAG theme natively; this file adds layout, the status colours
+ * and the player-list scrollbar for the four display modes.
+ * ********************************************************************************** */
+
+/* ── Sidebar button ─────────────────────────────────────────────── */
+#acMpBtn { position: relative; }
+#acMpBtn .acMpIcon { display: block; margin: 7px auto 0; }
+
+#acMpDot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid #FFF9EF;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    display: none;
+}
+#acMpBtn.acMpOk #acMpDot   { display: block; background: #27AE60; }
+#acMpBtn.acMpBusy #acMpDot { display: block; background: #F39C12; }
+#acMpBtn.acMpErr #acMpDot  { display: block; background: #E0392B; }
+.ac-dark-mode #acMpDot { border-color: #201d15; }
+body.acTagMod #acMpDot { border-color: #f2f2f2; }
+body.acTagMod.dark-mode #acMpDot { border-color: #363940; }
+
+/* Unread chat count, bottom-right of the button (the status dot is top-right). */
+#acMpUnread {
+    position: absolute;
+    bottom: -4px;
+    right: -5px;
+    min-width: 10px;
+    height: 16px;
+    padding: 0 3px;
+    border-radius: 9px;
+    border: 2px solid #FFF9EF;
+    background: #E0392B;
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 16px;
+    text-align: center;
+    display: none;
+}
+#acMpBtn.acMpHasUnread #acMpUnread { display: block; }
+.ac-dark-mode #acMpUnread { border-color: #201d15; }
+body.acTagMod #acMpUnread { border-color: #f2f2f2; }
+body.acTagMod.dark-mode #acMpUnread { border-color: #363940; }
+
+/* ── Window ─────────────────────────────────────────────────────── */
+/* gdDialog opens a bare .windowBorder at width "auto" and drops the inline
+   width, so the window grew to the longest unwrapped line (the help text:
+   about 1,550 px at 1080p). A fixed body width makes the text wrap. */
+#acMpWindow .acMpBody { padding: 4px 22px 14px; width: 640px; }
+#acMpWindow .acMpStatus { font-size: 11pt; margin: 2px 0 10px; }
+#acMpWindow .acMpStateDot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    margin-right: 7px; vertical-align: middle; background: #999;
+}
+#acMpWindow .acMpStateDot.acMpOk   { background: #27AE60; }
+#acMpWindow .acMpStateDot.acMpBusy { background: #F39C12; }
+#acMpWindow .acMpStateDot.acMpErr  { background: #E0392B; }
+
+#acMpWindow .acMpLabel { font-size: 10pt; font-weight: bold; margin: 8px 0 3px; }
+#acMpWindow input[type=text] {
+    width: 100%;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    font-size: 11pt;
+    padding: 4px 8px;
+}
+#acMpWindow .acMpRoom { width: 220px; text-transform: uppercase; letter-spacing: 1px; }
+#acMpWindow input.acMpPassword { width: 220px; -webkit-text-security: disc; }
+#acMpWindow .acMpHint { font-size: 9pt; opacity: 0.7; margin-top: 3px; }
+#acMpWindow .acMpSteamRow { display: block; font-size: 10pt; margin-top: 10px; cursor: pointer; }
+/* The game's stylesheets size every input; the checkbox is reset to its
+   native box (it rendered as a 256px white bar in vanilla and TAG). */
+#acMpWindow .acMpSteamRow input[type=checkbox] {
+    -webkit-appearance: checkbox;
+    width: 14px; height: 14px; min-width: 0; padding: 0; border: 0;
+    background: none; box-shadow: none;
+    vertical-align: middle; margin: 0 6px 0 0;
+}
+#acMpWindow .acMpSteamRow input[disabled] + .acMpSteamText { opacity: 0.6; }
+#acMpWindow .acMpPeerSteam { margin-left: 8px; font-size: 9pt; opacity: 0.75; }
+#acMpWindow .acMpRoomRow input[type=text] { width: 220px; vertical-align: middle; }
+#acMpWindow .acMpRoomRow button { vertical-align: middle; margin-left: 8px; }
+
+/* Two views (mpWindow.js render): setup (address, code, password, Join)
+   and, once in a room, the room view (code with Copy, studios, chat).
+   "Change room" opens the setup again on top of the room view. */
+#acMpWindow .acMpBody:not(.acMpSetupOpen) .acMpSetup { display: none; }
+#acMpWindow .acMpBody:not(.acMpInRoom) .acMpRoomBar { display: none; }
+#acMpWindow .acMpBody.acMpInRoom:not(.acMpSetupOpen) .acMpJoin { display: none; }
+#acMpWindow .acMpBody:not(.acMpInRoom) .acMpChatWrap,
+#acMpWindow .acMpBody.acMpSetupOpen .acMpChatWrap { display: none; }
+/* In a room, Leave lives in the room bar; the big button row, the Steam
+   option and the joining help only belong to the setup. */
+#acMpWindow .acMpBody.acMpInRoom .acMpButtons .acMpLeave { display: none; }
+#acMpWindow .acMpBody.acMpInRoom:not(.acMpSetupOpen) .acMpButtons,
+#acMpWindow .acMpBody.acMpInRoom:not(.acMpSetupOpen) .acMpSteamRow,
+#acMpWindow .acMpBody.acMpInRoom .acMpHelp { display: none; }
+/* The studio list belongs to the room view; with the setup open it would
+   push the window past a 768-pixel screen. */
+#acMpWindow .acMpBody.acMpSetupOpen .acMpPlayersHead,
+#acMpWindow .acMpBody.acMpSetupOpen .acMpPlayers { display: none; }
+
+/* ── Multiplayer row on the new-game screen (mpNewGame.js) ───────── */
+#acMpNgBox { margin: 0 10px 6px 20px; }
+#acMpNgBox .acMpNgLabel { font-size: 10pt; font-weight: bold; margin: 6px 0 2px; }
+#acMpNgBox input[type=text] {
+    width: 96%;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    font-size: 12pt;
+    padding: 3px 6px;
+}
+#acMpNgBox #acMpNgCode { text-transform: uppercase; letter-spacing: 1px; }
+#acMpNgBox #acMpNgPw { -webkit-text-security: disc; }
+#acMpNgBox select { width: 96%; }
+/* Create a room / Join a room: two buttons side by side, the selected one in
+   the theme's active colour (mpNewGame.js setTabs). Geometry only here. */
+#acMpNgTabs {
+    display: -webkit-flex;
+    display: flex;
+    margin: 2px 4% 2px;
+}
+#acMpNgTabs .baseButton.acMpNgTab {
+    -webkit-flex: 1 1 0;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 38px;
+    line-height: 1.2;
+    margin: 0 3px;
+    padding: 8px 6px;
+    font-size: 12pt;
+    font-style: normal;
+    white-space: normal;
+}
+#acMpNgBox .baseButton.acMpNgSmall {
+    width: auto;
+    min-width: 96px;
+    height: 30px;
+    line-height: 28px;
+    padding: 0 14px;
+    margin: 6px 6px 0 0;
+    font-size: 12pt;
+    font-style: normal;
+}
+/* TAG main menu: the three-figure glyph gets a little more of the circle
+   than TAG's default 50% (TAG gives its gear and badge 60%). */
+body.acTagMod #mainMenu .acMpMenuButton .iconContainer img { width: 62%; }
+
+/* Name stop under the company or player name field (mpNewGame.js checkNames). */
+.simplemodal-data .acMpNameErr { font-size: 10pt; margin: 3px 0 2px; text-align: center; color: #c0392b; }
+.ac-dark-mode .simplemodal-data .acMpNameErr,
+body.acTagMod.dark-mode .simplemodal-data .acMpNameErr { color: #f08a75; }
+#acMpNgBox .acMpNgLead { font-size: 10pt; margin: 8px 0 2px; }
+#acMpNgBox .acMpNgHint { font-size: 9pt; opacity: 0.8; margin-top: 3px; }
+#acMpNgBox .acMpNgInfo { font-size: 9.5pt; margin-top: 6px; }
+#acMpNgBox .acMpNgOk   { color: #1e8449; }
+#acMpNgBox .acMpNgWarn { color: #b9770e; }
+#acMpNgBox .acMpNgErr  { color: #c0392b; }
+.ac-dark-mode #acMpNgBox .acMpNgOk,
+body.acTagMod.dark-mode #acMpNgBox .acMpNgOk   { color: #6fd39a; }
+.ac-dark-mode #acMpNgBox .acMpNgWarn,
+body.acTagMod.dark-mode #acMpNgBox .acMpNgWarn { color: #f0b860; }
+.ac-dark-mode #acMpNgBox .acMpNgErr,
+body.acTagMod.dark-mode #acMpNgBox .acMpNgErr  { color: #f08a75; }
+
+/* "Pause room" only in New Year sync rooms. */
+#acMpWindow .acMpBody:not(.acMpSyncRoom) .acMpRoomPause { display: none; }
+#acMpWindow select.acMpMode { width: 220px; }
+
+/* ── New Year banner (mpWindow.js updateBanner) ──────────────────────
+   Styled like the status bar box and the mod's "Paused" label. Below
+   vanilla's notification popups (simplemodal zIndex 4500, gdDialog 5000):
+   at 5790 the banner sat on top of a popup opened over the office
+   (syncprobe2 capture 2026-10-05). */
+#acSyncBanner {
+    position: absolute;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    z-index: 4400;
+    display: none;
+    padding: 8px 18px;
+    max-width: 70%;
+    text-align: center;
+    font-size: 13pt;
+    color: #212121;
+    background-color: #FFFFFF;
+    border: 2px solid #A4A4A4;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+#acSyncBanner .acSyncText { display: inline-block; vertical-align: middle; }
+#acSyncBanner .baseButton.acSyncSkip {
+    width: auto;
+    min-width: 96px;
+    height: 30px;
+    line-height: 28px;
+    padding: 0 14px;
+    margin: 0 0 0 12px;
+    font-size: 12pt;
+    vertical-align: middle;
+}
+.ac-dark-mode #acSyncBanner { color: #ddd5b5; background-color: #201d15; border-color: #7a5c12; }
+body.acTagMod #acSyncBanner {
+    color: #4c5660;
+    background: -webkit-linear-gradient(top, #f2f2f2, #e5eef3);
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+}
+body.acTagMod.dark-mode #acSyncBanner { color: #c1cedf; background: -webkit-linear-gradient(top, #474b53, #363940); }
+
+/* New-game Multiplayer row (mpNewGame.js): options locked to the room's
+   settings. TAG's select style shows no disabled state of its own, so a
+   locked select looked editable and ignored clicks. */
+#newGameView select:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Small buttons: vanilla's .baseButton is 180 x 50 px in 16pt. TAG's own
+   button classes are already compact and keep their look. */
+#acMpWindow .baseButton.acMpSmall {
+    width: auto;
+    min-width: 96px;
+    height: 32px;
+    line-height: 30px;
+    padding: 0 14px;
+    margin: 0 0 0 8px;
+    font-size: 12pt;
+}
+
+#acMpWindow .acMpRoomBar { margin: 2px 0 8px; }
+#acMpWindow .acMpLabelInline { font-size: 10pt; font-weight: bold; margin-right: 8px; vertical-align: middle; }
+#acMpWindow .acMpRoomCode { font-size: 15pt; font-weight: bold; letter-spacing: 2px; vertical-align: middle; margin-right: 6px; }
+#acMpWindow .acMpRoomBar button { vertical-align: middle; margin-left: 8px; }
+/* Four buttons in a New Year sync room (Pause room added): at the shared
+   96 px minimum Leave wrapped onto a second line of its own. */
+#acMpWindow .acMpRoomBar .baseButton.acMpSmall { min-width: 0; padding: 0 10px; }
+
+#acMpWindow .acMpChatLog {
+    height: 120px;
+    overflow-y: auto;
+    padding: 4px 2px;
+    font-size: 10pt;
+    border-top: 1px solid rgba(127,127,127,0.3);
+    border-bottom: 1px solid rgba(127,127,127,0.3);
+}
+#acMpWindow .acMpChatLine { padding: 2px 0; word-wrap: break-word; }
+#acMpWindow .acMpChatTime { font-size: 8.5pt; opacity: 0.6; margin-right: 6px; }
+#acMpWindow .acMpPeerDot.acMpChatDot { width: 8px; height: 8px; margin-right: 5px; }
+#acMpWindow .acMpChatName { font-weight: bold; }
+#acMpWindow .acMpChatMine .acMpChatName { color: #1e8449; }
+.ac-dark-mode #acMpWindow .acMpChatMine .acMpChatName,
+body.acTagMod.dark-mode #acMpWindow .acMpChatMine .acMpChatName { color: #6fd39a; }
+#acMpWindow .acMpChatEmpty { opacity: 0.6; font-style: italic; padding: 6px 0; }
+#acMpWindow .acMpChatRow { margin-top: 6px; }
+#acMpWindow .acMpChatRow input[type=text] { width: 430px; vertical-align: middle; }
+#acMpWindow .acMpChatRow button { vertical-align: middle; margin-left: 8px; }
+#acMpWindow .acMpChatMsg { font-size: 9pt; min-height: 12px; margin-top: 2px; color: #c0392b; }
+.ac-dark-mode #acMpWindow .acMpChatMsg,
+body.acTagMod.dark-mode #acMpWindow .acMpChatMsg { color: #f08a75; }
+#acMpWindow .acMpButtons { margin-top: 12px; }
+#acMpWindow .acMpButtons button + button { margin-left: 10px; }
+#acMpWindow button[disabled] { opacity: 0.45; cursor: default; }
+
+#acMpWindow .acMpSecurity { font-size: 9pt; margin-top: 3px; }
+#acMpWindow .acMpSecOk   { color: #1e8449; }
+#acMpWindow .acMpSecInfo { opacity: 0.7; }
+#acMpWindow .acMpSecWarn { color: #c0392b; }
+.ac-dark-mode #acMpWindow .acMpSecOk   { color: #7fc98f; }
+.ac-dark-mode #acMpWindow .acMpSecWarn { color: #e8846f; }
+body.acTagMod #acMpWindow .acMpSecOk   { color: #1e8449; }
+body.acTagMod.dark-mode #acMpWindow .acMpSecOk   { color: #6fd39a; }
+body.acTagMod.dark-mode #acMpWindow .acMpSecWarn { color: #f08a75; }
+
+#acMpWindow .acMpMsg { font-size: 9.5pt; margin-top: 8px; min-height: 14px; }
+#acMpWindow .acMpMsgErr  { color: #c0392b; }
+#acMpWindow .acMpMsgWarn { color: #b9770e; }
+.ac-dark-mode #acMpWindow .acMpMsgErr,
+body.acTagMod.dark-mode #acMpWindow .acMpMsgErr  { color: #f08a75; }
+.ac-dark-mode #acMpWindow .acMpMsgWarn,
+body.acTagMod.dark-mode #acMpWindow .acMpMsgWarn { color: #f0b860; }
+
+#acMpWindow .acMpPlayersHead { font-weight: bold; margin: 12px 0 4px; font-size: 10.5pt; }
+#acMpWindow .acMpPlayers {
+    max-height: 180px;
+    overflow-y: auto;
+    border-top: 1px solid rgba(127,127,127,0.3);
+}
+#acMpWindow .acMpPeer { padding: 7px 4px; border-bottom: 1px solid rgba(127,127,127,0.25); }
+#acMpWindow .acMpPeerOff { opacity: 0.55; }
+#acMpWindow .acMpPeerTop { font-size: 11pt; }
+#acMpWindow .acMpPeerDot {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    margin-right: 8px; vertical-align: middle;
+}
+#acMpWindow .acMpPeerName { font-weight: bold; }
+#acMpWindow .acMpPeerState { margin-left: 10px; font-size: 9pt; font-weight: bold; }
+#acMpWindow .acMpOnline  { color: #1e8449; }
+#acMpWindow .acMpPausedPeer { color: #b9770e; }
+.ac-dark-mode #acMpWindow .acMpPausedPeer,
+body.acTagMod.dark-mode #acMpWindow .acMpPausedPeer { color: #f0b860; }
+#acMpWindow .acMpOffline { opacity: 0.8; }
+.ac-dark-mode #acMpWindow .acMpOnline,
+body.acTagMod.dark-mode #acMpWindow .acMpOnline { color: #6fd39a; }
+#acMpWindow .acMpPeerDate { margin-left: 8px; font-size: 9pt; opacity: 0.7; }
+/* Opens the studio's game catalog (rivals.js showPeerHistory). Text colour
+   is inherited, so it follows all four display modes. */
+#acMpWindow .acMpPeerGames { margin-left: 10px; font-size: 9pt; text-decoration: underline; cursor: pointer; opacity: 0.85; }
+#acMpWindow .acMpPeerGames:hover { opacity: 1; }
+#acMpWindow .acMpPeerStats { font-size: 9.5pt; margin: 3px 0 0 19px; }
+#acMpWindow .acMpPeerLast  { font-size: 9pt; margin: 2px 0 0 19px; opacity: 0.75; }
+#acMpWindow .acMpHelp { font-size: 9pt; opacity: 0.7; margin-top: 10px; }
+
+/* Consoles and publishing deals (mpDeals.js): the form replaces the chat
+   while it is open, so the room view keeps its height. Colours are
+   inherited from the window (all four display modes). */
+/* A link that opens the line has no text to keep apart from. */
+#acMpWindow .acMpDealLine .acMpDealLead,
+#acMpWindow .acMpBetLine .acMpDealLead { margin-left: 0; }
+#acMpWindow .acMpBody:not(.acMpDealOpen) .acMpDealForm,
+#acMpWindow .acMpBody.acMpSetupOpen .acMpDealForm,
+#acMpWindow .acMpBody:not(.acMpInRoom) .acMpDealForm { display: none; }
+#acMpWindow .acMpBody.acMpDealOpen:not(.acMpSetupOpen) .acMpChatWrap { display: none; }
+#acMpWindow .acMpDealForm { margin-top: 10px; padding-top: 4px; border-top: 1px solid rgba(127,127,127,0.3); }
+#acMpWindow .acMpDealGrid label { display: inline-block; width: 46%; margin: 4px 3% 4px 0; font-size: 10pt; vertical-align: top; }
+#acMpWindow .acMpDealGrid label span { display: block; font-weight: bold; margin-bottom: 2px; }
+#acMpWindow .acMpDealGrid select { width: 100%; }
+#acMpWindow .acMpDealTerms { font-size: 9.5pt; margin-top: 6px; }
+#acMpWindow .acMpDealBtns { margin-top: 10px; }
+#acMpWindow .acMpDealBtns .baseButton.acMpSmall:first-child { margin-left: 0; }
+#acMpWindow .acMpDealMsg { font-size: 9.5pt; min-height: 12px; margin-top: 4px; color: #c0392b; }
+.ac-dark-mode #acMpWindow .acMpDealMsg,
+body.acTagMod.dark-mode #acMpWindow .acMpDealMsg { color: #f08a75; }
+
+/* Rule 4: scrollbars in the four modes; the track margin keeps the thumb
+   clear of the rounded frame (Chromium 30 clips it at the border radius). */
+#acMpWindow .acMpPlayers::-webkit-scrollbar,
+#acMpWindow .acMpChatLog::-webkit-scrollbar { width: 8px; }
+#acMpWindow .acMpPlayers::-webkit-scrollbar-track,
+#acMpWindow .acMpChatLog::-webkit-scrollbar-track { background: transparent; margin: 4px 0; }
+#acMpWindow .acMpPlayers::-webkit-scrollbar-thumb,
+#acMpWindow .acMpChatLog::-webkit-scrollbar-thumb { background: #FFD17B; border-radius: 4px; }
+.ac-dark-mode #acMpWindow .acMpPlayers::-webkit-scrollbar-thumb,
+.ac-dark-mode #acMpWindow .acMpChatLog::-webkit-scrollbar-thumb { background: #7a5c12; }
+body.acTagMod #acMpWindow .acMpPlayers::-webkit-scrollbar-thumb,
+body.acTagMod #acMpWindow .acMpChatLog::-webkit-scrollbar-thumb { background: #bdc0c2; }
+body.acTagMod.dark-mode #acMpWindow .acMpPlayers::-webkit-scrollbar-thumb,
+body.acTagMod.dark-mode #acMpWindow .acMpChatLog::-webkit-scrollbar-thumb { background: #50545c; }
+
+/* A friend's console without a licence in the platform list (mpDeals.js):
+   greyed out, with the licence request on the row. Vanilla's row is
+   578 x 200 px with its texts at left 230 px; the knowledge hints (genre
+   and audience, "unknown" for a console nobody has made games for yet)
+   give way to the request line and its button. */
+.platformButton.acPeerLicRow { cursor: default; }
+.platformButton.acPeerLicRow > *:not(.acPeerLic) { opacity: 0.45; }
+.platformButton.acPeerLicRow .genreHints,
+.platformButton.acPeerLicRow .audienceHints { display: none; }
+.platformButton .acPeerLic {
+    position: absolute;
+    left: 230px;
+    right: 12px;
+    bottom: 12px;
+    pointer-events: auto;
+    font-size: 11pt;
+    line-height: 1.25;
+}
+.platformButton .acPeerLicLine { display: block; font-weight: bold; margin-bottom: 6px; }
+.platformButton .acPeerLic .acPeerLicBtn.baseButton {
+    width: auto;
+    min-width: 0;
+    height: 32px;
+    line-height: 30px;
+    padding: 0 14px;
+    margin: 0;
+    font-size: 12pt;
+    white-space: nowrap;
+}
+.platformButton .acPeerLicMsg { color: #b03a2e; }
+body.ac-dark-mode .platformButton .acPeerLicMsg,
+body.acTagMod.dark-mode .platformButton .acPeerLicMsg { color: #ff8a80; }/* TAG rebuilds the row (Code/newgame.js): its own genre box and audience
+   line take the place of vanilla's hints, and its text column starts at
+   175 px. */
+body.acTagMod .platformButton.acPeerLicRow .tm-platform-stats-bottom,
+body.acTagMod .platformButton.acPeerLicRow .tm-platform-item > :not(.tm-platform-item-left):not(.tm-platform-item-right) { display: none; }
+body.acTagMod .platformButton .acPeerLic { left: 175px; }
+
+/* ── Open Rooms (mpLobby.js) ──────────────────────────────────────────
+   Cards straight under Join a room in Game Options. Text takes the panel's
+   own colour; this adds the card frames, the studio dots and the list's
+   scrollbar in the four display modes (fills as Industry Overview's rows,
+   rivals.css; the picked card wears the theme's accent). */
+#acMpNgRooms { margin: 8px 0 4px; }
+#acMpNgRooms .acLobbyBar {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+}
+#acMpNgRooms .acLobbyTitle { -webkit-flex: 1 1 auto; flex: 1 1 auto; font-size: 10pt; font-weight: bold; }
+#acMpNgRooms .baseButton.acLobbySmall {
+    width: auto;
+    min-width: 0;
+    height: 26px;
+    line-height: 24px;
+    padding: 0 12px;
+    margin: 0;
+    font-size: 10.5pt;
+    font-style: normal;
+    vertical-align: middle;
+}
+#acMpNgRooms .acLobbyStatus { font-size: 9pt; opacity: 0.8; margin: 2px 0 5px; }
+#acMpNgRooms .acLobbyStatus.acLobbyErr { color: #c0392b; opacity: 1; }
+#acMpNgRooms .acLobbyList { max-height: 270px; overflow-y: auto; padding: 2px 4px 2px 2px; }
+#acMpNgRooms .acLobbyCard {
+    border: 1px solid #FFD17B;
+    border-radius: 4px;
+    background: #FBF1DF;
+    padding: 5px 8px 6px;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+#acMpNgRooms .acLobbyCard:hover { background: #F9E5C5; }
+#acMpNgRooms .acLobbyCard.acLobbyCardOn { box-shadow: 0 0 0 2px #F47A20; cursor: default; }
+#acMpNgRooms .acLobbyCard.acLobbyCardOff { cursor: default; }
+#acMpNgRooms .acLobbyCard.acLobbyCardOff:hover { background: #FBF1DF; }
+#acMpNgRooms .acLobbyCardOff .acLobbyCode,
+#acMpNgRooms .acLobbyCardOff .acLobbyCardLine { opacity: 0.55; }
+#acMpNgRooms .acLobbyCardTop {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    min-height: 26px;
+}
+#acMpNgRooms .acLobbyCode {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: bold;
+    font-size: 11pt;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#acMpNgRooms .acLobbyAct { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-left: 8px; text-align: right; }
+#acMpNgRooms .acLobbyCardLine { font-size: 9.5pt; line-height: 1.35; margin-top: 2px; }
+#acMpNgRooms .acLobbySep { opacity: 0.6; }
+#acMpNgRooms .acLobbyItem { white-space: nowrap; }
+#acMpNgRooms .acLobbyDots { white-space: nowrap; vertical-align: middle; }
+#acMpNgRooms .acLobbyDot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 3px;
+    border-radius: 50%;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+#acMpNgRooms .acLobbyDotOn   { background: #27AE60; }
+#acMpNgRooms .acLobbyDotOff  { background: #A4A4A4; }
+#acMpNgRooms .acLobbyDotFree { border: 1px solid rgba(127,127,127,0.65); }
+#acMpNgRooms .acLobbyCount { margin-left: 1px; vertical-align: middle; }
+#acMpNgRooms .acLobbyTag {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: bold;
+    padding: 0 5px;
+    border-radius: 3px;
+    color: #FFFFFF;
+    background: #E67E22;
+    vertical-align: middle;
+}
+#acMpNgRooms .acLobbyLock { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-left: 6px; background: #7f8c8d; }
+#acMpNgRooms .acLobbyNeed { font-size: 9pt; color: #b9770e; }
+#acMpNgRooms .acLobbyPicked { font-size: 10pt; font-weight: bold; color: #1e8449; }
+#acMpNgRooms .acLobbyEmpty { padding: 8px 4px; font-size: 9.5pt; font-style: italic; opacity: 0.75; }
+#acMpNgRooms .acLobbyFoot { margin-top: 4px; font-size: 9pt; opacity: 0.85; }
+#acMpNgRooms .acLobbyLink { text-decoration: underline; cursor: pointer; }
+#acMpNgRooms .acLobbyLink:hover { opacity: 0.8; }
+
+.ac-dark-mode #acMpNgRooms .acLobbyCard { background: rgba(255, 255, 255, 0.03); border-color: #7a5c12; }
+.ac-dark-mode #acMpNgRooms .acLobbyCard:hover,
+.ac-dark-mode #acMpNgRooms .acLobbyCard.acLobbyCardOn:hover { background: rgba(139, 105, 20, 0.22); }
+.ac-dark-mode #acMpNgRooms .acLobbyCard.acLobbyCardOff:hover { background: rgba(255, 255, 255, 0.03); }
+.ac-dark-mode #acMpNgRooms .acLobbyCard.acLobbyCardOn { box-shadow: 0 0 0 2px #e0a030; }
+.ac-dark-mode #acMpNgRooms .acLobbyNeed { color: #f0b860; }
+.ac-dark-mode #acMpNgRooms .acLobbyPicked { color: #6fd39a; }
+.ac-dark-mode #acMpNgRooms .acLobbyStatus.acLobbyErr { color: #f08a75; }
+
+body.acTagMod #acMpNgRooms .acLobbyCard { background: #ffffff; border-color: #d0d3d5; }
+body.acTagMod #acMpNgRooms .acLobbyCard:hover { background: #eef8fd; }
+body.acTagMod #acMpNgRooms .acLobbyCard.acLobbyCardOff:hover { background: #ffffff; }
+body.acTagMod #acMpNgRooms .acLobbyCard.acLobbyCardOn { box-shadow: 0 0 0 2px #00aeef; }
+body.acTagMod #acMpNgRooms .acLobbyTag { background: #00aeef; }
+body.acTagMod #acMpNgRooms .acLobbyLock { background: #7f8c8d; }
+
+body.acTagMod.dark-mode #acMpNgRooms .acLobbyCard { background: rgba(255, 255, 255, 0.04); border-color: #232323; }
+body.acTagMod.dark-mode #acMpNgRooms .acLobbyCard:hover { background: rgba(255, 255, 255, 0.08); }
+body.acTagMod.dark-mode #acMpNgRooms .acLobbyCard.acLobbyCardOff:hover { background: rgba(255, 255, 255, 0.04); }
+body.acTagMod.dark-mode #acMpNgRooms .acLobbyNeed { color: #f0b860; }
+body.acTagMod.dark-mode #acMpNgRooms .acLobbyPicked { color: #6fd39a; }
+body.acTagMod.dark-mode #acMpNgRooms .acLobbyStatus.acLobbyErr { color: #f08a75; }
+
+#acMpNgRooms .acLobbyList::-webkit-scrollbar { width: 8px; }
+#acMpNgRooms .acLobbyList::-webkit-scrollbar-track { background: transparent; margin: 4px 0; }
+#acMpNgRooms .acLobbyList::-webkit-scrollbar-thumb { background: #FFD17B; border-radius: 4px; }
+.ac-dark-mode #acMpNgRooms .acLobbyList::-webkit-scrollbar-thumb { background: #7a5c12; }
+body.acTagMod #acMpNgRooms .acLobbyList::-webkit-scrollbar-thumb { background: #bdc0c2; }
+body.acTagMod.dark-mode #acMpNgRooms .acLobbyList::-webkit-scrollbar-thumb { background: #50545c; }
+
+/* Playing now (mpNewGame.js): Game Dev Tycoon players on Steam, the mod's
+   players known to be playing, studios in rooms. Fills as the Open Rooms
+   cards in all four modes; the numbers wear the theme's accent. */
+#acMpNgRow .acMpNow {
+    margin: 8px 4% 2px;
+    padding: 5px 6px 7px;
+    border: 1px solid #FFD17B;
+    border-radius: 4px;
+    background: #FBF1DF;
+    text-align: center;
+    cursor: default;
+}
+#acMpNgRow .acMpNowHead { font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; margin-bottom: 2px; }
+#acMpNgRow .acMpNowDot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 5px 1px 0;
+    border-radius: 50%;
+    background: #27AE60;
+    vertical-align: middle;
+}
+#acMpNgRow .acMpNowCells { display: -webkit-flex; display: flex; }
+#acMpNgRow .acMpNowCell { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; padding: 0 2px; }
+#acMpNgRow .acMpNowCell b { display: block; font-size: 17pt; line-height: 1.15; font-weight: bold; color: #E8711C; white-space: nowrap; }
+#acMpNgRow .acMpNowCell small { display: block; font-size: 8.5pt; line-height: 1.2; opacity: 0.85; }
+.ac-dark-mode #acMpNgRow .acMpNow { background: rgba(255, 255, 255, 0.03); border-color: #7a5c12; }
+.ac-dark-mode #acMpNgRow .acMpNowCell b { color: #e0a030; }
+body.acTagMod #acMpNgRow .acMpNow { background: #ffffff; border-color: #d0d3d5; }
+body.acTagMod #acMpNgRow .acMpNowCell b { color: #00aeef; }
+body.acTagMod.dark-mode #acMpNgRow .acMpNow { background: rgba(255, 255, 255, 0.04); border-color: #232323; }
+body.acTagMod.dark-mode #acMpNgRow .acMpNowCell b { color: #6dcff6; }
+
+/* Join a room hides the four options the room decides (mpNewGame.js
+   showRoomRows). */
+#newGameView .acMpNgJoinHidden { display: none !important; }
+
+/* New-game row (mpNewGame.js): Create's "List this room" option. The game
+   sizes every input, so the checkbox is reset to its native box (as the
+   Steam-name option in the window). */
+#acMpNgBox .acMpNgListRow { display: block; font-size: 10pt; margin-top: 8px; cursor: pointer; }
+#acMpNgBox .acMpNgListRow input[type=checkbox] {
+    -webkit-appearance: checkbox;
+    width: 14px; height: 14px; min-width: 0; padding: 0; border: 0;
+    background: none; box-shadow: none;
+    vertical-align: middle; margin: 0 6px 0 0;
+}
+
+/* ── Bets (mpRivalry.js) ────────────────────────────────────────── */
+/* The dialog and the button under a studio's game card. Frame, text and
+   button colours are the game's own (all four display modes). */
+#acMpBet .acBetBody { width: 480px; padding: 4px 24px 16px; box-sizing: border-box; font-size: 11pt; line-height: 1.4; }
+#acMpBet .acBetLabel { font-weight: bold; margin: 12px 0 4px; }
+#acMpBet .acBetFact { font-weight: bold; margin-top: 8px; }
+#acMpBet .acBetHint { font-size: 9.5pt; opacity: 0.75; margin-top: 6px; }
+#acMpBet .acBetPick, #acMpBet .acBetBtns { display: -webkit-flex; display: flex; }
+#acMpBet .acBetBtns { margin-top: 14px; -webkit-justify-content: center; justify-content: center; }
+#acMpBet .acBetBtn, .acBetCardRow .acBetBtn {
+    width: auto;
+    min-width: 0;
+    height: 36px;
+    line-height: 34px;
+    padding: 0 16px;
+    margin: 0 4px;
+    font-size: 11pt;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+/* TAG pins its buttons' line-height, so a fixed height leaves the label at the
+   top; its own padding gives the height there. */
+body.acTagMod #acMpBet .acBetBtn, body.acTagMod .acBetCardRow .acBetBtn { height: auto; padding: 8px 16px; }
+#acMpBet .acBetPick .acBetBtn { -webkit-flex: 1; flex: 1; }
+#acMpBet .acBetPick .acBetBtn:first-child { margin-left: 0; }
+#acMpBet .acBetPick .acBetBtn:last-child { margin-right: 0; }
+#acMpBet .acBetScore { margin-top: 10px; border-top: 1px solid rgba(127,127,127,0.3); }
+#acMpBet .acBetScore > div { padding: 6px 2px; border-bottom: 1px solid rgba(127,127,127,0.3); overflow: hidden; }
+#acMpBet .acBetScore span { float: right; }
+#acMpBet .acBetMsg { min-height: 14px; margin-top: 8px; font-size: 10pt; text-align: center; color: #c0392b; }
+.ac-dark-mode #acMpBet .acBetMsg,
+body.acTagMod.dark-mode #acMpBet .acBetMsg { color: #f08a75; }
+.acBetCardRow { text-align: center; padding: 6px 0 12px; }

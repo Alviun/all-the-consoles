@@ -1,0 +1,125 @@
+/* ************************************************************************************
+ * FILE: mainMenuBadge.css
+ * MOD:  All the Consoles – Definitive Edition
+ * ************************************************************************************
+ * Main-menu "mod is active" badge + the vanilla Greenheart Discord link.
+ *
+ * Badge — two variants of #acMainMenuBadge:
+ *   default      = vanilla: top-left corner of the splash, dark panel for the
+ *                  bright orange background.
+ *   .acBadgeTag  = TAG: centered just below TAG's GDT TAG MOD / Discord row,
+ *                  anchored to #mainMenu, lighter panel for the dark blue bg.
+ *
+ * Discord link — #acAboutDiscord is appended into GDT's #aboutBadge row in
+ * vanilla only (with TAG, TAG's own button is redirected instead).
+ *
+ * NOTE: flexbox `gap` is not supported in Chromium 30 — margins are used instead.
+ * ********************************************************************************** */
+
+/* ─── ACM BADGE — vanilla (default) ──────────────────────────── */
+#acMainMenuBadge {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    padding: 7px 11px 7px 8px;
+    background: rgba(20, 22, 28, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 7px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ACM dark mode keeps the vanilla badge layout, but moves its frame into the
+   same warm parchment palette as the dark splash and dialogs. */
+.ac-dark-mode #acMainMenuBadge:not(.acBadgeTag) {
+    background: rgba(32, 29, 21, 0.92);
+    border-color: #7a5c12;
+}
+
+.ac-dark-mode #acMainMenuBadge:not(.acBadgeTag) .acBadgeTitle {
+    color: #ddd5b5;
+}
+
+.ac-dark-mode #acMainMenuBadge:not(.acBadgeTag) .acBadgeSub {
+    color: #a89a72;
+}
+
+/* ─── ACM BADGE — TAG variant ────────────────────────────────── */
+/* Anchored to #mainMenu, centered below TAG's GDT TAG MOD / Discord row.
+   No panel — a bigger icon + text, lifted off the blue background with a
+   drop shadow on the icon and a text shadow on the text, so it sits like
+   TAG's own GDT TAG MOD / Discord marks rather than inside a box. */
+#acMainMenuBadge.acBadgeTag {
+    position: absolute;
+    top: auto;
+    left: 50%;
+    bottom: -176px;
+    transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
+#acMainMenuBadge.acBadgeTag .acBadgeLogo {
+    width: 52px;
+    height: 52px;
+    margin-right: 13px;
+    -webkit-filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+}
+
+#acMainMenuBadge.acBadgeTag .acBadgeTitle {
+    font-size: 15.5pt;
+    color: #eceff1;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+#acMainMenuBadge.acBadgeTag .acBadgeSub {
+    font-size: 10pt;
+    color: #eceff1;
+    opacity: 0.6;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.acBadgeLogo {
+    width: 38px;
+    height: 38px;
+    margin-right: 10px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.acBadgeText {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.acBadgeTitle {
+    color: #ffffff;
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+.acBadgeSub {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 8.5pt;
+}
+
+/* ─── DISCORD LINK — vanilla #aboutBadge row ─────────────────── */
+/* The <a> deliberately has no href (a navigable <a> can double-open in
+   NW.js), so it is styled here to match GDT's blue #aboutBadge links. */
+#acAboutDiscord {
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+}

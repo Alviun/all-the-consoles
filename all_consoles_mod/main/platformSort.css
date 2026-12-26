@@ -1,0 +1,97 @@
+/* ******************************************************************************************
+   FILE: platformSort.css
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   ******************************************************************************************
+   Sort buttons for the develop-game platform picker. Absolute-positioned in
+   the overlay's title area (.selectionOverlayContainer is position:absolute
+   and .listContainer is height:92%, so in-flow insertion pushes rows out of
+   the box). Active button = the game's orangeButton (native in all themes);
+   idle buttons carry explicit variants for all four display modes per the
+   CLAUDE.md UI theme standard. */
+
+#acPlatformSortBar {
+    position: absolute;
+    top: 8px;
+    /* Left side of the title row: the right side is taken by the round close
+       button overhanging the corner (right: 16px clipped the A-Z button under
+       it, right: 64px collided with the centered title text instead). */
+    left: 12px;
+    z-index: 5;
+}
+
+#acPlatformSortBar .acSortBtn {
+    display: inline-block;
+    height: 22px;
+    line-height: 22px;
+    padding: 0 8px;
+    margin-right: 4px;
+    font-size: 10.5px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 3px;
+    /* Idle look, vanilla: white pill with the orangeButton border grey. */
+    background: #FFFFFF;
+    border: 1px solid #b7b7b7;
+    color: #212121;
+}
+
+/* Active: the vanilla orange accent gradient, stated explicitly. Relying on
+   the game's bare .orangeButton class does not work here: the idle rule above
+   is ID-scoped and outranks it, so the active button rendered as idle
+   (found by the autopilot's 07 vs 08 captures). */
+#acPlatformSortBar .acSortBtn.acSortActive {
+    background: linear-gradient(to bottom, #FAA51A 0%, #F47A20 100%);
+    background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ── ACM dark mode (vanilla + darkMode.js) ─────────────────────── */
+body.ac-dark-mode #acPlatformSortBar .acSortBtn {
+    background: #201d15;
+    border-color: #7a5c12;
+    color: #ddd5b5;
+}
+/* Active keeps the vanilla orange gradient (warm accents stay in ACM
+   dark); stated explicitly for the same specificity reason as above. */
+body.ac-dark-mode #acPlatformSortBar .acSortBtn.acSortActive {
+    background: linear-gradient(to bottom, #FAA51A 0%, #F47A20 100%);
+    background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ── TAG light ─────────────────────────────────────────────────── */
+body.acTagMod #acPlatformSortBar .acSortBtn {
+    background: #FFFFFF;
+    border-color: #d0d3d5;
+    color: #4c5660;
+    height: 22px;
+    line-height: 22px;
+}
+/* TAG's own orangeButton is near-white, so active uses TAG's blue
+   primary-action gradient (same as its selected states). */
+body.acTagMod #acPlatformSortBar .acSortBtn.acSortActive {
+    background: linear-gradient(to bottom, #6dcff6 0%, #00aeef 100%);
+    background-image: -webkit-linear-gradient(top, #6dcff6 0%, #00aeef 100%);
+    border-color: transparent;
+    color: #eceff1;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ── TAG dark ──────────────────────────────────────────────────── */
+body.acTagMod.dark-mode #acPlatformSortBar .acSortBtn {
+    background: linear-gradient(to bottom, #474b53 0%, #363940 100%);
+    background-image: -webkit-linear-gradient(top, #474b53 0%, #363940 100%);
+    border-color: #232323;
+    color: #c1cedf;
+}
+body.acTagMod.dark-mode #acPlatformSortBar .acSortBtn.acSortActive {
+    background: linear-gradient(to bottom, #50545c 0%, #40434a 100%);
+    background-image: -webkit-linear-gradient(top, #50545c 0%, #40434a 100%);
+    border-color: transparent;
+    color: #eceff1;
+}

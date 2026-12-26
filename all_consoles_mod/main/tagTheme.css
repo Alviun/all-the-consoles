@@ -1,0 +1,168 @@
+/* ************************************************************************************
+ * FILE: tagTheme.css
+ * MOD:  All the Consoles – Definitive Edition
+ * ************************************************************************************
+ * Shared TAG-mod theming for the mod's centered modal windows: Mod Guide
+ * (#acGuideWindow), Notes (#acNotesWindow), News Archive (#acNewsWindow),
+ * Charts (#acMarketShareWindow) and the Industry Overview (#acIndustryOverlay,
+ * frame only; its title bar and table rows are in rivals.css). One source of
+ * truth for the window FRAME under TAG — backdrop, window background/radius/
+ * shadow, title bar and close button — in both TAG light and TAG dark mode.
+ *
+ * The Rivals card dialog is NOT themed here: it is built as #acRivalsOuter,
+ * a .windowBorder gdDialog that TAG styles natively (see rivals.css for its
+ * panel-specific overrides).
+ *
+ * Values mirror TAG's own .ui-dialog and .btn-tm-action (TAG_Mod/css/modals.css
+ * and buttons.css): a vertical gradient, no border, 5px radius and a soft drop
+ * shadow; the close button is TAG's pill button.
+ *
+ * Each panel's own CSS keeps only its window-SPECIFIC internal TAG overrides
+ * (panes, rows, legends, inputs). Loaded once via tagTheme.js. Selectors are
+ * id-qualified so they outrank each panel's base (non-TAG) frame rules.
+ * ********************************************************************************** */
+
+/* ─── BACKDROP (TAG dark deepens it; light keeps each panel's default) ─── */
+body.acTagMod.dark-mode #acGuideBackdrop,
+body.acTagMod.dark-mode #acNotesBackdrop,
+body.acTagMod.dark-mode #acNewsBackdrop,
+body.acTagMod.dark-mode #acIndustryBackdrop,
+body.acTagMod.dark-mode #acGameStatsBackdrop,
+body.acTagMod.dark-mode #acMarketShareBackdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* ─── WINDOW FRAME — TAG light (mirrors .ui-dialog) ──────────── */
+body.acTagMod #acGuideWindow,
+body.acTagMod #acNotesWindow,
+body.acTagMod #acNewsWindow,
+body.acTagMod #acIndustryOverlay,
+body.acTagMod #acGameStatsOverlay,
+body.acTagMod #acMarketShareWindow {
+    font-family: 'Roboto', 'Open Sans', sans-serif;
+    border: 0;
+    border-radius: 5px;
+    color: #4c5660;
+    background: linear-gradient(to bottom, #f2f2f2 0%, #e5eef3 100%);
+    background-image: -webkit-linear-gradient(top, #f2f2f2 0%, #e5eef3 100%);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── WINDOW FRAME — TAG dark ────────────────────────────────── */
+body.acTagMod.dark-mode #acGuideWindow,
+body.acTagMod.dark-mode #acNotesWindow,
+body.acTagMod.dark-mode #acNewsWindow,
+body.acTagMod.dark-mode #acIndustryOverlay,
+body.acTagMod.dark-mode #acGameStatsOverlay,
+body.acTagMod.dark-mode #acMarketShareWindow {
+    border: 0;
+    color: #c1cedf;
+    background: linear-gradient(to bottom, #474b53 0%, #363940 100%);
+    background-image: -webkit-linear-gradient(top, #474b53 0%, #363940 100%);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── TITLE BAR ──────────────────────────────────────────────── */
+body.acTagMod #acGuideWindow .acGuideTitle,
+body.acTagMod #acNotesWindow .acNotesTitle,
+body.acTagMod #acNewsWindow .acNewsTitle,
+body.acTagMod #acMarketShareWindow .acTitle {
+    font-family: 'Roboto', 'Open Sans', sans-serif;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    line-height: normal;
+    color: #4c5660;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 15px 0 !important;
+    /* Runtime-safe rendering of TAG's 2px border.png slice. Referencing the
+       other mod's relative Img/ path from this stylesheet would resolve into
+       All the Consoles and fail, so mirror its two visible pixel colours. */
+    border-bottom: 2px solid #bdc0c2;
+    box-shadow: inset 0 -1px 0 #fff;
+}
+
+body.acTagMod.dark-mode #acGuideWindow .acGuideTitle,
+body.acTagMod.dark-mode #acNotesWindow .acNotesTitle,
+body.acTagMod.dark-mode #acNewsWindow .acNewsTitle,
+body.acTagMod.dark-mode #acMarketShareWindow .acTitle {
+    color: #c1cedf;
+    border-bottom-color: #34313d;
+    box-shadow: inset 0 -1px 0 #5a5d63;
+}
+
+/* ─── CLOSE BUTTON — TAG .btn-tm-action ──────────────────────────
+   Light base mirrors .btn-tm-action (#8a9398 -> #4c5660); dark base
+   mirrors TAG's .dark-mode override (#474b53 -> #363940); hover is the
+   shared .btn-tm-action:hover (#9da7ad -> #56616c) in both modes. */
+body.acTagMod #acGuideWindow .acCloseBtn,
+body.acTagMod #acNotesWindow .acCloseBtn,
+body.acTagMod #acNewsWindow .acCloseBtn,
+body.acTagMod #acMarketShareWindow .acCloseBtn,
+body.acTagMod #acIndustryOverlay .acCloseBtn,
+body.acTagMod #acGameStatsOverlay .acCloseBtn {
+    font-family: 'Roboto', 'Open Sans', sans-serif;
+    font-size: .8rem !important;
+    font-weight: 600;
+    line-height: normal !important;
+    height: auto;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 5px;
+    color: #eceff1;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+    background: linear-gradient(to bottom, #8a9398 0%, #4c5660 100%);
+    background-image: -webkit-linear-gradient(top, #8a9398 0%, #4c5660 100%);
+}
+
+body.acTagMod.dark-mode #acGuideWindow .acCloseBtn,
+body.acTagMod.dark-mode #acNotesWindow .acCloseBtn,
+body.acTagMod.dark-mode #acNewsWindow .acCloseBtn,
+body.acTagMod.dark-mode #acMarketShareWindow .acCloseBtn,
+body.acTagMod.dark-mode #acIndustryOverlay .acCloseBtn,
+body.acTagMod.dark-mode #acGameStatsOverlay .acCloseBtn {
+    background: linear-gradient(to bottom, #474b53 0%, #363940 100%);
+    background-image: -webkit-linear-gradient(top, #474b53 0%, #363940 100%);
+}
+
+body.acTagMod #acGuideWindow .acCloseBtn:hover,
+body.acTagMod #acNotesWindow .acCloseBtn:hover,
+body.acTagMod #acNewsWindow .acCloseBtn:hover,
+body.acTagMod #acMarketShareWindow .acCloseBtn:hover,
+body.acTagMod #acIndustryOverlay .acCloseBtn:hover,
+body.acTagMod #acGameStatsOverlay .acCloseBtn:hover {
+    background: linear-gradient(to bottom, #9da7ad 0%, #56616c 100%);
+    background-image: -webkit-linear-gradient(top, #9da7ad 0%, #56616c 100%);
+}
+
+
+/* ── TAG rating-button hardening ─────────────────────────────────────────
+   TAG styles the game definition audience buttons (.ratingY/E/M) as light
+   chips, but its unselected rule (.btn-tm-action-light) carries no
+   !important while the selected rule does. A third-party mod stylesheet
+   that sets a background image on .ratingY/.ratingM therefore wins on the
+   UNSELECTED chips and loses on the selected one, which renders stray
+   rating-sticker art behind two of the three buttons (seen in the wild).
+   Pinning TAG's intended unselected gradient with !important, scoped to
+   the rating row only, keeps the row consistent regardless of what other
+   mods load. Values mirror TAG buttons.css .btn-tm-action-light.
+   The pin is scoped to light mode: TAG dark mode restyles the same chips
+   to a dark tone, and an unconditional light gradient made the unselected
+   chips white with TAG dark's pale text on top (unreadable). */
+body.acTagMod:not(.dark-mode) #targetRating .rating.btn-tm-action-light:not(.selected) {
+    background: linear-gradient(to bottom, #f2f2f2 0, #e5eef3 100%) !important;
+}
+
+/* ── TAG dark mode: rename input on the "is ready!" screen ───────────────
+   TAG gamerelease.css pins the rename input text to color:#4c5660
+   !important (readable on TAG light). TAG dark mode recolors
+   .releaseGameNameDisplay but misses .releaseGameNameInput, leaving dark
+   slate text on a dark input: the game title looks invisible while
+   renaming. Recolor with the same text color TAG dark uses (#c1cedf);
+   the extra .dark-mode class outranks TAG rule among !important rules. */
+body.dark-mode #releaseGameDialog .releaseGameNameInput {
+    color: #c1cedf !important;
+}

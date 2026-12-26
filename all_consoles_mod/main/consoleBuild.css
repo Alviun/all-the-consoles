@@ -1,0 +1,64 @@
+/* ******************************************************************************************
+   FILE: consoleBuild.css
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   ******************************************************************************************
+   Lead genres and content policy above the console builder's feature list
+   (consoleBuild.js). The buttons use the game's own button classes, which
+   vanilla, ACM dark and TAG already colour (orangeButton / whiteButton,
+   btn-tm-action-primary / -light), so only geometry and the note text live
+   here. */
+
+#createConsoleMenu .acConBuild {
+    margin: 12px 20px 0 20px;
+    text-align: left;
+}
+#createConsoleMenu .acConBuild .acCbRow { margin-bottom: 6px; }
+#createConsoleMenu .acConBuild .acCbLabel {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 0 0 3px 2px;
+}
+#createConsoleMenu .acConBuild .acCbButtons {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+#createConsoleMenu .acConBuild .baseButton.acCbBtn {
+    -webkit-flex: 1 1 0;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 28px;
+    line-height: 1.15;
+    margin: 0 3px 3px 0;
+    padding: 5px 4px;
+    font-size: 10pt;
+    font-style: normal;
+    text-align: center;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+#createConsoleMenu .acConBuild .acCbNote {
+    font-size: 9pt;
+    opacity: 0.8;
+    margin: 1px 0 0 2px;
+    min-height: 1.2em;
+}
+#createConsoleMenu .acConBuild .acCbAudience {
+    font-size: 10pt;
+    margin: 2px 0 0 2px;
+}
+
+/* TAG: its buttons carry their own padding and a larger line height. */
+body.acTagMod #createConsoleMenu .acConBuild .baseButton.acCbBtn {
+    padding: 4px 3px;
+    line-height: 1.2 !important;
+    font-size: 0.8rem;
+}
+body.acTagMod #createConsoleMenu .acConBuild .acCbLabel { font-size: 0.85rem; }
+body.acTagMod #createConsoleMenu .acConBuild .acCbNote { font-size: 0.72rem; }
+body.acTagMod #createConsoleMenu .acConBuild .acCbAudience { font-size: 0.78rem; }

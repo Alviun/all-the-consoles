@@ -1,0 +1,103 @@
+/* ************************************************************************************
+ * FILE: consoleQa.css
+ * MOD:  All the Consoles – Definitive Edition
+ * ************************************************************************************
+ * Section overlay for the Quality Assurance Budget slider in the console
+ * creator (#createConsoleMenu). The overlay sits inside the jQuery UI slider
+ * element, so it inherits the track's width and height in every theme. Only
+ * the label row hangs below the track, inside the slider's own 20px margin.
+ * Themes: vanilla, ACM dark (body.ac-dark-mode), TAG light (body.acTagMod),
+ * TAG dark (body.acTagMod.dark-mode).
+ * ********************************************************************************** */
+
+.acQaOverlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;               /* above .ui-slider-range, below the handle (z 2) */
+    pointer-events: none;
+}
+
+.acQaSeg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    box-sizing: border-box;
+}
+
+.acQaSeg-divider {
+    border-left: 2px solid rgba(0, 0, 0, 0.28);
+}
+
+/* Locked sections: hatched, darkened. Chromium 30 needs the -webkit- form. */
+.acQaSeg-locked {
+    background-image: -webkit-repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 5px, rgba(0, 0, 0, 0.06) 5px, rgba(0, 0, 0, 0.06) 10px);
+    background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 5px, rgba(0, 0, 0, 0.06) 5px, rgba(0, 0, 0, 0.06) 10px);
+}
+
+.acQaSegLabel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 3px;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 8pt;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #212121;
+}
+
+.acQaSeg-locked .acQaSegLabel {
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.acQaBelow {
+    margin: 0 20px;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    text-align: center;
+    color: #212121;
+}
+
+.acQaVerdict {
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+.acQaHint {
+    font-size: 8.5pt;
+    opacity: 0.8;
+}
+
+/* ─── ACM dark mode ─────────────────────────────────────────── */
+body.ac-dark-mode .acQaSegLabel,
+body.ac-dark-mode .acQaBelow {
+    color: #ddd5b5;
+}
+
+body.ac-dark-mode .acQaSeg-divider {
+    border-left-color: rgba(255, 220, 150, 0.35);
+}
+
+/* ─── TAG light ─────────────────────────────────────────────── */
+body.acTagMod .acQaSegLabel,
+body.acTagMod .acQaBelow {
+    font-family: 'Roboto', 'Open Sans', sans-serif;
+    color: #4c5660;
+}
+
+/* ─── TAG dark ──────────────────────────────────────────────── */
+body.acTagMod.dark-mode .acQaSegLabel,
+body.acTagMod.dark-mode .acQaBelow {
+    color: #c1cedf;
+}
+
+body.acTagMod.dark-mode .acQaSeg-divider {
+    border-left-color: rgba(255, 255, 255, 0.25);
+}

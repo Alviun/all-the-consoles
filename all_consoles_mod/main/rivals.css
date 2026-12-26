@@ -1,0 +1,414 @@
+/* ************************************************************************************
+ * FILE: rivals.css
+ * MOD:  All the Consoles – Definitive Edition
+ * Rival studios sidebar widget, rival card dialogs and the Industry Overview.
+ * Vanilla palette first, then ACM dark, TAG light and TAG dark overrides.
+ * ********************************************************************************** */
+
+/* ─── SIDEBAR WIDGET ──────────────────────────────────────────── */
+#acRivalsWidget {
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 7.5pt;
+    color: #252525;
+    background: rgba(255, 249, 239, 0.92);
+    border: 1px solid #FFD17B;
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    padding: 3px 6px 4px;
+    max-width: 76px;
+    line-height: 1.4;
+    margin-top: 1px;
+}
+
+.acRWTop {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* flexbox `gap` is unsupported in Chromium 30 — sibling margins used instead */
+.acRWTop > * + * { margin-left: 4px; }
+
+.acRWDot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.acRWName {
+    font-weight: bold;
+    font-size: 8pt;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.acRWFans {
+    font-size: 7pt;
+    color: #888;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TAG MOD OVERRIDES
+   ═══════════════════════════════════════════════════════════════ */
+body.acTagMod #acRivalsWidget {
+    font-family: 'Roboto', 'Open Sans', sans-serif;
+    background: rgba(236, 239, 241, 0.95);
+    border-color: #d0d3d5;
+    color: #4c5660;
+}
+
+body.acTagMod .acRWFans { color: #8a9398; }
+
+/* TAG dark mode */
+body.acTagMod.dark-mode #acRivalsWidget {
+    background: rgba(55, 59, 64, 0.95);
+    border-color: #232323;
+    color: #c1cedf;
+}
+
+body.acTagMod.dark-mode .acRWFans { color: #8a9398; }
+
+/* ACM dark: darkMode.css recolours the widget container; the text lines
+   below (rank gold, lead green, muted grey) need their own dark tones. */
+body.ac-dark-mode .acRWFans { color: #9a8e78; }
+body.ac-dark-mode #acRivalsWidget .acRWRank { color: #c0a860; }
+body.ac-dark-mode #acRivalsWidget .acRWLead,
+body.ac-dark-mode #acRivalsWidget .acRWLeadSub { color: #6cdd97; }
+body.ac-dark-mode #acRivalsWidget .acRWOther { color: #9a8e78; }
+
+/* ── Rival dialogs: clip content to rounded corners ────────────── */
+#acRivalsOuter,
+#acRivalsHistory,
+#acRivalsGenre {
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* ── RoyalSlider: remove default white background that bleeds through ─ */
+#acRivalsOuter .royalSlider,
+#acRivalsOuter .rsContent,
+#acRivalsOuter .rsOverflow,
+#acRivalsOuter .rsMask,
+#acRivalsOuter .rsSlide,
+#acRivalsHistory .royalSlider,
+#acRivalsHistory .rsContent,
+#acRivalsHistory .rsOverflow,
+#acRivalsHistory .rsMask,
+#acRivalsHistory .rsSlide,
+#acRivalsGenre .royalSlider,
+#acRivalsGenre .rsContent,
+#acRivalsGenre .rsOverflow,
+#acRivalsGenre .rsMask,
+#acRivalsGenre .rsSlide {
+    background: transparent !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TAG MOD: gdDialog-based rivals (current UI)
+   Overrides inline warm-cream cards to match TAG's cool palette
+   and fixes "double box" effect from TAG's .windowBorder changes
+   ═══════════════════════════════════════════════════════════════ */
+
+/* TAG light — dialog containers */
+body.acTagMod #acRivalsOuter,
+body.acTagMod #acRivalsHistory,
+body.acTagMod #acRivalsGenre {
+    border-radius: 5px;
+}
+
+/* TAG light — dialog title */
+/* TAG light — cards (overrides inline warm-cream styles) */
+body.acTagMod .acRivalCard {
+    background: linear-gradient(to bottom, #f2f2f2 0%, #e5eef3 100%) !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    color: #4c5660;
+}
+
+/* TAG light — action buttons inside rival dialogs */
+/* TAG light — slider bullet dots */
+/* ─── TAG DARK MODE ──────────────────────────────────────────── */
+
+/* TAG dark — dialog windows */
+body.acTagMod.dark-mode #acRivalsOuter,
+body.acTagMod.dark-mode #acRivalsHistory,
+body.acTagMod.dark-mode #acRivalsGenre {
+    border-radius: 5px;
+}
+
+/* TAG dark — cards */
+body.acTagMod.dark-mode .acRivalCard {
+    background: linear-gradient(to bottom, #474b53 0%, #363940 100%) !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    color: #c1cedf;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* TAG dark — action buttons */
+/* TAG dark — slider bullet dots */
+/* ─── SLIDER BULLET DOTS (vanilla GDT, non-TAG) ──────────────── */
+#acRivalsOuter .rsDefaultInv .rsBullet span,
+#acRivalsHistory .rsDefaultInv .rsBullet span,
+#acRivalsGenre .rsDefaultInv .rsBullet span {
+    background: rgba(0, 0, 0, 0.25);
+}
+#acRivalsOuter .rsDefaultInv .rsBullet.rsNavSelected span,
+#acRivalsHistory .rsDefaultInv .rsBullet.rsNavSelected span,
+#acRivalsGenre .rsDefaultInv .rsBullet.rsNavSelected span {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+/* Four-theme slider dots. These ID-scoped rules intentionally follow the
+   vanilla defaults so source order cannot erase the active theme. */
+.ac-dark-mode #acRivalsOuter .rsDefaultInv .rsBullet span,
+.ac-dark-mode #acRivalsHistory .rsDefaultInv .rsBullet span,
+.ac-dark-mode #acRivalsGenre .rsDefaultInv .rsBullet span {
+    background: #5a5040;
+}
+.ac-dark-mode #acRivalsOuter .rsDefaultInv .rsBullet.rsNavSelected span,
+.ac-dark-mode #acRivalsHistory .rsDefaultInv .rsBullet.rsNavSelected span,
+.ac-dark-mode #acRivalsGenre .rsDefaultInv .rsBullet.rsNavSelected span {
+    background: #ddd5b5;
+}
+body.acTagMod #acRivalsOuter .rsDefaultInv .rsBullet span,
+body.acTagMod #acRivalsHistory .rsDefaultInv .rsBullet span,
+body.acTagMod #acRivalsGenre .rsDefaultInv .rsBullet span {
+    background: #b0b3b5;
+}
+body.acTagMod #acRivalsOuter .rsDefaultInv .rsBullet.rsNavSelected span,
+body.acTagMod #acRivalsHistory .rsDefaultInv .rsBullet.rsNavSelected span,
+body.acTagMod #acRivalsGenre .rsDefaultInv .rsBullet.rsNavSelected span {
+    background: #4c5660;
+}
+body.acTagMod.dark-mode #acRivalsOuter .rsDefaultInv .rsBullet span,
+body.acTagMod.dark-mode #acRivalsHistory .rsDefaultInv .rsBullet span,
+body.acTagMod.dark-mode #acRivalsGenre .rsDefaultInv .rsBullet span {
+    background: #555;
+}
+body.acTagMod.dark-mode #acRivalsOuter .rsDefaultInv .rsBullet.rsNavSelected span,
+body.acTagMod.dark-mode #acRivalsHistory .rsDefaultInv .rsBullet.rsNavSelected span,
+body.acTagMod.dark-mode #acRivalsGenre .rsDefaultInv .rsBullet.rsNavSelected span {
+    background: #c1cedf;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INDUSTRY OVERVIEW (#acIndustryOverlay, rivals.js showRivalStats)
+   Same frame as the Guide/Notes windows: vanilla cream + #FFD17B border
+   with the #004E8D title rule, ACM dark from darkMode.css's palette, and
+   the TAG frame from tagTheme.css (window background, radius, shadow).
+   Geometry (position, width, flex) stays inline in rivals.js; every
+   colour lives here (2026-09-06, replaced an inline gold-gradient skin).
+   ═══════════════════════════════════════════════════════════════ */
+.acIndustryBackdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9500;
+}
+
+#acIndustryOverlay {
+    color: #212121;
+    cursor: default;
+    background-color: #FFF9EF;
+    border: 5px solid #FFD17B;
+}
+
+/* Title centred at the size of the game's window titles, like the charts
+   window (marketShare.css .acTitle). */
+#acIndustryOverlay .acIndustryTitle {
+    display: block;
+    text-align: center;
+    flex-shrink: 0;
+    margin: 8px 24px 0;
+    padding-bottom: 6px;
+    color: #252525;
+    border-bottom: 1px solid #004E8D;
+}
+
+#acIndustryOverlay .acIndustryTitleMain {
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-size: 26pt;
+    font-weight: bolder;
+    line-height: 1.36;
+    letter-spacing: 0.02em;
+}
+
+#acIndustryOverlay .acIndustryTitleSub {
+    font-size: 8pt;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+/* The Close button: the charts window's (marketShare.css), a vanilla
+   whiteButton; ACM dark and TAG variants sit with the charts window's. */
+#acIndustryOverlay .acCloseBtn,
+#acGameStatsOverlay .acCloseBtn {
+    display: block;
+    -webkit-flex-shrink: 0; flex-shrink: 0;
+    width: 200px;
+    height: 40px;
+    margin: 8px auto 12px;
+    outline: none;
+    cursor: pointer;
+    font-size: 15pt;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    line-height: 40px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    color: black;
+    border: solid 1px #b7b7b7;
+    background: white;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
+}
+
+#acIndustryOverlay .acCloseBtn:hover,
+#acGameStatsOverlay .acCloseBtn:hover {
+    background: #ededed;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
+}
+
+#acIndustryOverlay .acCloseBtn:active,
+#acGameStatsOverlay .acCloseBtn:active {
+    color: #999;
+    background-image: -webkit-linear-gradient(top left, #ededed 0%, #fff 100%);
+}
+
+#acIndustryOverlay .acIndustryBody {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding: 10px 20px 14px;
+}
+
+#acIndustryOverlay .acIndustryTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+}
+
+#acIndustryOverlay .acIndustryHead {
+    position: sticky;
+    top: 0;
+    background: #FFF9EF;
+    border-bottom: 2px solid #FFD17B;
+}
+
+#acIndustryOverlay .acIndustryTh {
+    padding: 8px;
+    color: #252525;
+    font-size: 9pt;
+    white-space: nowrap;
+}
+
+#acIndustryOverlay .acIndustryTh:first-child { padding-left: 12px; }
+
+#acIndustryOverlay .acIndustrySortable {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#acIndustryOverlay .acIndustryRow { border-bottom: 1px solid #F0E8D0; }
+#acIndustryOverlay .acIndustryRowAlt { background: #FBF1DF; }
+#acIndustryOverlay .acIndustryRowPlayer { background: #F9E5C5; font-weight: bold; }
+#acIndustryOverlay .acIndustryRowGone { opacity: 0.45; }
+
+#acIndustryOverlay .acIndustryStudio { padding: 10px 12px; min-width: 160px; }
+#acIndustryOverlay .acIndustryCell { padding: 10px 8px; }
+#acIndustryOverlay .acIndustryGenre { font-size: 9pt; color: #666; }
+#acIndustryOverlay .acIndustryBest { font-weight: bold; color: #8B6914; }
+#acIndustryOverlay .acIndustryStatusOk { font-weight: bold; color: #27AE60; }
+#acIndustryOverlay .acIndustryStatusGone { font-weight: bold; color: #C0392B; }
+/* A studio's form (rivals.js formInfo): drawn with borders, no glyphs
+   (Chromium 30 lacks several arrow glyphs). The colours read in all four
+   display modes. */
+#acIndustryOverlay .acFormArrow { display: inline-block; width: 0; height: 0; vertical-align: middle; }
+#acIndustryOverlay .acFormUp { border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid #27AE60; }
+#acIndustryOverlay .acFormDown { border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid #E74C3C; }
+#acIndustryOverlay .acFormFlat { width: 8px; height: 8px; border-radius: 50%; background: #9a9a9a; }
+
+/* ACM dark */
+body.ac-dark-mode #acIndustryOverlay {
+    color: #ddd5b5;
+    background-color: #201d15;
+    border-color: #7a5c12;
+}
+body.ac-dark-mode #acIndustryOverlay .acIndustryTitle { color: #ddd5b5; border-bottom-color: #1b4878; }
+body.ac-dark-mode #acIndustryOverlay .acIndustryHead { background: #201d15; border-bottom-color: #7a5c12; }
+body.ac-dark-mode #acIndustryOverlay .acIndustryTh { color: #ddd5b5; }
+body.ac-dark-mode #acIndustryOverlay .acIndustryRow { border-bottom-color: rgba(122, 92, 18, 0.35); }
+body.ac-dark-mode #acIndustryOverlay .acIndustryRowAlt { background: rgba(255, 255, 255, 0.03); }
+body.ac-dark-mode #acIndustryOverlay .acIndustryRowPlayer { background: rgba(139, 105, 20, 0.22); }
+body.ac-dark-mode #acIndustryOverlay .acIndustryGenre { color: #b8aa85; }
+body.ac-dark-mode #acIndustryOverlay .acIndustryBest { color: #e8c06a; }
+
+/* TAG light (frame in tagTheme.css) */
+body.acTagMod #acIndustryOverlay .acIndustryTitle {
+    margin: 0;
+    padding: 12px 20px;
+    color: #4c5660;
+    border-bottom: 2px solid #bdc0c2;
+    box-shadow: inset 0 -1px 0 #fff;
+}
+body.acTagMod #acIndustryOverlay .acIndustryTitleMain { font-family: 'Roboto', 'Open Sans', sans-serif; font-size: 1.1rem; font-weight: 600; line-height: normal; letter-spacing: 0; }
+body.acTagMod #acIndustryOverlay .acIndustryTitleSub { color: #8a9398; opacity: 1; font-size: .7rem; }
+body.acTagMod #acIndustryOverlay .acIndustryHead { background: #e5eef3; border-bottom-color: #bdc0c2; }
+body.acTagMod #acIndustryOverlay .acIndustryTh { color: #4c5660; }
+body.acTagMod #acIndustryOverlay .acIndustryRow { border-bottom-color: #d0d3d5; }
+body.acTagMod #acIndustryOverlay .acIndustryRowAlt { background: rgba(76, 86, 96, 0.035); }
+body.acTagMod #acIndustryOverlay .acIndustryRowPlayer {
+    background: linear-gradient(to bottom, #cff0ff 0%, #bdecff 100%);
+    background-image: -webkit-linear-gradient(top, #cff0ff 0%, #bdecff 100%);
+}
+body.acTagMod #acIndustryOverlay .acIndustryGenre { color: #8a9398; }
+body.acTagMod #acIndustryOverlay .acIndustryBest { color: #c8a84b; }
+
+/* TAG dark */
+body.acTagMod.dark-mode #acIndustryOverlay .acIndustryTitle { color: #c1cedf; border-bottom-color: #34313d; box-shadow: inset 0 -1px 0 #5a5d63; }
+body.acTagMod.dark-mode #acIndustryOverlay .acIndustryHead { background: #363940; border-bottom-color: #5a5d63; }
+body.acTagMod.dark-mode #acIndustryOverlay .acIndustryTh { color: #c1cedf; }
+body.acTagMod.dark-mode #acIndustryOverlay .acIndustryRow { border-bottom-color: #232323; }
+body.acTagMod.dark-mode #acIndustryOverlay .acIndustryRowAlt { background: rgba(255, 255, 255, 0.03); }
+body.acTagMod.dark-mode #acIndustryOverlay .acIndustryRowPlayer {
+    background: linear-gradient(to bottom, #50545c 0%, #40434a 100%);
+    background-image: -webkit-linear-gradient(top, #50545c 0%, #40434a 100%);
+}
+
+/* Widget text lines. Classes instead of inline colors so TAG light and
+   dark can restyle them; vanilla keeps the original gold/green/grey. */
+#acRivalsWidget .acRWRank { font-weight: bold; font-size: 8pt; color: #8B6914; }
+#acRivalsWidget .acRWLead { font-size: 7pt; font-weight: bold; color: #1a7a3a; }
+#acRivalsWidget .acRWLeadSub { font-size: 7pt; color: #1a7a3a; opacity: 0.8; }
+#acRivalsWidget .acRWOther { font-size: 7pt; color: #888; }
+body.acTagMod #acRivalsWidget .acRWRank { color: #4c5660; }
+body.acTagMod.dark-mode #acRivalsWidget .acRWRank { color: #e8c06a; }
+body.acTagMod.dark-mode #acRivalsWidget .acRWLead,
+body.acTagMod.dark-mode #acRivalsWidget .acRWLeadSub { color: #6fd598; }
+body.acTagMod.dark-mode #acRivalsWidget .acRWOther { color: #9aa4b0; }
+
+/* Acquired-IP badge in the Select Game picker (sequels and remakes of an
+   acquired studio's titles). The background is the studio's identity
+   colour, set inline by rivals.js like the rival cards; the text is white
+   in every mode. The subline follows the port subline's theme colours. */
+.acIpBadge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px 2px 5px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 10px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.acIpBadgeIcon { width: 14px; height: 14px; margin-right: 4px; vertical-align: middle; }
+.acIpBadgeCompact { padding: 2px 5px; margin-left: 6px; }
+.acIpBadgeCompact .acIpBadgeIcon { margin-right: 0; }
+.acIpBadgeText { vertical-align: middle; letter-spacing: 0.4px; text-transform: uppercase; }
+.acIpSubline { font-size: 9pt; font-style: italic; color: inherit; margin-top: 2px; }
+body.ac-dark-mode .acIpSubline { color: #ddd5b5; }
+body.dark-mode .acIpSubline { color: #c1cedf; }

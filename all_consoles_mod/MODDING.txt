@@ -1,0 +1,117 @@
+All the Consoles - making a mod that adds to it
+================================================
+
+You can add platforms to All the Consoles from your own mod. Write them as
+you would for the plain game, with GDT.addPlatform, and add a few optional
+fields (below). All the Consoles then treats them like its own platforms.
+A platform without the fields still works; it just gets general defaults.
+
+
+1. Make your mod depend on All the Consoles
+-------------------------------------------
+
+In your package.json:
+
+    "dependencies": { "allconsoles2026": "7.0.0" }
+
+The game then turns All the Consoles on together with your mod, loads it
+first, and turns your mod off if All the Consoles is turned off.
+
+On your Steam Workshop page, use "Add/Remove Required Items" and add
+All the Consoles (Workshop item 1392206657), so people who subscribe to
+your mod are asked to subscribe to it too.
+
+Your package.json must name a "main" script that exists, even an empty
+one. If the file is missing, the game stops loading every mod after yours.
+
+
+2. Add a platform
+-----------------
+
+    GDT.addPlatform({
+        id: "3f0c9a52-7b1e-4c6d-9a8f-2e5d1b7c4a90",   // a GUID of your own
+        name: "Super Box",
+        company: "Example Corp",
+        published: "12/3/2",              // year/month/week, see below
+        platformRetireDate: "18/6/1",     // "260/12/4" = never retires
+        startAmount: 0.4,                 // market size at launch
+        unitsSold: 1.2,                   // market size when it retires
+        licencePrize: 50000,              // replaced by All the Consoles
+        developmentCosts: 40000,          // replaced by All the Consoles
+        genreWeightings: [1, 0.9, 0.8, 0.7, 0.8, 1],   // Action, Adventure, RPG,
+                                                       // Simulation, Strategy, Casual
+        audienceWeightings: [1, 0.9, 0.7],             // Young, Everyone, Mature
+        techLevel: 4,
+        iconUri: "./mods/YourMod/images/super_box.png",
+
+        // Optional fields for All the Consoles:
+        acCaps: { disc: true, net: "14/1/1", motion: false },
+        acMediumMax: true,
+        acSets: ["niche"],
+        acReleaseText: "Example Corp has released the Super Box ...",
+        acRetireText: "Example Corp has discontinued the Super Box ...",
+        imageUriDates: [{ date: "15/2/1", uri: "./mods/YourMod/images/super_box_slim.png" }]
+    });
+
+Dates: year 0 is a prologue that starts on 1 July 1980, year 1 starts in
+January 1982, months are 1-12 and weeks 1-4. The game stretches the dates
+with the chosen game length, so write them for 30 years.
+
+Weights: keep every value between 0.6 and 1.0. All the Consoles' own
+platforms all do, and lower values make games on the platform fail.
+
+Give the platform a GUID as its id. All the Consoles then sets its licence
+price and development cost with its own formulas, from the market sizes
+and the tech level, so it fits beside the other platforms.
+
+
+3. The optional fields
+----------------------
+
+acCaps          What the platform can do. The design options in a game
+                (online play, motion controls, touch, VR, video on discs)
+                need them. Each is true, or a date "Y/M/W" from which the
+                platform had it:
+                  net       online play ("acc" = only with an official
+                            accessory, such as a modem sold separately)
+                  motion    motion controls
+                  touch     "only" (a touchscreen and no buttons) or "also"
+                  screen3d  a stereoscopic 3D screen
+                  vr        the platform is a VR headset
+                  disc      games come on discs
+                  computer  a computer (mods, full motion video)
+                Without acCaps, a platform gets online play if it came out
+                from 1993 (6/8/2) and discs from 1991 (5/5/3).
+
+acMediumMax     true: no Large or AAA games on it (handhelds, toys).
+                "Y/M/W": no Large or AAA games until that date.
+
+acSets          Where it belongs in the Platform Set choice on a new game:
+                  "niche"         fewer than 3 million sold: in Underdog
+                                  Mode, not in Mainstream
+                  "computer"      a general computer: not in Dedicated Gaming
+                  "phone"         a phone or tablet: not in Dedicated Gaming
+                  "communicator"  a messaging device: not in Dedicated Gaming
+                  "tvmedia"       a TV or media box: not in Dedicated Gaming
+                  "toy"           a toy or learning device: not in
+                                  No Toys & Edutainment
+
+acReleaseText   The news text when it comes out and when it is taken off
+acRetireText    the market, in place of the game's short line. Write it as
+                a news report: "Example Corp has released the Super Box.
+                It costs ... and ...". Three to five sentences.
+
+imageUriDates   A new picture from a date on, for a new model of the
+                platform. Dates in ascending order; iconUri stays the first
+                picture.
+
+
+4. Events and topics
+--------------------
+
+Add these with the game's own GDT.addEvent and GDT.addTopic. All the
+Consoles needs nothing extra for them.
+
+
+Questions: the Greenheart Games Discord, or the comments on the All the
+Consoles Workshop page.

@@ -1,0 +1,72 @@
+/* ******************************************************************************************
+   FILE: engineLicences.css
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   ******************************************************************************************
+   Engine licences window (the frame is vanilla's .windowBorder/.windowTitle, themed by
+   vanilla, the mod's dark mode and TAG). Four modes: vanilla, ACM dark (.ac-dark-mode),
+   TAG light (body.acTagMod), TAG dark (body.acTagMod.dark-mode). gdDialog drops the
+   window's own width, so the body carries it. */
+
+#acEngineLicencesWindow .acElBody { width: 620px; padding: 4px 14px 12px; color: #212121; }
+#acEngineLicencesWindow .acElSummary { font-size: 10.5pt; opacity: 0.8; margin: 2px 0 8px; }
+#acEngineLicencesWindow .acElHead { font-size: 11pt; font-weight: bold; margin: 8px 0 4px; }
+#acEngineLicencesWindow .acElList { max-height: 330px; overflow-y: auto; padding: 2px 6px 2px 2px; }
+#acEngineLicencesWindow .acElList.acElSold { max-height: 150px; }
+#acEngineLicencesWindow .acElRow {
+    border: 1px solid #FFD17B;
+    border-radius: 4px;
+    background: #FBF1DF;
+    padding: 6px 9px 7px;
+    margin-bottom: 6px;
+}
+#acEngineLicencesWindow .acElRowHead {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+}
+#acEngineLicencesWindow .acElName { font-weight: bold; font-size: 11.5pt; margin-right: 10px; }
+#acEngineLicencesWindow .acElStudio { -webkit-flex: 1 1 auto; flex: 1 1 auto; font-size: 10pt; opacity: 0.85; }
+#acEngineLicencesWindow .acElMat { font-size: 9.5pt; opacity: 0.75; white-space: nowrap; }
+#acEngineLicencesWindow .acElSpec { font-size: 9pt; line-height: 1.35; margin-top: 3px; }
+#acEngineLicencesWindow .acElTerms {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    font-size: 9.5pt;
+    margin-top: 4px;
+}
+#acEngineLicencesWindow .acElOwned { font-weight: bold; font-size: 10pt; color: #b5530f; margin-left: 8px; white-space: nowrap; }
+#acEngineLicencesWindow .acElHint { font-size: 9pt; opacity: 0.7; margin-top: 6px; line-height: 1.35; }
+#acEngineLicencesWindow .baseButton.acElBtn {
+    width: auto;
+    min-width: 96px;
+    height: 30px;
+    line-height: 28px;
+    padding: 0 14px;
+    margin: 0 0 0 8px;
+    font-size: 11pt;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+}
+#acEngineLicencesWindow .acElList::-webkit-scrollbar { width: 8px; }
+#acEngineLicencesWindow .acElList::-webkit-scrollbar-track { background: transparent; margin: 4px 0; }
+#acEngineLicencesWindow .acElList::-webkit-scrollbar-thumb { background: #FFD17B; border-radius: 4px; }
+
+.ac-dark-mode #acEngineLicencesWindow .acElBody { color: #ddd5b5; }
+.ac-dark-mode #acEngineLicencesWindow .acElRow { background: rgba(255, 255, 255, 0.03); border-color: #7a5c12; }
+.ac-dark-mode #acEngineLicencesWindow .acElOwned { color: #e0a030; }
+.ac-dark-mode #acEngineLicencesWindow .acElList::-webkit-scrollbar-thumb { background: #7a5c12; }
+
+body.acTagMod #acEngineLicencesWindow .acElBody { color: #4c5660; }
+body.acTagMod #acEngineLicencesWindow .acElRow { background: #ffffff; border-color: #d0d3d5; }
+body.acTagMod #acEngineLicencesWindow .acElOwned { color: #0089bd; }
+body.acTagMod #acEngineLicencesWindow .acElList::-webkit-scrollbar-thumb { background: #bdc0c2; }
+
+body.acTagMod.dark-mode #acEngineLicencesWindow .acElBody { color: #c1cedf; }
+body.acTagMod.dark-mode #acEngineLicencesWindow .acElRow { background: rgba(255, 255, 255, 0.04); border-color: #232323; }
+body.acTagMod.dark-mode #acEngineLicencesWindow .acElOwned { color: #6dcff6; }
+body.acTagMod.dark-mode #acEngineLicencesWindow .acElList::-webkit-scrollbar-thumb { background: #50545c; }

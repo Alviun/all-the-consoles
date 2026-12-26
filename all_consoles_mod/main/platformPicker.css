@@ -1,0 +1,227 @@
+/* ******************************************************************************************
+   FILE: platformPicker.css
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   ******************************************************************************************
+   Custom Platform Set picker. Window frame (.windowBorder + .windowTitle), grid
+   (.messagesGrid + .cell odd/even) and buttons (.messagesConfigButton
+   .orangeButton) are the game's own classes, themed natively by vanilla, TAG
+   light and TAG dark. Layout is a flex column in document flow, so nothing
+   depends on guessed pixel offsets against the themed title bar height. */
+
+#acPlatformPickerOverlay {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 45000;
+}
+
+#acPlatformPicker {
+    position: fixed;
+    left: 50%;
+    margin-left: -293px;
+    top: 4%;
+    height: 90%;
+    width: 586px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+/* Vanilla fallback for the title (TAG pins its own typography + divider). */
+#acPlatformPicker .windowTitle {
+    -webkit-flex: none;
+    flex: none;
+    padding: 12px 0 10px 0;
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Toolbar row: search left, counter right, in normal flow below the title. */
+#acPickerToolbar {
+    -webkit-flex: none;
+    flex: none;
+    position: relative;
+    padding: 12px 24px 8px 24px;
+    height: 28px;
+}
+
+#acPickerSearch {
+    position: absolute;
+    left: 24px;
+    top: 12px;
+    width: 250px;
+    height: 26px;
+    font-size: 13px;
+    padding: 1px 8px;
+    border: 1px solid #d3c088;
+    border-radius: 3px;
+    background: #fffdf4;
+    color: #212121;
+    box-sizing: border-box;
+}
+
+/* TAG's compact form treatment. Keep the toolbar geometry above, but use
+   TAG's actual form palette, radius, weight and shadow instead of leaking the
+   vanilla cream/gold input into TAG light. */
+body.acTagMod #acPickerSearch {
+    background: #fff;
+    border: 0;
+    border-radius: 5px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+    color: #4c5660;
+    font-weight: 600;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+body.acTagMod.dark-mode #acPickerSearch {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 0 !important;
+    color: #c1cedf;
+}
+
+#acPickerCount {
+    position: absolute;
+    right: 24px;
+    top: 12px;
+    line-height: 26px;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+/* Column headings, mirroring the Messages tab's two column titles. */
+#acPickerColHead {
+    -webkit-flex: none;
+    flex: none;
+    position: relative;
+    height: 30px;
+    margin: 2px 24px 0 24px;
+    font-size: 17px;
+    font-weight: bold;
+}
+.acPickerColLabel {
+    position: absolute;
+    top: 0;
+    line-height: 30px;
+    text-align: center;
+}
+
+#acPickerScroll {
+    -webkit-flex: 1;
+    flex: 1;
+    margin: 0 14px 10px 24px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    min-height: 0;
+}
+
+/* Vanilla already supplies its native 15px gold scrollbar and ACM dark
+   recolours that globally. TAG's 6px scrollbar is too narrow for this very
+   long picker, so only TAG keeps the intentional 14px usability exception;
+   every colour/state below is copied from TAG scrollbar.css. */
+body.acTagMod #acPickerScroll::-webkit-scrollbar { width: 14px; height: 14px; }
+body.acTagMod #acPickerScroll::-webkit-scrollbar-track { background: transparent; }
+body.acTagMod #acPickerScroll::-webkit-scrollbar-thumb {
+    background: #b2b2b2;
+    border: 0 none #fff;
+    border-radius: 50px;
+}
+body.acTagMod #acPickerScroll::-webkit-scrollbar-thumb:hover { background: #a0a0a0; }
+body.acTagMod #acPickerScroll::-webkit-scrollbar-thumb:active { background: #8e8e8e; }
+body.acTagMod.dark-mode #acPickerScroll::-webkit-scrollbar-thumb,
+body.acTagMod.dark-mode #acPickerScroll::-webkit-scrollbar-thumb:hover,
+body.acTagMod.dark-mode #acPickerScroll::-webkit-scrollbar-thumb:active {
+    background: rgba(178, 178, 178, 0.5) !important;
+}
+
+.acPickerGroup {
+    font-weight: bold;
+    font-size: 13px;
+    padding-left: 8px;
+    cursor: pointer;
+    opacity: 0.92;
+}
+
+/* Group headings toggle a whole manufacturer and must react like the list
+   items in the active theme rather than looking like static separators. */
+#acPickerGrid .acPickerGroup:hover {
+    background: #F9CE89;
+    border-color: #F9CE89;
+}
+body.ac-dark-mode #acPickerGrid .acPickerGroup:hover {
+    background: #3d3418 !important;
+    border-color: #5a5040 !important;
+}
+body.acTagMod #acPickerGrid .acPickerGroup:hover {
+    background: linear-gradient(#cff0ff, #bdecff) !important;
+    border-color: #bdecff !important;
+}
+body.acTagMod.dark-mode #acPickerGrid .acPickerGroup:hover {
+    background: linear-gradient(#50545c, #40434a) !important;
+    border-color: #40434a !important;
+}
+
+/* View mode (a preset set shown read-only): same heading look, no toggle. */
+.acPickerGroupView {
+    font-weight: bold;
+    font-size: 13px;
+    padding-left: 8px;
+    cursor: default;
+    opacity: 0.92;
+}
+
+.acPickerRow { cursor: pointer; }
+#acPlatformPicker.acPickerView .acPickerRow { cursor: default; }
+
+#acPickerGrid .messagesConfigButton {
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+/* Footer: warning text + Cancel/OK as full-size game buttons. */
+#acPickerFooter {
+    -webkit-flex: none;
+    flex: none;
+    position: relative;
+    height: 58px;
+    margin: 0 24px 0 24px;
+}
+
+#acPickerWarn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 260px;
+    line-height: 44px;
+    font-size: 12px;
+    color: #a03c2e;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+body.ac-dark-mode #acPickerWarn { color: #e08d7d; }
+body.acTagMod #acPickerWarn { color: #e74c3c; }
+body.acTagMod.dark-mode #acPickerWarn { color: #e74c3c; }
+
+#acPickerOk,
+#acPickerCancel {
+    position: absolute;
+    top: 0;
+    width: 118px;
+    height: 44px;
+    line-height: 44px;
+    text-align: center;
+    font-size: 17px;
+    cursor: pointer;
+}
+#acPickerOk { right: 0; }
+#acPickerCancel { right: 128px; }
+#acPickerOk.disabled { opacity: 0.4; cursor: default; }

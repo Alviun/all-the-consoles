@@ -8,4 +8,31 @@ All the Consoles is a mod for Game Dev Tycoon with over 200 real platforms, mult
 
 ![All the platforms](images/platforms.png)
 
-This repository holds the pictures for the Workshop page. The mod itself is on Steam. Photographers are named in [CREDITS.md](CREDITS.md).
+## What is here
+
+- `all_consoles_mod` is the whole mod: code, translations and pictures. It can be a little ahead of the Workshop version.
+- `images` holds the pictures of the Workshop page.
+
+The `sounds` folder is not here, because the music is licensed for use in the mod and may not be shared as separate files. The mod works without it, only without its music and sound effects.
+
+## Install without Steam
+
+1. Press **Code** and **Download ZIP**, then unpack it.
+2. Copy the folder `all_consoles_mod` into the `mods` folder of the game.
+3. Start the game, turn the mod on under Mods and restart.
+
+Subscribed on Steam already? Then you do not need this copy. Turn on only one of them.
+
+## Make your own platform mod
+
+[MODDING.txt](all_consoles_mod/MODDING.txt) shows how the platforms of another mod can work like the ones here.
+
+## Bugs and ideas
+
+Leave a comment on the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=1392206657).
+
+## Credits
+
+Photographers are named in [CREDITS.md](CREDITS.md), and more pictures are credited in the Mod Guide inside the game. Game Dev Tycoon is made by Greenheart Games. This is a fan-made mod.
+
+Made by Alviun with help from AI (Claude by Anthropic) for code, translations and research.

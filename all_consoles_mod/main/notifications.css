@@ -1,0 +1,110 @@
+/* ******************************************************************************************
+   FILE: notifications.css
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   ******************************************************************************************
+   Decision popup layout (two/three option notifications). Vanilla keeps the
+   window at 420/490px with a 200px text viewport and full-size stacked
+   buttons: the buttons eat half the window and event text starts scrolling
+   after two sentences. The window grows, the text viewport gets the space
+   and the option buttons compact. Geometry only, no theme colors, so all
+   vanilla-based modes inherit their palettes. Scoped away from TAG, which
+   ships its own notification skin. */
+
+/* Single-OK notifications: the 200px text viewport scrolled after a few
+   sentences while the window kept slack under the button. Two more text
+   lines' worth of viewport, and the window grows with it (the first attempt
+   grew only the viewport and pushed the button out through the bottom
+   border, caught on the welcome capture). Scoped to #notificationContent:
+   other dialogs share the smallWindow class. Two/three-option windows swap
+   smallWindow out, so this touches only the single-button case. */
+body:not(.acTagMod) #notificationContent .smallWindow { height: 390px; }
+body:not(.acTagMod) #notificationContent .smallWindow .notificationTextArea { height: 252px; }
+
+body:not(.acTagMod) .notificationTwoOptions { height: 470px; }
+body:not(.acTagMod) .notificationTwoOptions .notificationTextArea { height: 262px; }
+
+body:not(.acTagMod) .notificationThreeOptions { height: 545px; }
+body:not(.acTagMod) .notificationThreeOptions .notificationTextArea { height: 272px; }
+
+body:not(.acTagMod) .notificationTwoOptions .notificationButton,
+body:not(.acTagMod) .notificationThreeOptions .notificationButton {
+    font-size: 14.5pt;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    height: auto;
+    min-height: 0;
+    line-height: 1.25;
+}
+
+/* ── Platform News digest (code_after.js _renderPlatformDigest) ──
+   A taller single-OK window whose scroll area holds the typewriter summary
+   line plus one row per platform. Geometry per skin, colours per mode. */
+body:not(.acTagMod) #notificationContent .smallWindow.acDigestWindow { height: 610px; }
+body:not(.acTagMod) #notificationContent .acDigestWindow .notificationTextArea { height: 472px; }
+/* TAG keeps vanilla's 350px .smallWindow and a 230px text area (120px of
+   chrome); the digest window grows by the same amount as its text area. */
+body.acTagMod #notificationContent .smallWindow.acDigestWindow { height: 570px !important; }
+body.acTagMod #notificationContent .acDigestWindow .notificationTextArea { height: 450px !important; }
+
+/* The summary line: vanilla gives .notificationText a fixed 175px box,
+   which would leave a hole above the list. */
+#notificationContent .acDigestWindow .notificationText {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 6px !important;
+}
+
+.acDigestList { padding: 0 20px 10px 20px; }
+body.acTagMod .acDigestList { padding: 0 30px 12px 30px; }
+
+.acDigestRow {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-top: 1px solid #F9CE89;
+}
+.acDigestRow > * + * { margin-left: 12px; }
+
+.acDigestThumb {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+    background: #F9E5C5;
+    overflow: hidden;
+}
+.acDigestThumb img { width: 64px; height: 64px; display: block; }
+
+.acDigestBody { flex: 1; min-width: 0; }
+.acDigestHead { display: flex; align-items: baseline; flex-wrap: wrap; }
+.acDigestHead > * + * { margin-left: 8px; }
+.acDigestName { font-size: 13pt; font-weight: bold; }
+.acDigestTag {
+    font-size: 8.5pt;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #fff;
+}
+.acDigestTagRelease { background: #4c9a3b; }
+.acDigestTagRetire  { background: #b9473a; }
+.acDigestCompany { font-size: 9.5pt; opacity: 0.7; }
+.acDigestText { font-size: 11.5pt; line-height: 1.35; margin-top: 3px; }
+
+/* ACM dark */
+body.ac-dark-mode .acDigestRow { border-top-color: #7a5c12; }
+body.ac-dark-mode .acDigestThumb { background: #2c2718; }
+body.ac-dark-mode .acDigestTagRelease { background: #3f8a32; }
+body.ac-dark-mode .acDigestTagRetire  { background: #a53f33; }
+
+/* TAG light / dark */
+body.acTagMod .acDigestRow { border-top-color: #d9e2e8; }
+body.acTagMod .acDigestThumb { background: #ffffff; }
+body.acTagMod .acDigestName { font-size: 1rem; }
+body.acTagMod .acDigestText { font-size: 0.85rem; line-height: 1.4rem; }
+body.acTagMod .acDigestTagRelease { background: #00aeef; }
+body.acTagMod .acDigestTagRetire  { background: #e05a4a; }
+body.acTagMod.dark-mode .acDigestRow { border-top-color: #2c2f35; }
+body.acTagMod.dark-mode .acDigestThumb { background: #2c2f35; }

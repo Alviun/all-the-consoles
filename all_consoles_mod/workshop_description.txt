@@ -1,0 +1,99 @@
+[h1][img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/header.png[/img][/h1]
+[b]Game Dev Tycoon with the real history of gaming:[/b] over 200 real platforms from 1980 to today, multiplayer, rival studios and events you have to live with.
+
+[b]To play:[/b] subscribe, turn the mod on under Mods and restart the game. Your old saves work too.
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_new.png[/img]
+[b]New in 7.3.0[/b]
+[list]
+[*][b]Bets in multiplayer:[/b] whose next game gets the better reviews, or sells more? The winner takes the pot.
+[*][b]Press quotes:[/b] beat a friend's game and a reporter wants a quote. Your friend reads it, and can answer.
+[*][b]Nex Playground[/b] joins the list, and about 200 platform pictures are redone or cleaned up.
+[*][b]Brazilian Portuguese[/b] is now complete, just like Spanish.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_multiplayer.png[/img]
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/multiplayer.png[/img]
+Play with up to three friends in one shared market. It is in beta, so rules may still change.
+[list]
+[*][b]Easy to start:[/b] press Multiplayer in the main menu, then create a room, pick one from the list or type a friend's code. The encrypted server is built in and free.
+[*][b]Stay together:[/b] with New Year sync nobody enters a new year until everyone is there, and you all face the same AI studios. Or play at your own pace.
+[*][b]Friend or rival:[/b] fight over players with launches in the same genre, license a friend's console or engine, publish their game, or plant an informant.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_platforms.png[/img]
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/platforms.png[/img]
+[list]
+[*][b]Real names, dates and sales:[/b] no more "Ninvento" or "Govodore". Each market follows what the platform sold in real life.
+[*][b]Start in 1980:[/b] the ZX81, VIC-20 and IBM PC launch while you are still in the garage.
+[*][b]New models:[/b] the PS2, Switch, PC and many more change over the years.
+[*][b]Real abilities:[/b] online play, touch, motion and discs decide what your game can do.
+[*][b]Pick your list:[/b] only the originals, only big sellers, no toys, only underdogs, or choose every platform yourself.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_engines.png[/img]
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/engines.png[/img]
+[list]
+[*][b]Your engine:[/b] pick tech steps in seven areas. An engine matures with every game you release on it, and you can license one from an AI studio or sell yours.
+[*][b]90 design options:[/b] some are expected for a topic, genre or era, and some are out of place. Game reports teach you which.
+[*][b]Clearer sliders:[/b] they show which areas matter and tell you when the focus is good.
+[*][b]Your own console:[/b] choose its genres, content policy and controller.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_rivals.png[/img]
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/rivals.png[/img]
+[list]
+[*][b]Six AI studios[/b] with ups and downs of their own. They lose key people, miss new hardware, go bankrupt or make a comeback.
+[*][b]They fight back:[/b] take a big lead and they poach your staff and court your platform partners.
+[*][b]So can you:[/b] steal topics and research, or buy a studio and make sequels to its games.
+[*]Prefer to play alone? Switch them off.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_events.png[/img]
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/events.png[/img]
+[list]
+[*][b]History happens:[/b] the 1983 crash, Y2K, the App Store crash, Covid, the memory shortage, and 2026, when PC copy protection falls and you have to pick a side.
+[*][b]Your own drama:[/b] a film star wants a part, the press asks tough questions, and a mega hit lands on your release week.
+[*][b]Classic minis[/b] like the NES Classic want to license your old hits.
+[*][b]Golden Cartridge Awards:[/b] every second year. Win one and pick a prize.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_studio.png[/img]
+[list]
+[*][b]Platform partners:[/b] get close to Nintendo, Sony, Sega and ten more makers for cheaper licences, fewer bugs and exclusive deals. Take their hit elsewhere and you get an angry letter.
+[*][b]Ports and remakes[/b] of your own games.
+[*][b]Reviews that explain[/b] what cost or earned your game the most.
+[*][b]A gentler start:[/b] more cash, low rent from Mom, and a loan cannot bankrupt you while a game sells.
+[*][b]Also:[/b] 12 new topics, 26 achievements, research up to Tech Level 8, fairer MMOs, and games of 45 or 50 years.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_quality_of_life.png[/img]
+[list]
+[*][b]Faster:[/b] pause and double speed (P and F), instant reviews and about 100 fewer clicks per game.
+[*][b]Better overview:[/b] all your games in one table, a news archive, notes and a searchable guide.
+[*][b]Easy on the eyes:[/b] dark mode, and windows that fit both 4K and small laptops.
+[*][b]Languages:[/b] all in English, Spanish and Brazilian Portuguese. Menus and more in German, French, Polish, Russian, Turkish, Czech and Chinese.
+[*][b]Music:[/b] three extra tracks by Alexander Lisenkov (melodyloops.com).
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_compatibility.png[/img]
+[list]
+[*][b]Recommended:[/b] TAG Mod, in light or dark mode.
+[*][b]Works with:[/b] mods for the interface, topics, genres and events.
+[*][b]Avoid:[/b] mods that change the original consoles. The built-in checker knows over 470 mods and warns you before a new game.
+[*][b]Modders:[/b] MODDING.txt in the mod's folder shows how your platforms can work like ours.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_research.png[/img]
+Did I need this many spreadsheets? Probably not.
+Did I do it anyway? Absolutely... Now I can finally sleep! Zzzz
+[url=https://docs.google.com/spreadsheets/d/1Wyf8ED4GPhAtqAh71GcDoF1WPDL8TRXTW9oWB-8Y4L4]See the full console list[/url]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_support.png[/img]
+Found a bug or have an idea? Leave a comment below!
+
+[b]Optional statistics:[/b] after your first game the mod asks to share statistics without your name: platforms, genres, topics, scores, sales, design, settings, progress, mod features, event choices, cash, language, version, other mods and errors. Nothing is sent unless you say yes. Only Alvin reads them. They are kept at Cloudflare, unlinked from you 13 months after your last report, and deleted if you turn them off (ESC > Settings).
+
+If you enjoy the mod, a [b]Thumbs Up & Favorite[/b] means the world! :)
+
+[i]Photographers are credited in the Mod Guide inside the game.[/i]

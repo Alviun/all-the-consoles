@@ -1,0 +1,328 @@
+/* ************************************************************************************
+ * FILE: errorRecovery.css
+ * MOD:  All the Consoles – Definitive Edition
+ * ************************************************************************************
+ * Persistent ! icon (bottom-right) shown only when there are unread runtime errors,
+ * plus a native-themed viewer shell that opens when clicked. Log entries and
+ * stack traces deliberately stay dark in every theme for readability.
+ *
+ * z-index ordering:
+ *   #acErrorIcon       49000  — under CustomAlert (50000) so a fresh red popup wins
+ *   #acErrorLogViewer  51000  — above CustomAlert so the viewer can be read even
+ *                                if a popup is still on screen
+ * ********************************************************************************** */
+
+/* ─── ! icon ──────────────────────────────────────────────────── */
+#acErrorIcon {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    width: 22px;
+    height: 22px;
+    background: #c24242;
+    color: #ffffff;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 49000;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 22px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    user-select: none;
+    -webkit-user-select: none;
+}
+#acErrorIcon:hover { background: #d65555; }
+
+#acErrorLogBackdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50999;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.acErrorIconGlyph {
+    pointer-events: none;
+    margin-top: -1px;
+}
+
+.acErrorIconCount {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid #c24242;
+    border-radius: 8px;
+    padding: 1px 4px;
+    font-size: 9px;
+    font-weight: bold;
+    min-width: 10px;
+    text-align: center;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* ─── Log viewer panel ───────────────────────────────────────── */
+#acErrorLogViewer {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    width: 760px;
+    max-width: 92vw;
+    max-height: 82vh;
+    background: #FFF9EF;
+    color: #212121;
+    border: 5px solid #FFD17B;
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    z-index: 51000;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.acErrorLogHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 14px;
+    background: #FFF9EF;
+    color: #252525;
+    border-bottom: 1px solid #004E8D;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.acErrorLogBtn {
+    background: #ffffff;
+    background-image: -webkit-linear-gradient(top left, #ffffff 0%, #ededed 100%);
+    color: #212121;
+    border: 1px solid #b7b7b7;
+    padding: 4px 11px;
+    margin-left: 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    line-height: normal !important;
+}
+.acErrorLogBtn:hover {
+    background: #ededed;
+    background-image: -webkit-linear-gradient(top left, #ffffff 0%, #dcdcdc 100%);
+}
+
+.acErrorLogBtn.acErrorLogBtnDanger {
+    background: #FA6464;
+    background-image: -webkit-linear-gradient(top, #FA6464 0%, #F42727 100%);
+}
+
+.acErrorLogBtn.acErrorLogBtnDanger:hover {
+    background: #FA7D7D;
+    background-image: -webkit-linear-gradient(top, #FA7D7D 0%, #F42727 100%);
+}
+
+.acErrorLogList {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px;
+    max-height: 72vh;
+    background: #1f1f1f;
+    color: #e0e0e0;
+}
+
+.acErrorLogList.acErrorLogEmpty {
+    text-align: center;
+    color: #888888;
+    padding: 26px 10px;
+    font-style: italic;
+}
+
+.acErrorLogEntry {
+    border: 1px solid #383838;
+    border-left: 3px solid #c24242;
+    border-radius: 3px;
+    padding: 8px 10px 32px 10px;       /* extra bottom room for the Copy button */
+    margin-bottom: 8px;
+    background: #161616;
+    position: relative;
+    -webkit-user-select: text;
+    user-select: text;
+    cursor: text;
+}
+
+.acErrorLogEntry .acErrorLogCopyOne {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    margin: 0;
+    padding: 2px 8px;
+    font-size: 10px;
+}
+
+.acErrorLogDate,
+.acErrorLogMsg,
+.acErrorLogLoc,
+.acErrorLogStack {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.acErrorLogDate {
+    font-size: 10px;
+    color: #777777;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.acErrorLogMsg {
+    font-size: 12px;
+    color: #ff9c9c;
+    margin-top: 3px;
+    word-break: break-word;
+}
+
+.acErrorLogLoc {
+    font-size: 11px;
+    color: #88c0d0;
+    margin-top: 3px;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.acErrorLogStack {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 10px;
+    color: #c0c0c0;
+    background: #0e0e0e;
+    padding: 6px 8px;
+    margin: 5px 0 0 0;
+    border: 1px solid #2a2a2a;
+    border-radius: 2px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+/* ACM dark: native warm outer shell and compact actions. The list and stack
+   surfaces above deliberately stay neutral-dark. */
+.ac-dark-mode #acErrorLogBackdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.ac-dark-mode #acErrorLogViewer {
+    background: #201d15;
+    color: #ddd5b5;
+    border-color: #7a5c12;
+}
+
+.ac-dark-mode #acErrorLogViewer .acErrorLogHeader {
+    background: #201d15;
+    color: #ddd5b5;
+    border-bottom-color: #1b4878;
+}
+
+.ac-dark-mode #acErrorLogViewer .acErrorLogBtn:not(.acErrorLogBtnDanger) {
+    background: #2e2818 !important;
+    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%) !important;
+    color: #ddd5b5 !important;
+    border-color: #5a5040 !important;
+}
+
+.ac-dark-mode #acErrorLogViewer .acErrorLogBtn:not(.acErrorLogBtnDanger):hover {
+    background: #3d3520 !important;
+    background-image: -webkit-linear-gradient(top left, #45391e 0%, #302818 100%) !important;
+    color: #eae0c2 !important;
+}
+
+/* TAG light: exact frame/action tokens from TAG's modal and button themes. */
+body.acTagMod #acErrorIcon {
+    background: #e74c3c;
+}
+
+body.acTagMod #acErrorIcon:hover {
+    background: #ff5544;
+}
+
+body.acTagMod #acErrorIcon .acErrorIconCount {
+    border-color: #e74c3c;
+}
+
+body.acTagMod #acErrorLogViewer {
+    background: linear-gradient(to bottom, #f2f2f2 0%, #e5eef3 100%);
+    background-image: -webkit-linear-gradient(top, #f2f2f2 0%, #e5eef3 100%);
+    color: #4c5660;
+    border: 0;
+    border-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    font-family: 'Roboto', 'Open Sans', sans-serif;
+}
+
+body.acTagMod #acErrorLogViewer .acErrorLogHeader {
+    background: transparent;
+    color: #4c5660;
+    border-bottom: 2px solid #bdc0c2;
+}
+
+body.acTagMod #acErrorLogViewer .acErrorLogBtn:not(.acErrorLogBtnDanger) {
+    background: linear-gradient(to bottom, #8a9398 0%, #4c5660 100%) !important;
+    background-image: -webkit-linear-gradient(top, #8a9398 0%, #4c5660 100%) !important;
+    color: #eceff1 !important;
+    border: 0 !important;
+    border-radius: 5px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+body.acTagMod #acErrorLogViewer .acErrorLogBtn:not(.acErrorLogBtnDanger):hover {
+    background: linear-gradient(to bottom, #9da7ad 0%, #56616c 100%) !important;
+    background-image: -webkit-linear-gradient(top, #9da7ad 0%, #56616c 100%) !important;
+}
+
+body.acTagMod #acErrorLogViewer .acErrorLogBtn.acErrorLogBtnDanger {
+    background: linear-gradient(to bottom, #e74c3c 0%, #ab3226 100%) !important;
+    background-image: -webkit-linear-gradient(top, #e74c3c 0%, #ab3226 100%) !important;
+    color: #eceff1 !important;
+    border: 0 !important;
+    border-radius: 5px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+body.acTagMod #acErrorLogViewer .acErrorLogBtn.acErrorLogBtnDanger:hover {
+    background: linear-gradient(to bottom, #ff5544 0%, #c53a2c 100%) !important;
+    background-image: -webkit-linear-gradient(top, #ff5544 0%, #c53a2c 100%) !important;
+}
+
+/* TAG dark: dark modal shell and neutral actions; danger remains TAG red. */
+body.acTagMod.dark-mode #acErrorLogBackdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+body.acTagMod.dark-mode #acErrorLogViewer {
+    background: linear-gradient(to bottom, #474b53 0%, #363940 100%);
+    background-image: -webkit-linear-gradient(top, #474b53 0%, #363940 100%);
+    color: #c1cedf;
+}
+
+body.acTagMod.dark-mode #acErrorLogViewer .acErrorLogHeader {
+    color: #c1cedf;
+    border-bottom-color: #34313d;
+}
+
+body.acTagMod.dark-mode #acErrorLogViewer .acErrorLogBtn:not(.acErrorLogBtnDanger) {
+    background: linear-gradient(to bottom, #474b53 0%, #363940 100%) !important;
+    background-image: -webkit-linear-gradient(top, #474b53 0%, #363940 100%) !important;
+    color: #c1cedf !important;
+}
