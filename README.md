@@ -31,6 +31,10 @@ Subscribed on Steam already? Then you do not need this copy. Turn on only one of
 
 Leave a comment on the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=1392206657).
 
+## Licence
+
+The code and translations are under [PolyForm Shield 1.0.0](LICENSE.md). You may use parts of them in your own mods if you name All the Consoles, but you may not upload the mod again. [NOTICE.md](NOTICE.md) explains it in short, and what is not covered.
+
 ## Credits
 
 Photographers are named in [CREDITS.md](CREDITS.md), and more pictures are credited in the Mod Guide inside the game. Game Dev Tycoon is made by Greenheart Games. This is a fan-made mod.
