@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: topics.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // REQUIRED FIELDS:
 //   id, name, genreWeightings[6], audienceWeightings[3]  — min 0.6 per value

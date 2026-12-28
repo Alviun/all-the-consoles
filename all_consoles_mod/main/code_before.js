@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: code_before.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Shared utilities loaded BEFORE all other mod files.
@@ -113,7 +113,43 @@ window.ACM.patch = function (target, methodName, override, tag) {
 // cards and interactions open as gdDialogs and are covered by the wrapper
 // test.
 window.ACM.MOD_WINDOW_IDS = ["acGuideWindow", "acNotesWindow", "acNewsWindow", "acIndustryOverlay", "acGameStatsOverlay",
-    "acMarketShareWindow", "acPortWorkshop", "acPortPickerDialog", "acErrorLogViewer"];
+    "acMarketShareWindow", "acMmWindow", "acPortWorkshop", "acPortPickerDialog", "acErrorLogViewer"];
+// A half-width button in the main menu holds one line: a longer word gets a
+// smaller type instead of a second row, which would push the menu apart.
+// Measured on a canvas, since the menu can be hidden when a button is added.
+// Again when the language changes: the new word can be longer.
+var _menuLabels = null;
+ACM.fitMenuLabel = function (b) {
+    try {
+        if (!_menuLabels) {
+            _menuLabels = [];
+            if (ACM.liveLanguage && ACM.liveLanguage.onChange) ACM.liveLanguage.onChange(function () { _menuLabels.forEach(function (x) { ACM.fitMenuLabel(x); }); });
+        }
+        if (_menuLabels.indexOf(b) < 0) _menuLabels.push(b);
+        b.style.fontSize = "";
+        var word = "";
+        for (var t = b.firstChild; t; t = t.nextSibling) if (t.nodeType === 3) word += t.nodeValue;
+        var cs = window.getComputedStyle(b), size = parseFloat(cs.fontSize) || 24, g = document.createElement("canvas").getContext("2d"), room = 196, wide;
+        g.font = cs.fontWeight + " " + size + "px " + cs.fontFamily;
+        wide = g.measureText(word.trim()).width;
+        b.style.whiteSpace = "nowrap";
+        if (wide <= room) return;
+        b.style.fontSize = Math.max(12, Math.floor(size * room / wide)) + "px";
+        // By the baseline the smaller word would sit lower than its neighbour.
+        [b, b.previousElementSibling].forEach(function (x) { if (x) x.style.verticalAlign = "top"; });
+    } catch (e) {}
+};
+
+// The game's own round close button on a window the mod builds itself; TAG
+// swaps the template for its red one. close is what the window's own Close
+// button does, sound included.
+window.ACM.addCloseX = function (win, close) {
+    try {
+        var x = $(UI.closeButtonTemplate).addClass("acWindowX");
+        x.on("click", close);
+        win.appendChild(x[0]);
+    } catch (e) {}
+};
 window.ACM.isModWindowOpen = function () {
     try {
         var ids = window.ACM.MOD_WINDOW_IDS;
@@ -175,9 +211,10 @@ window.ACM.revenueText = function (n) {
     var own = false;
     try { own = ".".localize("decimal separator") !== "."; } catch (e) {}
     var unit = function (t) { return own ? t.localize() : t; };
-    if (n >= 1e6) return unit("{0}M").replace("{0}", ACM.dec((n / 1e6).toFixed(1))) + " cr.";
-    if (n >= 1e3) return unit("{0}K").replace("{0}", String(Math.round(n / 1e3))) + " cr.";
-    return n + " cr.";
+    var cr = " " + (own ? "cr.".localize("amount") : "cr.");
+    if (n >= 1e6) return unit("{0}M").replace("{0}", ACM.dec((n / 1e6).toFixed(1))) + cr;
+    if (n >= 1e3) return unit("{0}K").replace("{0}", String(Math.round(n / 1e3))) + cr;
+    return n + cr;
 };
 
 // ── ACM.getAverageGameScore ──────────────────────────────────

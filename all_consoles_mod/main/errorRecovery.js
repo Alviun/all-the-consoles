@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: errorRecovery.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Recovers GDT from the "small error pauses the game and it cannot be played again" state.
 // Root cause: an exception between GameManager.pause() and the matching resume() leaves
@@ -217,6 +217,7 @@
         header.appendChild(title);
 
         var btnRow = document.createElement("div");
+        btnRow.className = "acErrorLogFoot";
 
         var copyAllBtn = document.createElement("button");
         copyAllBtn.className = "acErrorLogBtn whiteButton btn-tm-action";
@@ -242,12 +243,11 @@
         btnRow.appendChild(clearBtn);
 
         var closeBtn = document.createElement("button");
-        closeBtn.className = "acErrorLogBtn whiteButton btn-tm-action";
+        closeBtn.className = "acErrorLogBtn acErrorLogClose orangeButton btn-tm-action";
         closeBtn.textContent = "Close".localize();
-        closeBtn.onclick = function () { _closeViewer(viewer); };
+        closeBtn.onclick = function () { try { Sound.click(); } catch (e) {} _closeViewer(viewer); };
         btnRow.appendChild(closeBtn);
 
-        header.appendChild(btnRow);
         viewer.appendChild(header);
 
         var list = document.createElement("div");
@@ -294,6 +294,8 @@
         }
 
         viewer.appendChild(list);
+        viewer.appendChild(btnRow);
+        if (window.ACM && ACM.addCloseX) ACM.addCloseX(viewer, function () { closeBtn.onclick(); });
         backdrop.onclick = function () { _closeViewer(viewer); };
         document.body.appendChild(backdrop);
         document.body.appendChild(viewer);

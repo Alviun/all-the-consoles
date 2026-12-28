@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: megaHit.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // The mega-hit: late in the game another studio releases the next part of

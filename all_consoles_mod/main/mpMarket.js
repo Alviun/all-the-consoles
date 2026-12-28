@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: mpMarket.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // One market for the studios in a multiplayer room.

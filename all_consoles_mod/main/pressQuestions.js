@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: pressQuestions.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // The press around vanilla's Media Enquiry (made rarer by lateEvents.js).

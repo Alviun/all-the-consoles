@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: superEvent.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Super Event system. Events render as a newspaper front page that spins in
 // over a dimmed screen (newsreel style), with masthead, grayscale press photo,

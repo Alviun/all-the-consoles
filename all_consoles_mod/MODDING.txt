@@ -6,6 +6,11 @@ you would for the plain game, with GDT.addPlatform, and add a few optional
 fields (below). All the Consoles then treats them like its own platforms.
 A platform without the fields still works; it just gets general defaults.
 
+You do not have to write code for a console, a topic or an event: the Mod
+Maker in the game's main menu makes an ordinary mod from a form, in the game's own
+mods folder. Its main.js is written again every time it is saved there, so
+changes made by hand in that file are lost.
+
 
 1. Make your mod depend on All the Consoles
 -------------------------------------------
@@ -111,6 +116,15 @@ imageUriDates   A new picture from a date on, for a new model of the
 
 Add these with the game's own GDT.addEvent and GDT.addTopic. All the
 Consoles needs nothing extra for them.
+
+
+5. Using our code
+-----------------
+
+You may use parts of the code in your own mod if you name All the Consoles.
+You may not upload the mod again or use it for a mod that competes with it.
+LICENSE.txt in this folder has the terms, and the code can be read at
+https://github.com/Alviun/all-the-consoles
 
 
 Questions: the Greenheart Games Discord, or the comments on the All the

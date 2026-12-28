@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: platformGates.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Touch/VR platform gating. Developing for touchscreen and VR platforms

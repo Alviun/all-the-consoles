@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: installCheck.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // Tells the player when the mod's pictures are missing from its folder.

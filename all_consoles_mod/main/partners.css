@@ -1,6 +1,6 @@
 /* ******************************************************************************************
    FILE: partners.css
-   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
    ******************************************************************************************
    Platform Partners window (the frame is vanilla's .windowBorder/.windowTitle, themed by
    vanilla, the mod's dark mode and TAG) and the partner line on platform picker rows.
@@ -11,12 +11,12 @@
 #acPartnersWindow .acPtSummary { font-size: 10.5pt; opacity: 0.8; margin: 2px 0 8px; }
 #acPartnersWindow .acPtList { max-height: 430px; overflow-y: auto; padding: 2px 6px 2px 2px; }
 #acPartnersWindow .acPtRow {
-    border: 1px solid #FFD17B;
-    border-radius: 4px;
-    background: #FBF1DF;
+    border: 1px solid #212121;
+    background: none;
     padding: 6px 9px 7px;
     margin-bottom: 6px;
 }
+body.acTagMod #acPartnersWindow .acPtRow { border-radius: 5px; }
 #acPartnersWindow .acPtRow.acPtIdle { opacity: 0.55; }
 #acPartnersWindow .acPtHead {
     display: -webkit-flex;
@@ -27,37 +27,32 @@
 #acPartnersWindow .acPtName { font-weight: bold; font-size: 11.5pt; margin-right: 10px; }
 #acPartnersWindow .acPtLevel { -webkit-flex: 1 1 auto; flex: 1 1 auto; font-size: 10pt; }
 #acPartnersWindow .acPtPts { font-size: 9.5pt; opacity: 0.75; white-space: nowrap; }
-#acPartnersWindow .acPtBar { height: 7px; border-radius: 4px; background: #F9E5C5; margin: 5px 0 4px; overflow: hidden; }
+#acPartnersWindow .acPtBar { height: 7px; background: #F9E5C5; margin: 5px 0 4px; overflow: hidden; }
+body.acTagMod #acPartnersWindow .acPtBar { border-radius: 4px; }
 #acPartnersWindow .acPtFill {
     display: block;
     height: 100%;
-    border-radius: 4px;
     background: #F47A20;
     background: -webkit-linear-gradient(left, #FAA51A, #F47A20);
 }
+body.acTagMod #acPartnersWindow .acPtFill { border-radius: 4px; }
 #acPartnersWindow .acPtPerks { font-size: 9.5pt; }
 #acPartnersWindow .acPtNotes { font-size: 9pt; opacity: 0.8; margin-top: 3px; line-height: 1.35; }
 #acPartnersWindow .acPtHint { font-size: 9pt; opacity: 0.7; margin-top: 8px; line-height: 1.35; }
-#acPartnersWindow .acPtList::-webkit-scrollbar { width: 8px; }
-#acPartnersWindow .acPtList::-webkit-scrollbar-track { background: transparent; margin: 4px 0; }
-#acPartnersWindow .acPtList::-webkit-scrollbar-thumb { background: #FFD17B; border-radius: 4px; }
 
 .ac-dark-mode #acPartnersWindow .acPtBody { color: #ddd5b5; }
-.ac-dark-mode #acPartnersWindow .acPtRow { background: rgba(255, 255, 255, 0.03); border-color: #7a5c12; }
+.ac-dark-mode #acPartnersWindow .acPtRow { background: #2e2818; border-color: #5a5040; }
 .ac-dark-mode #acPartnersWindow .acPtBar { background: rgba(255, 255, 255, 0.08); }
 .ac-dark-mode #acPartnersWindow .acPtFill { background: #e0a030; background: -webkit-linear-gradient(left, #c9971c, #e0a030); }
-.ac-dark-mode #acPartnersWindow .acPtList::-webkit-scrollbar-thumb { background: #7a5c12; }
 
 body.acTagMod #acPartnersWindow .acPtBody { color: #4c5660; }
-body.acTagMod #acPartnersWindow .acPtRow { background: #ffffff; border-color: #d0d3d5; }
+body.acTagMod #acPartnersWindow .acPtRow { background: linear-gradient(to bottom, #f2f2f2 0%, #e5eef3 100%); border: 0; padding: 10px 12px 11px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
 body.acTagMod #acPartnersWindow .acPtBar { background: #e5eef3; }
 body.acTagMod #acPartnersWindow .acPtFill { background: #00aeef; background: -webkit-linear-gradient(left, #6dcff6, #00aeef); }
-body.acTagMod #acPartnersWindow .acPtList::-webkit-scrollbar-thumb { background: #bdc0c2; }
 
 body.acTagMod.dark-mode #acPartnersWindow .acPtBody { color: #c1cedf; }
-body.acTagMod.dark-mode #acPartnersWindow .acPtRow { background: rgba(255, 255, 255, 0.04); border-color: #232323; }
+body.acTagMod.dark-mode #acPartnersWindow .acPtRow { background: linear-gradient(to bottom, #50545c 0%, #40434a 100%); }
 body.acTagMod.dark-mode #acPartnersWindow .acPtBar { background: #2c2f35; }
-body.acTagMod.dark-mode #acPartnersWindow .acPtList::-webkit-scrollbar-thumb { background: #50545c; }
 
 /* Partner line on a platform picker row. Vanilla positions every text in
    the row absolutely (title 10 px, costs 30-70, hints 100-120, layout.css),
@@ -67,7 +62,7 @@ body.acTagMod.dark-mode #acPartnersWindow .acPtList::-webkit-scrollbar-thumb { b
 .platformButton .acPtTag { font-size: 9pt; color: #b5530f; margin: 1px 0 2px; }
 body:not(.acTagMod) .platformButton .acPtTag {
     position: absolute; left: 230px; right: 12px; bottom: 10px; margin: 0;
-    font-size: 11pt; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 11pt; font-weight: 600; line-height: 1.2;
 }
 .ac-dark-mode .platformButton .acPtTag { color: #e0a030; }
 body.acTagMod .platformButton .acPtTag { color: #0089bd; }

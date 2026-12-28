@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: code.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Defines all CUSTOM consoles added by this mod using the GDT add-platform API.
@@ -1112,6 +1112,35 @@
 		marketKeyPoints: [{ date: "25/9/1", amount: 2.471 }, { date: "27/5/1", amount: 2.572 }, { date: "35/1/1", amount: 2.618 }],
 	});
 
+	// Adding FM Towns
+	// Published 3/8/4 = 28 Feb 1989, the FM Towns model 1 and 2: a 386DX at
+	// 16 MHz, 1 or 2 MB of memory, 256 colours from 32,768 with hardware sprites,
+	// FM and PCM sound and a CD-ROM drive as standard, the first computer with
+	// one. Units 500,000: Fujitsu's own figure for November 1995 (the count may
+	// include the Marty console). Retire 10/1/3: the last model, the FMV-TOWNS
+	// H20, was announced in June 1997 and the sources end the line that summer
+	// without a month, so the calculator's year-only rule (31 Dec) sets the
+	// week. The Marty is the console version and stays its own platform.
+	// Weights: the Marty's library, with the mouse and keyboard lifting
+	// Strategy; Fujitsu sold the computer to families, so Everyone leads.
+	GDT.addPlatform({
+		id: "af8630b0-3ff1-4871-b24f-0816a3a05181",
+		name: "FM Towns",
+		company: "Fujitsu",
+		startAmount: 0.056,
+		unitsSold: 0.086,
+		licencePrize: 15000,
+		published: "3/8/4",
+		platformRetireDate: "10/1/3",
+		marketKeyPoints: [{ date: "5/12/3", amount: 0.081 }, { date: "7/2/3", amount: 0.084 }],
+		developmentCosts: 15000,
+		genreWeightings: [0.9, 1, 0.9, 0.8, 0.8, 0.8],
+		audienceWeightings: [0.8, 1, 0.9],
+		techLevel: 3,
+		iconUri: allconsoles2026_modPath + "/images/platforms/fm_towns.png",
+		events: null
+	});
+
 	// Adding FM Towns Marty
 	GDT.addPlatform({
 		id: "043b9bb9-66c7-4437-adaa-b4325ca4a500",
@@ -2159,7 +2188,7 @@
 	// via a reservation lottery). Lifetime sales PROJECTED at ~5M on the
 	// Steam Deck trajectory (no official figures yet, entry graded B per the
 	// same house convention as the Deck); revisit the TSV row when real
-	// numbers land. Launch sits inside the RAM crisis (30/5/1 to 31/8/3), so
+	// numbers land. Launch sits inside the RAM crisis (30/5/1 to 31/11/3), so
 	// the first keypoint mirrors the supply-constrained start.
 	// startAmount follows the never-retire ramp rule: ratio = 0.65 + 0.35 *
 	// clamp((publishYear - 24) / 9, 0, 1), capped 0.95. Late platforms get
@@ -2195,7 +2224,7 @@
 	// between the Quest 3 and the Steam Machine since it is priced far above
 	// Meta's hardware but carries the whole Steam catalogue. Revisit the TSV
 	// row when real numbers land. Launch sits inside the RAM crisis (30/5/1 to
-	// 31/8/3); the lifetime estimate already reflects the crisis price.
+	// 31/11/3); the lifetime estimate already reflects the crisis price.
 	// startAmount follows the never-retire ramp rule: ratio = 0.65 + 0.35 *
 	// clamp((publishYear - 24) / 9, 0, 1), capped 0.95. Late platforms get
 	// almost no organic growth before the game ends, so they start closer to

@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: platformUpgrades.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Stat upgrades tied to platform model switches. imageUriDates handles the
@@ -619,6 +619,8 @@
         try {
             if (!platform) return undefined;
             if (typeof week !== "number") return platform.techLevel;
+            // A console from the Mod Maker brings its own newer model.
+            if (platform.acModel) return week >= General.getWeekFromDateString(platform.acModel.date) ? platform.acModel.techLevel : platform.acModel.was;
             _captureBaseline();
             var base = _baseline && _baseline[platform.id];
             var tech = (base && base.hasOwnProperty("techLevel")) ? base.techLevel : platform.techLevel;
@@ -642,6 +644,7 @@
     // been applied and the live value is the base.
     window.ACM.getPlatformBaseTechLevel = function (platform) {
         if (!platform) return undefined;
+        if (platform.acModel) return platform.acModel.was;
         var base = _baseline && _baseline[platform.id];
         return (base && base.hasOwnProperty("techLevel")) ? base.techLevel : platform.techLevel;
     };
@@ -695,13 +698,13 @@
     // the rows' text (partner line, seller badge, gate hint) keeps its room.
     var TAG_WEEKS = 48;
     var TAG_CSS =
-        ".acModelTag { position: absolute; z-index: 2; padding: 2px 7px; border-radius: 3px; font-size: 10pt; font-weight: bold;" +
-        "  line-height: 16px; white-space: nowrap; color: #fff; background: linear-gradient(#FAA51A, #F47A20);" +
+        ".acModelTag { position: absolute; z-index: 2; padding: 2px 7px; font-size: 10pt; font-weight: bold;" +
+        "  line-height: 16px; white-space: nowrap; color: black; border: 1px solid #b7b7b7; background: linear-gradient(#FAA51A, #F47A20);" +
         "  box-shadow: 0 1px 2px rgba(0,0,0,.35); cursor: help; }\n" +
         ".platformButton > .acModelTag { top: 8px; left: 18px; }\n" +
-        "body.ac-dark-mode .acModelTag { background: linear-gradient(#c98a1e, #a8561a); color: #fff6e0; }\n" +
+        "body.ac-dark-mode .acModelTag { background: linear-gradient(#d45800, #a04200); border-color: #8a3800; color: #fff5e0; }\n" +
         "body.acTagMod .tm-platform-item-left { position: relative; }\n" +
-        "body.acTagMod .acModelTag { top: 4px; left: 4px; font-size: 9pt; background: linear-gradient(#6dcff6, #00aeef); }\n" +
+        "body.acTagMod .acModelTag { top: 4px; left: 4px; font-size: 9pt; border: 0; border-radius: 3px; color: #fff; background: linear-gradient(#6dcff6, #00aeef); }\n" +
         "body.acTagMod.dark-mode .acModelTag { background: linear-gradient(#2a8fb8, #0b6f99); color: #e6f6fd; }\n";
 
     function _injectTagCss() {

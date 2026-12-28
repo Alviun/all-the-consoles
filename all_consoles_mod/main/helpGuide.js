@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: helpGuide.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   In-game "Mod Guide" panel. A two-pane window with a searchable category/topic
@@ -36,7 +36,7 @@
         document.head.appendChild(link);
     })();
 
-    var GUIDE_VERSION = 42;  // bump when topics are added or materially revised
+    var GUIDE_VERSION = 44;  // bump when topics are added or materially revised
 
     function acPlayBtnSound() {
         try { createjs.Sound.play("clickSound"); } catch (e) {}
@@ -164,11 +164,23 @@
                 "The star button opens Studio: this Guide, Notes, News Archive, Platform Partners, Engine licences, and Rename Company once it is unlocked.",
                 "The number-sign button opens Rival Studios, where you can inspect competitors, their games and available interactions.",
                 "The people button at the bottom opens Multiplayer. A red number on it counts unread chat messages.",
-                "The pause button in the status bar, or P on the keyboard, pauses the game until you press it again. Dialogs and menus do not undo it, a save made while paused loads paused, and in a multiplayer room the others see your studio as paused.",
+                "The pause button in the status bar, or P on the keyboard, pauses the game until you press it again. Dialogs and menus do not undo it, and in a multiplayer room the others see your studio as paused. A saved game starts running when you load it.",
                 "Dark Mode recolors the game. It is disabled if the TAG mod is active, since TAG has its own dark mode.",
                 "Dark Background and UI Scale remain available with or without TAG.",
                 "Development options include each area's share shown on the sliders and automatic selection of an engine (never a licensed one).",
                 "Audio, performance and notification options cover Super Event Music, Extra Music Tracks, Faster Bubbles and ambient rival news. Vanilla mode also offers Insta animation controls; TAG supplies its own." ] },
+            { id: "mod-maker", title: "Mod Maker",
+              intro: "Make your own consoles, topics and events without writing code. The Mod Maker is in the main menu, beside Mods.",
+              bullets: [
+                "Start from one of the finished events and change what you like. The event to the right can be played: click an answer to see what it brings.",
+                "An answer can change cash, fans, research points and hype, the bugs, design and technology of the game being made, and the sales of games already out. It can also teach the studio a new topic.",
+                "Save keeps your mod on this computer. Open it again any time and add more.",
+                "Try it restarts the game with your mod turned on. It is also in the game's own mod list.",
+                "An answer in an event can go wrong, and it can lead to a new event months later, so a mod can tell a whole story.",
+                "Conditions decide who gets an event, for example studios with enough fans or with a game in a certain genre.",
+                "The market and the prices are worked out from units sold, date and tech level, the same way as for this mod's own consoles.",
+                "Dates follow a 30-year game. Longer games stretch them.",
+                "Put on Workshop opens the game's own upload page. People who use your mod do not need All the Consoles." ] },
             { id: "multiplayer", title: "Multiplayer (Beta)",
               intro: "Play alongside friends: up to four studios per room. Everyone runs their own studio in their own game, and a room on the mod's server shares each studio's progress with the others. Multiplayer is in beta: rules may still change between updates. Please report anything odd on the mod's Workshop page.",
               bullets: [
@@ -587,6 +599,7 @@
             closeBtn.className = "acCloseBtn";
             closeBtn.textContent = L("Close");
             win.appendChild(closeBtn);
+            if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { closeBtn.onclick(); });
 
             // Build the nav rows.
             var rowsByTopicId = {};

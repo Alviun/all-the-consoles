@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: multiplayer.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Multiplayer client. Every player runs an own company in an own game; a
@@ -498,6 +498,37 @@
         } catch (e) {}
     }
 
+    // ── Down for the day ──────────────────────────────────────────────
+    // The relay runs on a free plan whose daily limit stops every room until
+    // 00:00 UTC. It then answers with the error "quota" and the seconds left
+    // (HTTP 503 for the lists), counted here from this computer's clock, so a
+    // clock that is off still waits the right time. The time shown is local.
+    var DOWN_SPREAD_MS = 60000;
+    var downUntil = 0, downNotice = 0;
+    function isDown() { return downUntil > Date.now(); }
+    function noteDown(m) {
+        var s = m && +m.retryAfter;
+        if (!(s > 0)) s = 600;
+        downUntil = Date.now() + Math.min(s, 86400) * 1000;
+        return downUntil;
+    }
+    function clockText(at) {
+        var d = new Date(Math.round(at / 60000) * 60000);
+        return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+    }
+    function downText(until) {
+        return "Multiplayer is down: the server has reached its daily limit. It is back at {0}.".localize().format(clockText(until || downUntil));
+    }
+    function downRoomText() {
+        return "Multiplayer is down: the server has reached its daily limit. It is back at {0}, and your game then rejoins room {1} by itself. You can keep playing.".localize()
+            .format(clockText(downUntil), session ? session.room : "");
+    }
+    // The 503 body of a list request, or null for any other failure.
+    function downAnswer(xhr) {
+        if (xhr.status !== 503) return null;
+        try { var b = JSON.parse(xhr.responseText); return b && b.error === "quota" ? { until: noteDown(b) } : null; } catch (e) { return null; }
+    }
+
     function clearReconnect() {
         if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
     }
@@ -507,6 +538,13 @@
     function scheduleReconnect() {
         clearReconnect();
         if (!session || fatal) return;
+        // Down for the day: one try once the server is back, spread over a
+        // minute so not every studio arrives in the same second.
+        if (isDown()) {
+            reconnectTry = 1;
+            reconnectTimer = setTimeout(connect, downUntil - Date.now() + 3000 + Math.random() * (window.__acAutopilotActive ? 0 : DOWN_SPREAD_MS));
+            return;
+        }
         var base = RECONNECT_STEPS[Math.min(reconnectTry, RECONNECT_STEPS.length - 1)];
         reconnectTry++;
         reconnectTimer = setTimeout(connect, Math.round(base * (0.8 + Math.random() * 0.4)));
@@ -677,6 +715,7 @@
             stopPing();
             if (!session) return setState("idle");
             if (fatal) return;
+            if (isDown()) { setState("reconnecting", downRoomText()); scheduleReconnect(); return; }
             setState("reconnecting",
                 state === "connecting" ? "Could not reach {0}. Check the address and that the server is running.".localize().format(session.server) : "");
             scheduleReconnect();
@@ -943,6 +982,7 @@
             var m;
             try { m = JSON.parse(ev.data); } catch (e) { return; }
             if (m.t === "roominfo") fin(null, m);
+            else if (m.t === "error" && m.code === "quota") fin(downText(noteDown(m)));
             else if (m.t === "error") fin(m.code === "no_hello" ? "This server does not support room settings yet (update the relay).".localize() : (m.msg || m.code));
         };
         sock.onclose = function () { fin("Could not reach {0}.".localize().format(server)); };
@@ -951,7 +991,8 @@
     // The relay's list of open rooms (GET /lobby on the same host over
     // http(s); the renderer's XMLHttpRequest reaches it cross-origin, the
     // relay answers with Access-Control-Allow-Origin *). cb(error, list):
-    // error "no_lobby" for a relay without the list.
+    // error "no_lobby" for a relay without the list, "down" with { until }
+    // while the server is down for the day.
     function lobbyUrl(server) {
         var s = String(server || DEFAULT_SERVER).replace(/^\s+|\s+$/g, "");
         if (!/^wss?:\/\//i.test(s)) s = "ws://" + s;
@@ -968,6 +1009,8 @@
             xhr.onreadystatechange = function () {
                 if (xhr.readyState !== 4) return;
                 if (xhr.status === 404) return fin("no_lobby");
+                var down = downAnswer(xhr);
+                if (down) return fin("down", down);
                 if (xhr.status !== 200) return fin("unreachable");
                 var data = null;
                 try { data = JSON.parse(xhr.responseText); } catch (e) {}
@@ -984,7 +1027,8 @@
     // Game Dev Tycoon players on Steam, studios online in multiplayer rooms,
     // and players of the mod known to be playing (those studios plus
     // singleplayer players who share statistics, so a lower bound). gdt and
-    // sp can be null. cb(error, data), error "no_now" for a relay without it.
+    // sp can be null. cb(error, data), error "no_now" for a relay without it,
+    // "down" with { until } while the server is down for the day.
     function playingNow(server, cb) {
         var done = false, xhr;
         var fin = function (err, data) { if (done) return; done = true; cb(err, data); };
@@ -995,6 +1039,8 @@
             xhr.onreadystatechange = function () {
                 if (xhr.readyState !== 4) return;
                 if (xhr.status === 404) return fin("no_now");
+                var down = downAnswer(xhr);
+                if (down) return fin("down", down);
                 if (xhr.status !== 200) return fin("unreachable");
                 var data = null;
                 try { data = JSON.parse(xhr.responseText); } catch (e) {}
@@ -1020,6 +1066,7 @@
         }
         if (m.t === "welcome") {
             reconnectTry = 0;
+            downUntil = 0;
             routineMs = typeof m.sendMs === "number" ? Math.max(SEND_MIN_MS, Math.min(SEND_MAX_MS, m.sendMs)) : SEND_MIN_MS;
             roomCfg = m.cfg || null;
             roomPaused = m.roomPaused || null;
@@ -1096,6 +1143,17 @@
             }
             emit();
         } else if (m.t === "error") {
+            if (m.code === "quota") {
+                // The relay closes the socket next, which plans the way back
+                // (onclose). One notice per outage; the window keeps the text.
+                noteDown(m);
+                // The player goes on alone, so the way back hours later must
+                // not stop the game to wait for the others as a load does.
+                if (session) session.fromLoad = false;
+                setState("reconnecting", downRoomText());
+                if (Math.abs(downUntil - downNotice) > 600000) { downNotice = downUntil; notify("Multiplayer is down", downRoomText()); }
+                return;
+            }
             if (FATAL_CODES[m.code]) {
                 fatal = true;
                 clearReconnect();
@@ -1703,7 +1761,7 @@
         for (var id in peers) if (peers.hasOwnProperty(id)) { n++; if (peers[id].online) online++; }
         var sec = session ? security(session.server) : null;
         return {
-            state: state, error: lastError, warning: [cfgWarningText(true), versionWarning()].join(" ").replace(/^\s+|\s+$/g, ""),
+            state: state, error: lastError, downUntil: isDown() ? downUntil : 0, warning: [cfgWarningText(true), versionWarning()].join(" ").replace(/^\s+|\s+$/g, ""),
             server: session ? session.server : "", room: session ? session.room : "",
             id: session ? session.id : "", peers: n, online: online,
             security: sec ? sec.level : "", encrypted: sec ? sec.encrypted : false,
@@ -1740,6 +1798,8 @@
         MAX_STUDIOS: MAX_STUDIOS,
         roomFullText: roomFullText,
         versionRefusal: versionRefusal,
+        downText: downText,
+        _down: function () { return downUntil; },   // the probe compares the shown time
         modVersion: modVersion,
         join: join,
         leave: function () { endSession(true); },

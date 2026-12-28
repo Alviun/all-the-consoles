@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: rivals.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Rival Studio system: 6 AI studios, drawn from 7 per game, compete with the player across
 // the whole game timeline; the one left out may enter later when a studio has left.
@@ -489,7 +489,7 @@
             }
         },
         {
-            platforms: ["PC","IBM PC","Linux","BBC Micro","Amstrad PCW","Apple II","Commodore 128","Electronika BK","PC-9801","TI-99/4A","TRS-80","TRS-80 Color Computer","Commodore PET","ZX81","Macintosh","68K Macintosh","Power Macintosh","iMac G3","Intel Mac","Apple Silicon Mac","Commodore 64","Commodore 16","VIC-20","Amiga","Atari ST","Atari 8-bit computers","Amstrad CPC","ZX Spectrum","MSX","Sharp X1","FM-7","Sharp X68000","PC-8801"],
+            platforms: ["PC","IBM PC","Linux","BBC Micro","Amstrad PCW","Apple II","Commodore 128","Electronika BK","PC-9801","TI-99/4A","TRS-80","TRS-80 Color Computer","Commodore PET","ZX81","Macintosh","68K Macintosh","Power Macintosh","iMac G3","Intel Mac","Apple Silicon Mac","Commodore 64","Commodore 16","VIC-20","Amiga","Atari ST","Atari 8-bit computers","Amstrad CPC","ZX Spectrum","MSX","Sharp X1","FM-7","Sharp X68000","FM Towns","PC-8801"],
             titles: {
                 Action:"Keyboard Commando", Adventure:"Diskette Detective", RPG:"Lords of the Loading Screen",
                 Simulation:"Home Office Empire", Strategy:"Silicon Frontier", Casual:"Desktop Diversions"
@@ -554,6 +554,9 @@
      "Hunting|Law|Game Dev|City|School|Fashion|Zombies|Hacking|Government|Prison|Surgery|Music|Rythm|Superheroes|Post Apocalyptic|" +
      "Alternate History|Vampire|Werewolf|Aliens|Wild West|Dance|Cooking|Farming|Crime|Disasters|Assassin|Thief|Colonization|" +
      "Construction|Mythology|Abstract|Mad Science|Extreme Sports|Dystopian|Expedition|Technology").split("|").forEach(function (id) { VANILLA_TOPIC[id] = true; });
+    // Read by the Mod Maker's conditions (modMaker.js).
+    window.ACM = window.ACM || {};
+    window.ACM.vanillaTopicIds = VANILLA_TOPIC;
 
     var imul = Math.imul || function (a, b) {
         var ah = (a >>> 16) & 0xffff, al = a & 0xffff, bh = (b >>> 16) & 0xffff, bl = b & 0xffff;
@@ -926,8 +929,8 @@
                 cardBorder: '0', cardRadius: '5px',
                 primary: '#c1cedf', secondary: '#a6b2c2', empty: '#a6b2c2',
                 pillBg: 'rgba(255,255,255,0.12)', sideBg: 'rgba(0,0,0,0.08)',
-                innerBorder: '#232323', interactionBg: 'rgba(255,255,255,0.05)',
-                interactionBorder: '1px solid #232323',
+                innerBorder: '#232323', interactionBg: 'linear-gradient(to bottom,#50545c 0%,#40434a 100%)',
+                interactionBorder: '0;box-shadow:0 1px 3px rgba(0,0,0,0.3)',
                 fanColor: '#6ec6ff', revColor: '#69f0ae', negRevColor: '#ff8a80',
                 upBorder: '#555', upHeading: '#a6b2c2', upText: '#c1cedf',
                 pieSeparator: '#363940'
@@ -941,8 +944,8 @@
                 cardBorder: '0', cardRadius: '5px',
                 primary: '#4c5660', secondary: '#68757f', empty: '#68757f',
                 pillBg: 'rgba(76,86,96,0.12)', sideBg: 'rgba(76,86,96,0.04)',
-                innerBorder: '#d0d3d5', interactionBg: 'rgba(76,86,96,0.05)',
-                interactionBorder: '1px solid #d0d3d5',
+                innerBorder: '#d0d3d5', interactionBg: 'linear-gradient(to bottom,#f2f2f2 0%,#e5eef3 100%)',
+                interactionBorder: '0;box-shadow:0 1px 3px rgba(0,0,0,0.3)',
                 fanColor: '#1a5499', revColor: '#1a7a3a', negRevColor: '#c0392b',
                 upBorder: '#d0d3d5', upHeading: '#68757f', upText: '#4c5660',
                 pieSeparator: '#e5eef3'
@@ -952,7 +955,7 @@
             return {
                 tag: false, dark: true,
                 font: "'Segoe UI','Open Sans',sans-serif",
-                cardBg: '#252015', cardBorder: '1px solid #5a5040', cardRadius: '4px',
+                cardBg: '#252015', cardBorder: '0', cardRadius: '0',
                 primary: '#ddd5b5', secondary: '#b8aa85', empty: '#b8aa85',
                 pillBg: 'rgba(255,240,190,0.12)', sideBg: 'rgba(255,240,190,0.04)',
                 innerBorder: '#5a5040', interactionBg: '#2e2818',
@@ -962,16 +965,16 @@
                 pieSeparator: '#201d15'
             };
         }
-        // Vanilla: cards on the game's cream with its window-border orange,
-        // text #212121 (the same tokens the Guide/Notes windows use).
+        // Vanilla: white cards without a frame, as the slides of the game's
+        // own Game History; text #212121.
         return {
             tag: false, dark: false,
             font: "'Segoe UI','Open Sans',sans-serif",
-            cardBg: '#FFFCF5', cardBorder: '1px solid #FFD17B', cardRadius: '4px',
+            cardBg: '#FFFFFF', cardBorder: '0', cardRadius: '0',
             primary: '#212121', secondary: '#4a4a4a', empty: '#4a4a4a',
             pillBg: 'rgba(249,206,137,0.45)', sideBg: 'rgba(249,229,197,0.5)',
-            innerBorder: '#F0E8D0', interactionBg: 'rgba(249,229,197,0.35)',
-            interactionBorder: '1px solid #FFD17B',
+            innerBorder: '#F0E8D0', interactionBg: 'transparent',
+            interactionBorder: '1px solid #212121',
             fanColor: '#1a5499', revColor: '#1a7a3a', negRevColor: '#c0392b',
             upBorder: '#ddd', upHeading: '#777', upText: '#666',
             pieSeparator: '#FFF9EF'
@@ -4147,7 +4150,7 @@
         win.style.cssText = "position:fixed;left:50%;top:50%;" +
             "-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);" +
             "width:" + W + "px;" +
-            "z-index:9501;display:flex;flex-direction:column;overflow:hidden";
+            "z-index:9501;display:flex;flex-direction:column";
 
         var titleBar = document.createElement("div");
         titleBar.className = "acIndustryTitle";
@@ -4305,6 +4308,7 @@
         win.appendChild(titleBar);
         win.appendChild(wrap);
         win.appendChild(xBtn);
+        if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { xBtn.onclick(); });
         document.body.appendChild(backdrop);
         document.body.appendChild(win);
 
@@ -4335,7 +4339,7 @@
             }
         }
         document.addEventListener('keydown', onEsc);
-        xBtn.onclick = close;
+        xBtn.onclick = function () { acPlayBtnSound(); close(); };
         backdrop.onclick = close;
     }
     // Expose globally so marketShare.js % menu can call it. All three windows
@@ -4515,16 +4519,16 @@
                     var sizeLabel = (SIZE_LABEL[g.size] || SIZE_LABEL["small"]).localize("game size");
                     sizeLabel = _escHtml(sizeLabel.charAt(0).toUpperCase() + sizeLabel.slice(1));
                     var sizeCol   = SIZE_COLOR[g.size] || SIZE_COLOR["small"];
-                    $left.append('<div style="margin-top:12px;display:inline-block;background:' + gColor + ';color:white;font-size:7pt;font-weight:bold;padding:3px 9px;border-radius:10px">' + genreLabel(g.genre) + '</div>');
+                    $left.append('<div style="margin-top:12px;display:inline-block;background:' + gColor + ';color:white;font-size:7pt;font-weight:bold;padding:3px 9px;border-radius:' + (cs.tag ? '10px' : '0') + '">' + genreLabel(g.genre) + '</div>');
                     if (g.topic) {
-                        $left.append('<div style="margin-top:6px;display:inline-block;background:' + cs.pillBg + ';color:' + txtColor + ';font-size:7pt;font-weight:bold;padding:2px 8px;border-radius:10px">' + topicLabel(g.topic) + '</div>');
+                        $left.append('<div style="margin-top:6px;display:inline-block;background:' + cs.pillBg + ';color:' + txtColor + ';font-size:7pt;font-weight:bold;padding:2px 8px;border-radius:' + (cs.tag ? '10px' : '0') + '">' + topicLabel(g.topic) + '</div>');
                     }
-                    $left.append('<div style="margin-top:6px;display:inline-block;border:1.5px solid ' + sizeCol + ';color:' + sizeCol + ';font-size:7pt;font-weight:bold;padding:2px 8px;border-radius:10px">' + sizeLabel + '</div>');
+                    $left.append('<div style="margin-top:6px;display:inline-block;border:1.5px solid ' + sizeCol + ';color:' + sizeCol + ';font-size:7pt;font-weight:bold;padding:2px 8px;border-radius:' + (cs.tag ? '10px' : '0') + '">' + sizeLabel + '</div>');
                     $card.append($left);
 
                     // ── RIGHT PANEL: title + big score + earnings ─────────
                     var $right = $('<div style="height:380px;display:table-cell;vertical-align:top;padding:22px 24px;box-sizing:border-box"></div>');
-                    $right.append('<div style="font-size:13pt;font-style:italic;font-weight:bold;color:' + txtColor + ';margin-bottom:4px;line-height:1.3">\u201c' + g.title + '\u201d</div>');
+                    $right.append('<div style="font-size:13pt;font-style:italic;font-weight:bold;color:' + txtColor + ';margin-bottom:4px;line-height:1.3">' + ACM.titleQuotes(g.title) + '</div>');
                     var _topicGenre = (g.topic ? topicLabel(g.topic) + " / " : "") + genreLabel(g.genre) +
                                       (g.sequelOf ? " \u00b7 " + "Sequel to {0}".localize().format("\u201c" + g.sequelOf + "\u201d") : "") +
                                       (g.madeWith ? " \u00b7 " + "Made with {0}".localize().format(_escHtml(g.madeWith)) : "");
@@ -4585,7 +4589,7 @@
         } catch (eBet) {}
         $("body").append($dlg);
         $dlg.gdDialog({ popout: false, close: true, zIndex: (opts && opts.zIndex) || 7500, onClose: function () { $dlg.remove(); } });
-        $dlg.css({ overflow: 'hidden', borderRadius: '5px' }); // force clip after gdDialog init
+        $dlg.css({ overflow: 'hidden', borderRadius: isTagMod() ? '5px' : '0' }); // force clip after gdDialog init
         // A long studio name ran "(75 games)" under the close button. The
         // padding keeps the text clear of it, and vanilla's UI.maxFont, which
         // measures the content width, shrinks a title that still does not fit.
@@ -5329,15 +5333,36 @@
         var costStr = function (n) { return esc("Cost: ${0}".localize().format(fmtFans(n))); };
         var fundsStr = function (n) { return esc("Insufficient funds (${0} required)".localize().format(fmtFans(n))); };
         var priceTag = function (n) { return '&nbsp;&nbsp;<span style="font-size:8pt;opacity:0.75">($' + fmtFans(n) + ')</span>'; };
+        // A long label, in another language or the one that names the price
+        // again, would run out of the button: one line, as small as it needs
+        // to be, and two lines when even that is not enough.
+        var fitButton = function (el) {
+            if (!el) return;
+            try {
+                el.style.fontSize = el.style.lineHeight = el.style.height = el.style.boxSizing = el.style.paddingTop = ""; el.style.whiteSpace = "nowrap";
+                var c = window.getComputedStyle(el), full = parseFloat(c.fontSize), room = el.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), r = document.createRange();
+                r.selectNodeContents(el);
+                var wide = r.getBoundingClientRect().width;
+                if (!(room > 0) || wide <= room) return;
+                var least = cs.tag ? 11 : 15, size = Math.max(least, Math.floor(full * room / wide));
+                el.style.fontSize = size + "px";
+                if (wide * size / full <= room + 2) return;
+                el.style.whiteSpace = "normal";
+                if (cs.tag) { el.style.lineHeight = Math.floor(el.clientHeight / 2) + "px"; return; }
+                // The game's button has a set height: two lines in its middle.
+                var high = el.offsetHeight, line = Math.round(size * 1.3);
+                el.style.boxSizing = "border-box"; el.style.height = high + "px"; el.style.lineHeight = line + "px";
+                el.style.paddingTop = Math.max(0, Math.floor((high - 2 - 2 * line) / 2)) + "px";
+            } catch (e) {}
+        };
         var DLG_W = 760, DLG_PAD = 28;
-        var $dlg = $('<div id="acRivalsInteractions" class="windowBorder" style="width:' + DLG_W + 'px;max-width:' + DLG_W + 'px;padding:24px ' + DLG_PAD + 'px;box-sizing:border-box"></div>');
-        $dlg.append('<div style="font-size:15pt;font-weight:bold;color:' + rival.color + ';margin-bottom:2px">' + rival.name + '</div>');
-        $dlg.append('<div style="font-size:8.5pt;color:' + subColor + ';text-transform:uppercase;letter-spacing:.06em;margin-bottom:20px">' + L("Interactions") + '</div>');
-        var $grid = $('<div style="display:flex;flex-wrap:wrap;justify-content:space-between;width:' + (DLG_W - 2 * DLG_PAD) + 'px"></div>');
+        var $dlg = $('<div id="acRivalsInteractions" class="windowBorder" style="width:' + DLG_W + 'px;max-width:' + DLG_W + 'px;padding:' + (cs.tag ? 0 : 5) + 'px ' + DLG_PAD + 'px 20px;box-sizing:border-box"></div>');
+        $dlg.append('<div class="windowTitle smallerWindowTitle" style="' + (cs.tag ? 'margin:0 -' + DLG_PAD + 'px 18px' : 'margin-bottom:16px') + '">' + rival.name + ' - ' + L("Interactions") + '</div>');
+        var $grid = $('<div style="display:flex;flex-wrap:wrap;justify-content:space-between;' + (cs.tag ? 'padding-top:14px;' : '') + 'width:' + (DLG_W - 2 * DLG_PAD) + 'px"></div>');
         var cardGeom = 'width:49%;box-sizing:border-box;';
 
         // ── Action card: Corporate Espionage ──────────────────
-        var $card = $('<div style="' + cardGeom + 'background:' + cardBg + ';border:' + cardBrd + ';border-radius:6px;padding:16px 18px;margin-bottom:12px"></div>');
+        var $card = $('<div style="' + cardGeom + 'background:' + cardBg + ';border:' + cardBrd + ';border-radius:' + (cs.tag ? '5px' : '0') + ';padding:16px 18px;margin-bottom:12px"></div>');
         $card.append('<div style="font-size:10.5pt;font-weight:bold;color:' + txtColor + ';margin-bottom:6px">' + L("Corporate Espionage") + '</div>');
         $card.append('<div style="font-size:8.5pt;color:' + subColor + ';line-height:1.6;margin-bottom:10px">' + esc("Plant an informant inside {0} to extract their next research topic. If your operative is caught, expect legal fees, bad press, and a year-long lockout.".localize().format(rival.name)) + '</div>');
         if (stealTarget) {
@@ -5387,7 +5412,7 @@
         var resCanAfford     = cash >= RES_COST;
         var resBtnDisabled   = !resCanAfford || resOnCooldown || resCapReached || resPoolEmpty;
 
-        var $resCard = $('<div style="' + cardGeom + 'background:' + cardBg + ';border:' + cardBrd + ';border-radius:6px;padding:16px 18px;margin-bottom:12px"></div>');
+        var $resCard = $('<div style="' + cardGeom + 'background:' + cardBg + ';border:' + cardBrd + ';border-radius:' + (cs.tag ? '5px' : '0') + ';padding:16px 18px;margin-bottom:12px"></div>');
         $resCard.append('<div style="font-size:10.5pt;font-weight:bold;color:' + txtColor + ';margin-bottom:6px">' + L("Industrial R&D Theft") + '</div>');
         $resCard.append('<div style="font-size:8.5pt;color:' + subColor + ';line-height:1.6;margin-bottom:10px">' + esc("Plant an informant inside {0} to copy one piece of technology you can currently research. If your operative is caught, expect legal fees, bad press, and a year-long lockout.".localize().format(rival.name)) + '</div>');
 
@@ -5430,7 +5455,7 @@
         var smearDisabled   = !smearCanAfford || smearOnCooldown;
         var smearExposed    = (company && company.flags && company.flags.acSmearBackfires) || 0;
 
-        var $smearCard = $('<div style="' + cardGeom + 'background:' + cardBg + ';border:' + cardBrd + ';border-radius:6px;padding:16px 18px;margin-bottom:12px"></div>');
+        var $smearCard = $('<div style="' + cardGeom + 'background:' + cardBg + ';border:' + cardBrd + ';border-radius:' + (cs.tag ? '5px' : '0') + ';padding:16px 18px;margin-bottom:12px"></div>');
         $smearCard.append('<div style="font-size:10.5pt;font-weight:bold;color:' + txtColor + ';margin-bottom:6px">' + L("Smear Campaign") + '</div>');
         $smearCard.append('<div style="font-size:8.5pt;color:' + subColor + ';line-height:1.6;margin-bottom:10px">' + esc("Hire a PR firm to seed the trade press with unflattering stories about {0}\u2019s next project. Reviewers go in with lowered expectations and that release scores 1.0 lower. Three campaigns in ten are traced back to you, and every fifth exposed campaign becomes an industry scandal.".localize().format(rival.name)) + '</div>');
         var smearStatusHtml;
@@ -5465,7 +5490,7 @@
         // Only reason a studio can be off the table now: it is too young.
         var acqWhyKey    = "Not for sale yet. {0} has only just started out.";
 
-        var $acqCard = $('<div style="' + cardGeom + 'background:' + cardBg + ';border:' + cardBrd + ';border-radius:6px;padding:16px 18px;margin-bottom:12px"></div>');
+        var $acqCard = $('<div style="' + cardGeom + 'background:' + cardBg + ';border:' + cardBrd + ';border-radius:' + (cs.tag ? '5px' : '0') + ';padding:16px 18px;margin-bottom:12px"></div>');
         $acqCard.append('<div style="font-size:10.5pt;font-weight:bold;color:' + txtColor + ';margin-bottom:6px">' + L("Acquire Studio") + '</div>');
         $acqCard.append('<div style="font-size:8.5pt;color:' + subColor + ';line-height:1.6;margin-bottom:10px">' + esc("Buy {0} outright. You gain {1}% of their fans, their genre history on the leaderboards, one topic they have researched and you have not, and their back catalog income for the next five years. Their whole game catalog also opens up for your own sequels and remakes. The studio closes for good. Every studio has a price, but the owners want more than they already hold: the better they are doing, the more it takes.".localize().format(rival.name, Math.round(acqShare * 100))) + '</div>');
         if (acqShared) $acqCard.append('<div style="font-size:8.5pt;color:' + subColor + ';line-height:1.6;margin-bottom:10px">' + L("In this room the deal closes at New Year, and the first offer wins.") + '</div>');
@@ -5499,7 +5524,7 @@
         if ((!onCooldown && !capReached && canAfford) ||
             (!resOnCooldown && !resCapReached && !resPoolEmpty && resCanAfford) ||
             !smearDisabled) {
-            $dlg.append('<div style="font-size:8pt;color:#E74C3C;background:' + riskBg + ';border-radius:4px;padding:8px 12px;line-height:1.5">' +
+            $dlg.append('<div style="font-size:8pt;color:#E74C3C;background:' + riskBg + ';border-radius:' + (cs.tag ? '5px' : '0') + ';padding:8px 12px;line-height:1.5">' +
                 L("Exposure carries consequences your studio may not easily recover from. Proceed at your own discretion.") +
                 '</div>');
         }
@@ -5507,6 +5532,7 @@
         $(document.body).append($dlg);
         $dlg.gdDialog({ popout: false, close: true, zIndex: 7600, onClose: function () { $dlg.remove(); } });
         try { if (window.ACM && ACM.applyUiScaleToDialog) ACM.applyUiScaleToDialog($dlg); } catch(eU) {}
+        [$btn, $resBtn, $smearBtn, $acqBtn].forEach(function ($b) { fitButton($b[0]); });
 
         if (!btnDisabled) {
             $("#acStealTopicBtn").on("click", function () {
@@ -5539,9 +5565,10 @@
                     return;
                 }
                 $(this).html(esc("Confirm: buy {0} for ${1}".localize().format(rival.name, fmtFans(ACQ_PRICE))));
+                fitButton(this);
                 _acqArmed = setTimeout(function () {
                     _acqArmed = null;
-                    $("#acAcquireBtn").html(acqBtnLabel);
+                    fitButton($("#acAcquireBtn").html(acqBtnLabel)[0]);
                 }, 3000);
             });
         }
@@ -5638,7 +5665,7 @@
         $dlg.append($content);
         $("body").append($dlg);
         $dlg.gdDialog({ popout: false, close: true, zIndex: 7500, onClose: function () { $dlg.remove(); } });
-        $dlg.css({ overflow: 'hidden', borderRadius: '5px' }); // force clip after gdDialog init
+        $dlg.css({ overflow: 'hidden', borderRadius: isTagMod() ? '5px' : '0' }); // force clip after gdDialog init
         try {
             var $rs = $dlg.find(".royalSlider");
             $rs.css({ display: 'block', margin: '0 auto' });
@@ -5694,7 +5721,7 @@
                     }
                     $left.append('<div style="font-size:24pt;font-weight:bold;color:rgba(255,255,255,0.95);line-height:1">#' + rank + '</div>');
                     if (ratioStr) {
-                        $left.append('<div style="font-size:7.5pt;font-weight:bold;margin-top:10px;padding:3px 6px;background:rgba(0,0,0,0.2);border-radius:3px;color:rgba(255,255,255,0.9)">' + ratioStr + '</div>');
+                        $left.append('<div style="font-size:7.5pt;font-weight:bold;margin-top:10px;padding:3px 6px;background:rgba(0,0,0,0.2);color:rgba(255,255,255,0.9)">' + ratioStr + '</div>');
                     }
                     $card.append($left);
 
@@ -5773,7 +5800,7 @@
         // Pause the game while dialog is open
         try { GameManager.pause(true); } catch(e) {}
         $dlg.gdDialog({ popout: true, close: true, zIndex: 7400, onClose: function () { $dlg.remove(); try { GameManager.resume(true); } catch(e) {} } });
-        $dlg.css({ overflow: 'hidden', borderRadius: '5px' }); // force clip after gdDialog init
+        $dlg.css({ overflow: 'hidden', borderRadius: isTagMod() ? '5px' : '0' }); // force clip after gdDialog init
 
         try {
             var $rs = $dlg.find(".royalSlider");
@@ -5886,7 +5913,7 @@
         container.innerHTML = "";
         for (var i = 0; i < groups.length; i++) {
             var g = groups[i];
-            var pct = total > 0 ? (g.value / total * 100).toFixed(1) : "0.0";
+            var pct = ACM.dec(total > 0 ? (g.value / total * 100).toFixed(1) : "0.0");
             var item = document.createElement("div");
             item.className = "acLegendItem";
             var swatch = document.createElement("div");
@@ -5958,6 +5985,7 @@
 
         win.appendChild(title); win.appendChild(chartArea);
         win.appendChild(note); win.appendChild(closeBtn);
+        if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { closeBtn.onclick(); });
         document.body.appendChild(backdrop); document.body.appendChild(win);
 
         drawRevenuePie(canvas, groups, total);
@@ -6153,6 +6181,7 @@
 
         win.appendChild(title); win.appendChild(chartArea); win.appendChild(legend);
         win.appendChild(note); win.appendChild(closeBtn);
+        if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { closeBtn.onclick(); });
         document.body.appendChild(backdrop); document.body.appendChild(win);
 
         drawFansChart(canvas, series, theme);

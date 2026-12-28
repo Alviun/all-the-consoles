@@ -6,8 +6,8 @@
  * (#acGuideWindow), Notes (#acNotesWindow), News Archive (#acNewsWindow),
  * Charts (#acMarketShareWindow) and the Industry Overview (#acIndustryOverlay,
  * frame only; its title bar and table rows are in rivals.css). One source of
- * truth for the window FRAME under TAG — backdrop, window background/radius/
- * shadow, title bar and close button — in both TAG light and TAG dark mode.
+ * truth for the window FRAME under TAG — window background/radius/shadow,
+ * title bar and close button — in both TAG light and TAG dark mode.
  *
  * The Rivals card dialog is NOT themed here: it is built as #acRivalsOuter,
  * a .windowBorder gdDialog that TAG styles natively (see rivals.css for its
@@ -22,15 +22,6 @@
  * id-qualified so they outrank each panel's base (non-TAG) frame rules.
  * ********************************************************************************** */
 
-/* ─── BACKDROP (TAG dark deepens it; light keeps each panel's default) ─── */
-body.acTagMod.dark-mode #acGuideBackdrop,
-body.acTagMod.dark-mode #acNotesBackdrop,
-body.acTagMod.dark-mode #acNewsBackdrop,
-body.acTagMod.dark-mode #acIndustryBackdrop,
-body.acTagMod.dark-mode #acGameStatsBackdrop,
-body.acTagMod.dark-mode #acMarketShareBackdrop {
-    background: rgba(0, 0, 0, 0.7);
-}
 
 /* ─── WINDOW FRAME — TAG light (mirrors .ui-dialog) ──────────── */
 body.acTagMod #acGuideWindow,
@@ -78,9 +69,10 @@ body.acTagMod #acMarketShareWindow .acTitle {
     padding: 15px 0 !important;
     /* Runtime-safe rendering of TAG's 2px border.png slice. Referencing the
        other mod's relative Img/ path from this stylesheet would resolve into
-       All the Consoles and fail, so mirror its two visible pixel colours. */
-    border-bottom: 2px solid #bdc0c2;
-    box-shadow: inset 0 -1px 0 #fff;
+       All the Consoles and fail, so mirror its two pixels: the border is the dark one, the shadow the
+       light one under it. */
+    border-bottom: 1px solid #bdc0c2;
+    box-shadow: 0 1px 0 #fff;
 }
 
 body.acTagMod.dark-mode #acGuideWindow .acGuideTitle,
@@ -89,7 +81,7 @@ body.acTagMod.dark-mode #acNewsWindow .acNewsTitle,
 body.acTagMod.dark-mode #acMarketShareWindow .acTitle {
     color: #c1cedf;
     border-bottom-color: #34313d;
-    box-shadow: inset 0 -1px 0 #5a5d63;
+    box-shadow: 0 1px 0 #5a5d63;
 }
 
 /* ─── CLOSE BUTTON — TAG .btn-tm-action ──────────────────────────

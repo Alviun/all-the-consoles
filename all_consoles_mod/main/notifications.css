@@ -1,6 +1,6 @@
 /* ******************************************************************************************
    FILE: notifications.css
-   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
    ******************************************************************************************
    Decision popup layout (two/three option notifications). Vanilla keeps the
    window at 420/490px with a 200px text viewport and full-size stacked
@@ -69,10 +69,10 @@ body.acTagMod .acDigestList { padding: 0 30px 12px 30px; }
     flex-shrink: 0;
     width: 64px;
     height: 64px;
-    border-radius: 4px;
     background: #F9E5C5;
     overflow: hidden;
 }
+body.acTagMod .acDigestThumb { border-radius: 5px; }
 .acDigestThumb img { width: 64px; height: 64px; display: block; }
 
 .acDigestBody { flex: 1; min-width: 0; }
@@ -85,9 +85,9 @@ body.acTagMod .acDigestList { padding: 0 30px 12px 30px; }
     letter-spacing: 0.3px;
     text-transform: uppercase;
     padding: 1px 6px;
-    border-radius: 3px;
     color: #fff;
 }
+body.acTagMod .acDigestTag { border-radius: 3px; }
 .acDigestTagRelease { background: #4c9a3b; }
 .acDigestTagRetire  { background: #b9473a; }
 .acDigestCompany { font-size: 9.5pt; opacity: 0.7; }

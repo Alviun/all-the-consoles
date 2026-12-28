@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: consoleBuild.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Which genres and audiences a studio's own console suits.
 //

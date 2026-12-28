@@ -11,7 +11,7 @@
 #acGuideBackdrop {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(102, 102, 102, 0.5);
     z-index: 9998;
 }
 
@@ -79,7 +79,7 @@
     display: flex;
     height: 62vh;
     margin: 10px 14px 0;
-    border: 1px solid rgba(0, 78, 141, 0.25);
+    border: 1px solid #FFD17B;
 }
 
 .acGuideNav {
@@ -87,12 +87,12 @@
     display: flex;
     flex-direction: column;
     background: rgba(0, 0, 0, 0.03);
-    border-right: 1px solid rgba(0, 78, 141, 0.25);
+    border-right: 1px solid #FFD17B;
 }
 
 .acGuideSearchWrap {
     padding: 8px;
-    border-bottom: 1px solid rgba(0, 78, 141, 0.18);
+    border-bottom: 1px solid #FFD17B;
 }
 
 .acGuideSearch {
@@ -102,11 +102,11 @@
     font-size: 10pt;
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
     border: 1px solid #b7b7b7;
-    border-radius: 3px;
     background: #fff;
     color: #212121;
-    outline: none;
 }
+body.acTagMod .acGuideSearch { outline: none; }
+body.acTagMod .acGuideSearch { border-radius: 5px; }
 
 .acGuideNavList {
     flex: 1;
@@ -116,25 +116,25 @@
 }
 
 .acGuideCatHeader {
-    color: #004E8D;
+    color: #212121;
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
-    font-size: 8.5pt;
-    font-weight: bold;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 9px 12px 3px;
+    font-size: 10.5pt;
+    font-weight: normal;
+    padding: 3px 12px;
+    background: #FFC456;
+    margin: 6px 0 3px;
 }
 
 .acGuideTopicRow {
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
     font-size: 10.5pt;
     color: #212121;
-    padding: 4px 12px 4px 18px;
+    padding: 4px 6px 4px 18px;
     cursor: pointer;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    border-left: 3px solid transparent;
+    border-right: 8px solid transparent;
 }
 
     .acGuideTopicRow:hover {
@@ -142,11 +142,10 @@
     }
 
     .acGuideTopicRowActive {
-        background: rgba(255, 209, 123, 0.6);
-        border-left-color: #FFD17B;
-        color: #111;
-        font-weight: bold;
-    }
+        background: #8CE2FF;
+        color: #212121;
+        border-right-color: #4E7E8E;
+}
 
 .acGuideNoMatch {
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
@@ -194,19 +193,19 @@ body.acTagMod .acGuideTopicTitle { color: #4c5660; }
     }
 
 .acGuideTip {
-    background: rgba(255, 209, 123, 0.25);
+    background: #F9E5C5;
     border-left: 3px solid #FFD17B;
-    border-radius: 0 4px 4px 0;
     padding: 8px 11px;
     margin-top: 11px;
     font-size: 10pt;
     line-height: 1.5;
     color: #212121;
 }
+body.acTagMod .acGuideTip { border-radius: 0 5px 5px 0; }
 
 .acGuideTipLabel {
     font-weight: bold;
-    color: #9a6a00;
+    color: #212121;
 }
 
 /* ─── EXTERNAL LINK ──────────────────────────────────────────── */
@@ -226,7 +225,7 @@ body.acTagMod .acGuideTopicTitle { color: #4c5660; }
 .acGuideFooter {
     margin-top: 18px;
     padding-top: 9px;
-    border-top: 1px solid rgba(0, 78, 141, 0.18);
+    border-top: 1px solid #FFD17B;
     font-size: 8.5pt;
     line-height: 1.45;
     color: #212121;
@@ -247,29 +246,27 @@ body.acTagMod .acGuideTopicTitle { color: #4c5660; }
 #acGuideWindow .acCloseBtn {
     display: block;
     width: 200px;
-    height: 38px;
+    height: 46px;
     margin: 10px auto 14px;
     outline: none;
     cursor: pointer;
-    font-size: 14pt;
+    font-size: 16pt;
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
-    line-height: 38px;
+    line-height: 46px;
     text-align: center;
     box-shadow: 0 1px 2px rgba(0,0,0,0.2);
     color: black;
     border: solid 1px #b7b7b7;
     background: white;
-    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
+    background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%);
 }
 
     #acGuideWindow .acCloseBtn:hover {
-        background: #ededed;
-        background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
+        background-image: -webkit-linear-gradient(top, #FFC561 0%, #FF8000 100%);
     }
 
     #acGuideWindow .acCloseBtn:active {
-        color: #999;
-        background-image: -webkit-linear-gradient(top left, #ededed 0%, #fff 100%);
+        background-image: -webkit-linear-gradient(top, #FFE563 0%, #FF8000 100%);
     }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -289,7 +286,11 @@ body.acTagMod .acGuideSearchWrap {
 }
 
 body.acTagMod .acGuideCatHeader {
-    color: #5a7184;
+    color: #4c5660;
+    background: none;
+    font-weight: 600;
+    padding: 9px 12px 3px;
+    margin: 0;
 }
 
 body.acTagMod .acGuideTopicRow {
@@ -304,9 +305,9 @@ body.acTagMod .acGuideTopicRow {
     body.acTagMod .acGuideTopicRowActive {
         background: linear-gradient(to bottom, #cff0ff 0%, #bdecff 100%);
         background-image: -webkit-linear-gradient(top, #cff0ff 0%, #bdecff 100%);
-        border-left-color: #00aeef;
         color: #4c5660;
-    }
+        border-right-color: transparent;
+}
 
 body.acTagMod .acGuideIntro,
 body.acTagMod .acGuideBullets li,
@@ -361,13 +362,13 @@ body.acTagMod.dark-mode .acGuideSearchWrap {
 }
 
 body.acTagMod.dark-mode .acGuideSearch {
-    background: #2b2e34;
+    background: rgba(255, 255, 255, 0.1);
     border-color: #232323;
     color: #c1cedf;
 }
 
 body.acTagMod.dark-mode .acGuideCatHeader {
-    color: #8fb8d8;
+    color: #c1cedf;
 }
 
 body.acTagMod.dark-mode .acGuideTopicRow {
@@ -382,7 +383,6 @@ body.acTagMod.dark-mode .acGuideTopicRow {
     body.acTagMod.dark-mode .acGuideTopicRowActive {
         background: linear-gradient(to bottom, #50545c 0%, #40434a 100%);
         background-image: -webkit-linear-gradient(top, #50545c 0%, #40434a 100%);
-        border-left-color: #00aeef;
         color: #c1cedf;
     }
 

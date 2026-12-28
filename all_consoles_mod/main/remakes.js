@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: remakes.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Adds a Remakes & Remasters system. Works as a parallel path to sequels:
@@ -585,7 +585,8 @@
         var st = document.createElement("style");
         st.id = "acRemakeCss";
         st.textContent = ".acRemakePill{display:inline-block;font-size:0.65em;font-weight:normal;background:#5a3e8a;color:#fff;" +
-            "border-radius:3px;padding:2px 5px;margin-left:5px;vertical-align:middle;line-height:1.4}";
+            "padding:2px 5px;margin-left:5px;vertical-align:middle;line-height:1.4}" +
+            "body.acTagMod .acRemakePill{border-radius:3px}";
         (document.head || document.documentElement).appendChild(st);
     })();
 

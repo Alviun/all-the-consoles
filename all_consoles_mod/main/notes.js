@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: notes.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   In-game "Notes" panel. A two-pane window opened from the star sidebar menu:
@@ -94,6 +94,7 @@
             closeBtn.className = "acCloseBtn";
             closeBtn.textContent = "Close".localize();
             win.appendChild(closeBtn);
+            if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { closeBtn.onclick(); });
 
             function findNote(id) {
                 for (var i = 0; i < notes.length; i++) {

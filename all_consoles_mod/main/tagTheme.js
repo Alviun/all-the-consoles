@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: tagTheme.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Loads tagTheme.css, the shared TAG-mod theming for the mod's centered modal
@@ -112,4 +112,56 @@
             };
         }
     });
+})();
+
+// ── TAG's menu background without a flash ────────────────────────────────
+// TAG fades its menu in and out over the office (600 ms). The background is
+// a layer as large as the window plus a turning picture of 2990 x 2990, and
+// Chromium 30 paints such layers in tiles, again for each fade. Beside the
+// canvases of a large office they are not ready in time: in a recording at
+// 2560 x 1440 the buttons stood on the bright office, and the background
+// came or went in one frame, or disappeared for 130 ms and came back. A
+// canvas is a finished texture and is never painted again, so the same two
+// pictures lie in canvases here, at half size, and TAG's own are hidden.
+(function () {
+    var RAYS = 2990;
+    function picture(url, cb) {
+        var i = new Image();
+        i.onload = function () { cb(i); };
+        i.src = url;
+    }
+    function urlOf(part) {
+        var m = /url\(["']?([^"')]+)["']?\)/.exec(window.getComputedStyle(document.getElementById("animatedSplashBackdrop"), part).backgroundImage || "");
+        return m && m[1];
+    }
+    function install() {
+        var own = document.getElementById("animatedSplashBackdrop");
+        if (typeof tagMod === "undefined" || !own || document.getElementById("acSplashBack")) return;
+        var back = urlOf(null), rays = urlOf(":before");
+        if (!back || !rays) return;
+        picture(back, function (b) { picture(rays, function (r) {
+            try {
+                if (document.getElementById("acSplashBack")) return;
+                var box = document.createElement("div"), low = document.createElement("canvas"), turn = document.createElement("canvas");
+                box.id = "acSplashBack";
+                box.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden";
+                low.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%";
+                turn.width = turn.height = RAYS / 2;
+                turn.getContext("2d").drawImage(r, 0, 0, turn.width, turn.height);
+                turn.style.cssText = "position:absolute;left:50%;top:50%;width:" + RAYS + "px;height:" + RAYS + "px;margin:-" + RAYS / 2 + "px 0 0 -" + RAYS / 2 + "px;-webkit-animation:rotate 120s infinite linear";
+                // As background-size: cover.
+                var draw = function () {
+                    var w = Math.max(1, Math.round(window.innerWidth / 2)), h = Math.max(1, Math.round(window.innerHeight / 2)), k = Math.max(w / b.width, h / b.height);
+                    low.width = w; low.height = h;
+                    low.getContext("2d").drawImage(b, (w - b.width * k) / 2, (h - b.height * k) / 2, b.width * k, b.height * k);
+                };
+                draw();
+                window.addEventListener("resize", draw);
+                box.appendChild(low); box.appendChild(turn);
+                own.parentNode.insertBefore(box, own);
+                own.style.display = "none";
+            } catch (e) {}
+        }); });
+    }
+    GDT.on(GDT.eventKeys.mod.allLoaded, install);
 })();

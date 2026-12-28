@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: platformCaps.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // What each platform can do, for the design options that need it
 // (engineDesignData.js `needs.cap`):
@@ -63,7 +63,7 @@
         "PC-9801": { computer: true, net: D_1993 }, "MSX": { computer: true }, "Macintosh": COMPUTER, "Commodore 16": { computer: true },
         "Amstrad CPC": { computer: true }, "Electronika BK": { computer: true }, "Atari ST": { computer: true }, "Amiga": { computer: true, net: D_1993 },
         "Commodore 128": { computer: true }, "Amstrad PCW": { computer: true }, "68K Macintosh": COMPUTER, "Sharp X1": { computer: true }, "FM-7": { computer: true },
-        "Sharp X68000": { computer: true, net: D_1993 }, "Power Macintosh": { computer: true, net: true, disc: true },
+        "Sharp X68000": { computer: true, net: D_1993 }, "FM Towns": { computer: true, net: D_1993, disc: true }, "Power Macintosh": { computer: true, net: true, disc: true },
         "iMac G3": { computer: true, net: true, disc: true }, "Intel Mac": { computer: true, net: true, disc: true },
         "Linux": { computer: true, net: true, disc: true }, "Apple Silicon Mac": { computer: true, net: true },
         // Phones and tablets

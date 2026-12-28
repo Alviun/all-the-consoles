@@ -373,6 +373,14 @@
     background-image: -webkit-linear-gradient(top, #1e3c58 0%, #102840 100%) !important;
 }
 
+/* A second genre or platform that is still locked: the same blue, dimmed by the game. */
+.ac-dark-mode .windowStepActionButtonDisabled {
+    background: #0f2840 !important;
+    background-image: -webkit-linear-gradient(top, #162e4a 0%, #0a1e30 100%) !important;
+    color: #a0c8e8 !important;
+    border-color: #1e4060 !important;
+}
+
 /* ── Generic <button> elements ────────────────────────────────────────────── */
 .ac-dark-mode button:not(.orangeButton):not(.greenButton):not(.deleteButton):not(.buttonSelected) {
     background: #2e2818 !important;
@@ -454,6 +462,45 @@
     background-image: linear-gradient(to bottom, #3d3520 0%, #2e2818 100%) !important;
     color: #ddd5b5 !important;
     border-color: #5a5040 !important;
+}
+
+/* The mod's windows give a button the game's class and TAG's. The rule above
+   would paint an orange or a red one brown, and neither the main button nor a
+   picked one would show. */
+.ac-dark-mode .orangeButton.btn-tm-action:not(.disabledButton) {
+    background: #c04f00 !important;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%) !important;
+    color: #fff5e0 !important;
+    border-color: #8a3800 !important;
+}
+.ac-dark-mode .orangeButton.btn-tm-action:not(.disabledButton):hover {
+    background: #e07000 !important;
+    background-image: -webkit-linear-gradient(top, #f08010 0%, #c86000 100%) !important;
+    color: #fff !important;
+}
+.ac-dark-mode .deleteButton.btn-tm-action:not(.disabledButton) {
+    background: #8a1010 !important;
+    background-image: -webkit-linear-gradient(top, #a01414 0%, #760c0c 100%) !important;
+    color: #ffe0e0 !important;
+    border-color: #600c0c !important;
+}
+
+/* ── The game's Workshop upload page ──────────────────────────────────────── */
+/* Its buttons keep their bright orange and its two links the browser's blue,
+   which cannot be read on the dark window. */
+.ac-dark-mode .modsPanelWorkshopButton {
+    background: #c04f00 !important;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%) !important;
+    color: #fff5e0 !important;
+    border-color: #8a3800 !important;
+}
+.ac-dark-mode .modsPanelWorkshopButton:hover {
+    background: #e07000 !important;
+    background-image: -webkit-linear-gradient(top, #f08010 0%, #c86000 100%) !important;
+    color: #fff !important;
+}
+.ac-dark-mode .mod_agreement a {
+    color: #f0a040 !important;
 }
 
 /* ── TAG staff list items ─────────────────────────────────────────────────── */
@@ -659,7 +706,8 @@
 }
 
 .ac-dark-mode .acGuideCatHeader {
-    color: #c0a860 !important;
+    color: #ddd5b5 !important;
+    background: #4a3a18 !important;
 }
 
 .ac-dark-mode .acGuideTopicRow,
@@ -675,10 +723,10 @@
 
 .ac-dark-mode .acGuideTopicRowActive,
 .ac-dark-mode .acNotesRowActive {
-    background: #3d3418 !important;
+    background: #0e2e45 !important;
     background-image: none !important;
-    border-left-color: #7a5c12 !important;
-    color: #f5dfa0 !important;
+    color: #a0d0ec !important;
+    border-right-color: #2a6888 !important;
 }
 
 .ac-dark-mode .acGuideTopicTitle {
@@ -723,18 +771,17 @@
 }
 
 .ac-dark-mode .acNotesNewBox {
-    color: #c0a860 !important;
-    background: rgba(122, 92, 18, 0.18) !important;
-    border-color: #7a5c12 !important;
+    color: #ddd5b5 !important;
+    background: #2e2818 !important;
+    border-color: #5a5040 !important;
+    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%) !important;
 }
 
 .ac-dark-mode .acNotesNewBox:hover {
-    background: rgba(122, 92, 18, 0.3) !important;
+    background: #3d3520 !important;
+    background-image: -webkit-linear-gradient(top left, #45391e 0%, #302818 100%) !important;
 }
 
-.ac-dark-mode .acNotesNewBox:active {
-    background: rgba(122, 92, 18, 0.45) !important;
-}
 
 .ac-dark-mode .acNotesEmpty,
 .ac-dark-mode .acNotesRowLabelEmpty,
@@ -754,13 +801,17 @@
     border-bottom-color: #1b4878 !important;
 }
 
-.ac-dark-mode #acMarketShareWindow .acCloseBtn,
-.ac-dark-mode #acIndustryOverlay .acCloseBtn,
-.ac-dark-mode #acGameStatsOverlay .acCloseBtn {
-    background: #2e2818 !important;
-    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%) !important;
-    color: #ddd5b5 !important;
-    border-color: #5a5040 !important;
+.ac-dark-mode #acGuideWindow .acCloseBtn, .ac-dark-mode #acNotesWindow .acCloseBtn, .ac-dark-mode #acNewsWindow .acCloseBtn, .ac-dark-mode #acMarketShareWindow .acCloseBtn, .ac-dark-mode #acIndustryOverlay .acCloseBtn, .ac-dark-mode #acGameStatsOverlay .acCloseBtn {
+    background: #c04f00 !important;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%) !important;
+    color: #fff5e0 !important;
+    border-color: #8a3800 !important;
+}
+
+.ac-dark-mode #acGuideWindow .acCloseBtn:hover, .ac-dark-mode #acNotesWindow .acCloseBtn:hover, .ac-dark-mode #acNewsWindow .acCloseBtn:hover, .ac-dark-mode #acMarketShareWindow .acCloseBtn:hover, .ac-dark-mode #acIndustryOverlay .acCloseBtn:hover, .ac-dark-mode #acGameStatsOverlay .acCloseBtn:hover {
+    background: #e07000 !important;
+    background-image: -webkit-linear-gradient(top, #f08010 0%, #c86000 100%) !important;
+    color: #fff !important;
 }
 
 /* ── Sidebar buttons ──────────────────────────────────────────────────────── */
@@ -779,8 +830,7 @@
 
 /* ── Rival cards (inline bg from getCardStyle()) ──────────────────────────── */
 .ac-dark-mode .acRivalCard {
-    background: #201d15 !important;
-    border-color: #5a5040 !important;
+    background: #252015 !important;
     color: #ddd5b5 !important;
 }
 
@@ -840,7 +890,6 @@
     background: #201d15 !important;
     color: #ddd5b5 !important;
     border: 1px solid #7a5c12 !important;
-    border-radius: 4px;
     padding: 4px 8px;
     margin-bottom: 10px;
 }

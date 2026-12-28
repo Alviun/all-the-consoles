@@ -1,6 +1,6 @@
 /* ******************************************************************************************
    FILE: platformPicker.css
-   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
    ******************************************************************************************
    Custom Platform Set picker. Window frame (.windowBorder + .windowTitle), grid
    (.messagesGrid + .cell odd/even) and buttons (.messagesConfigButton
@@ -14,7 +14,7 @@
     top: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(102, 102, 102, 0.5);
     z-index: 45000;
 }
 
@@ -31,16 +31,11 @@
     flex-direction: column;
 }
 
-/* Vanilla fallback for the title (TAG pins its own typography + divider). */
+/* The game's own title in its smaller size; TAG pins its own. */
 #acPlatformPicker .windowTitle {
     -webkit-flex: none;
     flex: none;
-    padding: 12px 0 10px 0;
-    text-align: center;
-    font-size: 21px;
-    font-weight: bold;
-    width: 100%;
-    box-sizing: border-box;
+    font-size: 22pt;
 }
 
 /* Toolbar row: search left, counter right, in normal flow below the title. */
@@ -60,12 +55,12 @@
     height: 26px;
     font-size: 13px;
     padding: 1px 8px;
-    border: 1px solid #d3c088;
-    border-radius: 3px;
-    background: #fffdf4;
+    border: 1px solid #b7b7b7;
+    background: #fff;
     color: #212121;
     box-sizing: border-box;
 }
+body.acTagMod #acPickerSearch { border-radius: 5px; }
 
 /* TAG's compact form treatment. Keep the toolbar geometry above, but use
    TAG's actual form palette, radius, weight and shadow instead of leaking the
@@ -119,25 +114,6 @@ body.acTagMod.dark-mode #acPickerSearch {
     overflow-y: scroll;
     overflow-x: hidden;
     min-height: 0;
-}
-
-/* Vanilla already supplies its native 15px gold scrollbar and ACM dark
-   recolours that globally. TAG's 6px scrollbar is too narrow for this very
-   long picker, so only TAG keeps the intentional 14px usability exception;
-   every colour/state below is copied from TAG scrollbar.css. */
-body.acTagMod #acPickerScroll::-webkit-scrollbar { width: 14px; height: 14px; }
-body.acTagMod #acPickerScroll::-webkit-scrollbar-track { background: transparent; }
-body.acTagMod #acPickerScroll::-webkit-scrollbar-thumb {
-    background: #b2b2b2;
-    border: 0 none #fff;
-    border-radius: 50px;
-}
-body.acTagMod #acPickerScroll::-webkit-scrollbar-thumb:hover { background: #a0a0a0; }
-body.acTagMod #acPickerScroll::-webkit-scrollbar-thumb:active { background: #8e8e8e; }
-body.acTagMod.dark-mode #acPickerScroll::-webkit-scrollbar-thumb,
-body.acTagMod.dark-mode #acPickerScroll::-webkit-scrollbar-thumb:hover,
-body.acTagMod.dark-mode #acPickerScroll::-webkit-scrollbar-thumb:active {
-    background: rgba(178, 178, 178, 0.5) !important;
 }
 
 .acPickerGroup {
@@ -222,6 +198,7 @@ body.acTagMod.dark-mode #acPickerWarn { color: #e74c3c; }
     font-size: 17px;
     cursor: pointer;
 }
+body.acTagMod #acPickerOk, body.acTagMod #acPickerCancel { height: 38px; line-height: 38px !important; padding: 0; }
 #acPickerOk { right: 0; }
 #acPickerCancel { right: 128px; }
 #acPickerOk.disabled { opacity: 0.4; cursor: default; }

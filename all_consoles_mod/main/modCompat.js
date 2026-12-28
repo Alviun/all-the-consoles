@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: modCompat.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Mod compatibility panel.
 //
@@ -1192,6 +1192,8 @@
     // bad mod under a single panel row).
     function entryMatchesMod(m, mod) {
         if (!mod) return false;
+        // A mod made in the Mod Maker can be called anything; its id is its own.
+        if (/^modmaker-/.test(String(mod.id))) return false;
         // Never flag ACM itself — defensive, in case a future
         // signal would otherwise self-match (e.g. a name-substring
         // catching "All The Consoles"). Bot-uploaded copies of ACM

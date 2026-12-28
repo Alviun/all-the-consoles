@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: trainAll.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE: "Train ALL staff..." in the office context menu (2026-10-12): one course for
 // every staffer who is free, from vanilla's own training menu.

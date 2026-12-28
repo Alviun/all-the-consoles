@@ -28,7 +28,8 @@
    longer hangs from the screen edge, so its pieces are rounded on both sides. */
 #acSidebar.acSidebarBeside .acSidebarBtn { border-radius: 50%; }
 body.acTagMod #acSidebar.acSidebarBeside .acSidebarBtn { border-radius: 6px; }
-#acSidebar.acSidebarBeside #acRivalsWidget { border-left: 1px solid #FFD17B; border-radius: 4px; }
+#acSidebar.acSidebarBeside #acRivalsWidget { border-left: 1px solid #FFD17B; }
+body.acTagMod #acSidebar.acSidebarBeside #acRivalsWidget { border-radius: 5px; }
 body.acTagMod #acSidebar.acSidebarBeside #acRivalsWidget { border-left-color: #d0d3d5; }
 body.acTagMod.dark-mode #acSidebar.acSidebarBeside #acRivalsWidget { border-left-color: #232323; }
 
@@ -106,11 +107,11 @@ body.acTagMod.dark-mode #acStudioNewDot {
     z-index: 9600;
     background: #FFF9EF;
     border: 2px solid #FFD17B;
-    border-radius: 0 6px 6px 0;
     box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
     min-width: 170px;
     overflow: hidden;
 }
+body.acTagMod #acChartMenu, body.acTagMod #acStudioMenu { border-radius: 0 5px 5px 0; }
 
     #acChartMenu.acChartMenuOpen, #acStudioMenu.acStudioMenuOpen {
         display: flex;
@@ -209,7 +210,7 @@ body.acTagMod.dark-mode .acStudioMenuItemDisabled:hover {
 #acMarketShareBackdrop {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(102, 102, 102, 0.5);
     z-index: 9998;
 }
 
@@ -262,7 +263,7 @@ body.acTagMod.dark-mode .acStudioMenuItemDisabled:hover {
     cursor: default;
     text-align: center;
     border-bottom: 1px solid #004E8D;
-    margin: 5px 30px;
+    margin: 5px 50px;
     padding-bottom: 4px;
 }
 
@@ -284,11 +285,12 @@ body.acTagMod.dark-mode .acStudioMenuItemDisabled:hover {
 #acMarketShareLegend {
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
     font-size: 11pt;
-    max-height: 300px;
+    max-height: 324px;
     overflow-y: auto;
     overflow-x: hidden;
     flex: 1;
     min-width: 180px;
+    padding-right: 8px;
 }
 
 .acLegendItem {
@@ -302,10 +304,10 @@ body.acTagMod.dark-mode .acStudioMenuItemDisabled:hover {
 .acLegendColor {
     width: 14px;
     height: 14px;
-    border-radius: 2px;
     flex-shrink: 0;
     border: 1px solid rgba(0,0,0,0.15);
 }
+body.acTagMod .acLegendColor { border-radius: 2px; }
 
 .acLegendLabel {
     flex: 1;
@@ -345,21 +347,6 @@ body.acTagMod.dark-mode .acStudioMenuItemDisabled:hover {
     opacity: 0.75;
 }
 
-/* Legend scrollbar (rounded box, see Regel 4): track margin keeps the thumb
-   clear of the corner radius. Thumb colour per display mode. */
-#acMarketShareLegend::-webkit-scrollbar,
-#acRevenueLegend::-webkit-scrollbar { width: 8px; }
-#acMarketShareLegend::-webkit-scrollbar-track,
-#acRevenueLegend::-webkit-scrollbar-track { background: transparent; margin: 4px 0; }
-#acMarketShareLegend::-webkit-scrollbar-thumb,
-#acRevenueLegend::-webkit-scrollbar-thumb { background: #e2b46a; border-radius: 4px; }
-body.ac-dark-mode #acMarketShareLegend::-webkit-scrollbar-thumb,
-body.ac-dark-mode #acRevenueLegend::-webkit-scrollbar-thumb { background: #7a5c12; }
-body.acTagMod #acMarketShareLegend::-webkit-scrollbar-thumb,
-body.acTagMod #acRevenueLegend::-webkit-scrollbar-thumb { background: #b9c4cc; }
-body.acTagMod.dark-mode #acMarketShareLegend::-webkit-scrollbar-thumb,
-body.acTagMod.dark-mode #acRevenueLegend::-webkit-scrollbar-thumb { background: #50545c; }
-
 /* Platform-seller star badge in the console legend. The accent follows the
    display mode; a fixed yellow was unreadable on the cream and TAG-light
    backgrounds. */
@@ -398,11 +385,10 @@ body.ac-dark-mode .platformButton .acPSPickerBadge { color: #8fcf6a; }
     margin-bottom: 14px;
     font-size: 1em;
     border: 1px solid #b7b7b7;
-    border-radius: 3px;
     background: #fff;
     color: #212121;
-    outline: none;
 }
+body.acTagMod #acMarketShareWindow .acRenameInput, body.acTagMod #acMarketShareWindow .acRenameSelect { border-radius: 5px; outline: none; }
 
 #acMarketShareWindow .acRenameStatus {
     min-height: 1.3em;
@@ -427,7 +413,6 @@ body.ac-dark-mode #acMarketShareWindow .acRenameSelect {
     background: rgba(255, 240, 190, 0.06) !important;
     background-image: none !important;
     border: 1px solid #5a5040 !important;
-    border-radius: 4px;
 }
 
 body.ac-dark-mode #acMarketShareWindow .acRenameSelect,
@@ -481,30 +466,28 @@ body.acTagMod.dark-mode #acMarketShareWindow .acRenameStatusError { color: #ff55
 #acMarketShareWindow .acCloseBtn {
     display: block;
     width: 200px;
-    height: 40px;
+    height: 46px;
     margin: 8px auto 12px;
     outline: none;
     cursor: pointer;
-    font-size: 15pt;
+    font-size: 16pt;
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
-    line-height: 40px;
+    line-height: 46px;
     text-align: center;
     box-shadow: 0 1px 2px rgba(0,0,0,0.2);
     /* vanilla whiteButton gradient */
     color: black;
     border: solid 1px #b7b7b7;
     background: white;
-    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
+    background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%);
 }
 
     #acMarketShareWindow .acCloseBtn:hover {
-        background: #ededed;
-        background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
+        background-image: -webkit-linear-gradient(top, #FFC561 0%, #FF8000 100%);
     }
 
     #acMarketShareWindow .acCloseBtn:active {
-        color: #999;
-        background-image: -webkit-linear-gradient(top left, #ededed 0%, #fff 100%);
+        background-image: -webkit-linear-gradient(top, #FFE563 0%, #FF8000 100%);
     }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -571,11 +554,12 @@ body.acTagMod.dark-mode .acLegendColor {
 #acRevenueLegend {
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
     font-size: 11pt;
-    max-height: 300px;
+    max-height: 324px;
     overflow-y: auto;
     overflow-x: hidden;
     flex: 1;
     min-width: 180px;
+    padding-right: 8px;
 }
 
 body.acTagMod #acRevenueLegend {

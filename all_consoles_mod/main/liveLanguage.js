@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: liveLanguage.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // The language setting takes effect at once instead of after a restart.
 //

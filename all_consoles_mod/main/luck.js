@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: luck.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   A hidden luck level from 1 to 5 that tilts chances, fines and payouts in

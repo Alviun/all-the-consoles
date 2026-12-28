@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: retroCompilations.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Classic compilations: the fixed-library retro re-issues (NES Classic Edition, SNES
 // Classic Edition, Sega Genesis Mini, Neo Geo Mini, Neo Geo X, Atari Flashback, Master

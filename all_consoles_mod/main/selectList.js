@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: selectList.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Dropdown lists drawn inside the page.
 //
@@ -66,29 +66,23 @@
         st.id = "acSelectListCss";
         st.textContent =
             "#acSelectList { position: fixed; z-index: 2147483000; box-sizing: border-box; overflow-x: hidden; overflow-y: auto;" +
-            " padding: 3px 0; border-radius: 4px; background: #FFF9EF; border: 2px solid #FFD17B; color: #212121;" +
+            " padding: 3px 0; background: #FFF9EF; border: 2px solid #FFD17B; color: #212121;" +
             " box-shadow: 0 4px 14px rgba(0,0,0,0.28); -webkit-user-select: none; line-height: 1.35; text-align: left; }" +
             "#acSelectList, #acSelectList * { font-family: 'Segoe UI', 'Open Sans', 'Malgun Gothic', 'Microsoft YaHei', Tahoma, sans-serif !important; }" +
             "#acSelectList .acSelRow { padding: 0.22em 0.75em; white-space: nowrap; cursor: pointer; }" +
             "#acSelectList .acSelRow.acSelChosen { font-weight: bold; }" +
-            "#acSelectList .acSelRow.acSelActive { background: #F9CE89; }" +
+            "#acSelectList .acSelRow.acSelActive { background: #8CE2FF; }" +
             "#acSelectList .acSelRow.acSelOff { opacity: 0.45; cursor: default; }" +
             "#acSelectList .acSelGroup { padding: 0.22em 0.5em; font-weight: bold; opacity: 0.7; cursor: default; white-space: nowrap; }" +
-            "#acSelectList::-webkit-scrollbar { width: 10px; }" +
-            "#acSelectList::-webkit-scrollbar-track { background: transparent; margin: 3px 0; }" +
-            "#acSelectList::-webkit-scrollbar-thumb { background: #F9CE89; border-radius: 5px; }" +
             // ACM dark mode
             "body.ac-dark-mode #acSelectList { background: #201d15; border-color: #7a5c12; color: #ddd5b5; }" +
-            "body.ac-dark-mode #acSelectList .acSelRow.acSelActive { background: #4a3a14; }" +
-            "body.ac-dark-mode #acSelectList::-webkit-scrollbar-thumb { background: #7a5c12; }" +
+            "body.ac-dark-mode #acSelectList .acSelRow.acSelActive { background: #0e2e45; color: #a0d0ec; }" +
             // TAG light and dark
             "body.acTagMod #acSelectList { background: #ffffff; border: 1px solid #c9d3dc; color: #4c5660; border-radius: 5px; }" +
             "body.acTagMod #acSelectList, body.acTagMod #acSelectList * { font-family: Roboto, 'Malgun Gothic', 'Microsoft YaHei', Tahoma, sans-serif !important; }" +
             "body.acTagMod #acSelectList .acSelRow.acSelActive { background: #00aeef; color: #ffffff; }" +
-            "body.acTagMod #acSelectList::-webkit-scrollbar-thumb { background: #c9d3dc; }" +
             "body.acTagMod.dark-mode #acSelectList { background: #363940; border-color: #232323; color: #c1cedf; }" +
-            "body.acTagMod.dark-mode #acSelectList .acSelRow.acSelActive { background: #00aeef; color: #ffffff; }" +
-            "body.acTagMod.dark-mode #acSelectList::-webkit-scrollbar-thumb { background: #50545c; }";
+            "body.acTagMod.dark-mode #acSelectList .acSelRow.acSelActive { background: #00aeef; color: #ffffff; }";
         (document.head || document.documentElement).appendChild(st);
     }
 

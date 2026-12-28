@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: platformPicker.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   The "Custom..." picker for the Platform Set dropdown, built from the game's
@@ -128,6 +128,10 @@
         var $warn = $('<div id="acPickerWarn"></div>');
         var $ok = $('<div id="acPickerOk" class="orangeButton"></div>').text("OK".localize());
         var $cancel = $('<div id="acPickerCancel" class="orangeButton"></div>').text("Cancel".localize());
+        if ($("body").hasClass("acTagMod")) {
+            $ok.attr("class", "btn-tm-action btn-tm-action-primary");
+            $cancel.attr("class", "btn-tm-action btn-tm-action-light");
+        }
         var $footer = $('<div id="acPickerFooter"></div>').append($warn).append($cancel);
         if (view) {
             $cancel.text("Close".localize());

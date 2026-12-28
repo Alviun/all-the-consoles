@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: code_after.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Vanilla-facing layer of the mod. Overrides the ~28 vanilla consoles (real
@@ -263,7 +263,7 @@
                         }
                     } catch (e2) {}
                     CustomAlert.warn(
-                        "ACM (All the Consoles v7.3.0): getPlatformsOnMarket threw.\n\n" +
+                        "ACM (All the Consoles v8.0.0): getPlatformsOnMarket threw.\n\n" +
                         "Message: " + (e && e.message ? e.message : e) + "\n\n" +
                         "Stack: " + (e && e.stack ? e.stack : "(no stack)") + "\n\n" +
                         "licencedPlatforms snapshot: " + ids.join(" | ")
@@ -392,7 +392,7 @@
                 { date: "25/1/1", amount: 0.93 },
                 { date: "30/1/1", amount: 1.25 },
                 { date: "30/4/1", amount: 1.265 },
-                { date: "31/8/3", amount: 1.279 },  // RAM crisis: 20% of normal growth
+                { date: "31/11/3", amount: 1.282 },  // RAM crisis: 20% of normal growth
                 { date: "32/12/4", amount: 1.425 }
             ], imageUriDates: [
                 { date: "23/12/3", uri: allconsoles2026_modPath + "/images/platforms/superb/surface_pro_3.png" },
@@ -631,7 +631,7 @@
                                 { date: "27/1/1", amount: 4.85 },   // PS5 era: PC dominant
                                 { date: "29/6/1", amount: 5.9 },   // 2023: approaching cap
                                 { date: "30/4/1", amount: 5.947 },  // RAM crisis start
-                                { date: "31/8/3", amount: 5.964 }, // RAM crisis: 20% of normal growth
+                                { date: "31/11/3", amount: 5.967 }, // RAM crisis: 20% of normal growth
                                 { date: "32/12/4", amount: 6.08 }  // 2029: 95% of unitsSold (post-crisis)
                             ];
                         } else if (customData.marketKeyPoints) {
@@ -1349,6 +1349,14 @@
         _patchMediaEvents();
     }, 100);
 
+    // A release or closing text a player wrote in the Mod Maker keeps its
+    // words: the header is translated here, and the passes that rewrite the
+    // game's own news leave the notice alone.
+    var _playersWords = function (n) {
+        try { n.header = ACM.localizeHeader(n.header); } catch (e) { }
+        n.acMaker = true;
+    };
+
     var _patchShowNotifications = function () {
         if (_notificationPatchApplied) return;
         if (typeof UI === "undefined" || !UI.showNotifications || !UI._showNotification || !UI.showModalContent) return;
@@ -1596,7 +1604,8 @@
         var _translateHeaderOf = function (n) {
             // A header that is not a string (a notice built by passing another
             // Notification to the constructor) is left for the game to handle.
-            if (!n || !n.header || typeof n.header !== "string") return;
+            // A title from a mod made in the Mod Maker stays as the player wrote it.
+            if (!n || !n.header || typeof n.header !== "string" || n.acMaker) return;
             if (typeof n._acHdrEn === "string" && n.header === n._acHdrOut) {
                 n.header = n._acHdrOut = _localizeHeader(n._acHdrEn);
                 return;
@@ -1645,7 +1654,7 @@
                 }
             }
             _acCurrentNotif = notification || null;
-            if (notification) {
+            if (notification && !notification.acMaker) {
                 if (notification.text) notification.text = _replaceParodyNames(notification.text);
                 _translateHeaderOf(notification);
                 _translateButtonOf(notification);
@@ -1754,7 +1763,7 @@
             // Remove advance warnings ("taken off the market")
             if (queue && queue.length > 0) {
                 for (var ri = queue.length - 1; ri >= 0; ri--) {
-                    if (queue[ri] && queue[ri].text &&
+                    if (queue[ri] && queue[ri].text && !queue[ri].acMaker &&
                         (queue[ri].text.indexOf("taken off the market") !== -1 ||
                          _gameNoticePlatform(queue[ri].text, "warning"))) {
                         queue.splice(ri, 1);
@@ -1783,9 +1792,11 @@
                     if (!_sortedRetireKeys) _sortedRetireKeys = _getSortedKeys(customRetireDescriptions);
                     var _matched = false;
                     // The game's notice names the platform exactly; the
-                    // substring scan is for other retire texts.
+                    // substring scan is for other retire texts. A platform
+                    // without a text of its own (another mod's) gets none:
+                    // the scan would find "Game Boy" in "Game Boy Micro".
                     var _retireNames = (_gameRetire && customRetireDescriptions.hasOwnProperty(_gameRetire)) ?
-                        [_gameRetire] : _sortedRetireKeys;
+                        [_gameRetire] : _platformByName(_gameRetire) ? [] : _sortedRetireKeys;
                     for (var _rk = 0; _rk < _retireNames.length; _rk++) {
                         var rName = _retireNames[_rk];
                         if (n.text.indexOf(rName) === -1) continue;
@@ -1806,6 +1817,7 @@
                                     // original hardware in the retire popup of platforms
                                     // that change model mid-life.
                                     n.image = ACM.platformImageNow(plats[pi]);
+                                    if (plats[pi].acMaker) _playersWords(n);
                                     break;
                                 }
                             }
@@ -1821,9 +1833,12 @@
                             n._acPlatformNotice = { kind: "retire", name: _parsedName };
                             n._acDescApplied = true;
                             try {
-                                var _allP = Platforms.allPlatforms;
-                                for (var _ri = 0; _ri < _allP.length; _ri++) {
-                                    if (_allP[_ri] && _allP[_ri].name === _parsedName) { n.image = ACM.platformImageNow(_allP[_ri]); break; }
+                                var _gone = _platformByName(_gameRetire) || _platformByName(_parsedName);
+                                if (_gone) {
+                                    n.header = _gone.name + " Discontinued";
+                                    n._acPlatformNotice.name = _gone.name;
+                                    n.image = ACM.platformImageNow(_gone);
+                                    if (_gone.acMaker) _playersWords(n);
                                 }
                             } catch (e) { }
                         }
@@ -1843,14 +1858,20 @@
                     if (!_sortedReleaseKeys) _sortedReleaseKeys = _getSortedKeys(customReleaseDescriptions);
                     var _releaseText = _replaceParodyNames(n.text || "");
                     var _platformNameRx = _releaseText.match(/\bnew game platform\s+(.+?)\s+by\s+\S/i);
-                    var _extractedPlatform = _platformNameRx ? _platformNameRx[1] :
+                    // A platform in the game goes by its own name, also when
+                    // that is one of the parody names ("Oasis").
+                    var _out = _platformByName(_gameRelease);
+                    var _extractedPlatform = _out ? _out.name : _platformNameRx ? _platformNameRx[1] :
                         (_gameRelease ? _replaceParodyNames(_gameRelease) : null);
                     for (var _relK = 0; _relK < _sortedReleaseKeys.length; _relK++) {
                         var rName2 = _sortedReleaseKeys[_relK];
                         var _rn2Lower = rName2.toLowerCase();
                         var _rn2Matches;
                         if (_extractedPlatform) {
-                            _rn2Matches = _extractedPlatform.toLowerCase() === _rn2Lower;
+                            // Also as the game wrote it: another mod's platform can
+                            // have one of the parody names in its own.
+                            _rn2Matches = _extractedPlatform.toLowerCase() === _rn2Lower ||
+                                (!!_gameRelease && _gameRelease.toLowerCase() === _rn2Lower);
                         } else {
                             var _rn2Regex = _nameBoundaryRegex(rName2);
                             _rn2Matches = _rn2Regex.test(_releaseText) ||
@@ -1870,6 +1891,7 @@
                             for (var pi2 = 0; pi2 < plats2.length; pi2++) {
                                 if (plats2[pi2] && plats2[pi2].name === rName2) {
                                     n.image = ACM.platformImageNow(plats2[pi2]);
+                                    if (plats2[pi2].acMaker) _playersWords(n);
                                     break;
                                 }
                             }
@@ -1878,6 +1900,7 @@
                         n._acDescApplied = true;
                         break;
                     }
+                    if (!n._acDescApplied && _out && _out.acMaker) _playersWords(n);
                 }
             }
 
@@ -1962,7 +1985,9 @@
     }
 
     function _isBlocked(n) {
-        if (!n || !n.text) return false;
+        // A notice from a mod made in the Mod Maker (acMaker) is the player's
+        // own text: never filtered, matched to a platform or rewritten.
+        if (!n || !n.text || n.acMaker) return false;
         for (var bi = 0; bi < _blockedPhrases.length; bi++) {
             if (n.text.indexOf(_blockedPhrases[bi]) !== -1) return true;
         }
@@ -2004,7 +2029,7 @@
                         // the array without going through push, so queued
                         // notifications are never eaten by this.
                         try {
-                            if (n && typeof n.text === "string" && (
+                            if (n && !n.acMaker && typeof n.text === "string" && (
                                 (n.text.indexOf("game platform") !== -1 && n.text.indexOf("has been released") !== -1) ||
                                 n.text.indexOf("no longer supported") !== -1 ||
                                 n.text.indexOf("longer be supported") !== -1 ||
@@ -3742,13 +3767,7 @@
             'transition:visibility 0s,margin-left 0.08s linear!important;' +
         '}' +
         // Vanilla-only scroll box for the options rows (see ngApply).
-        '#newGameView .acNgScroll{overflow-y:auto;overflow-x:hidden;}' +
-        '#newGameView .acNgScroll::-webkit-scrollbar{width:8px;}' +
-        '#newGameView .acNgScroll::-webkit-scrollbar-track{background:transparent;margin:4px 0;}' +
-        '#newGameView .acNgScroll::-webkit-scrollbar-thumb{background:#e2b46a;border-radius:4px;}' +
-        'body.ac-dark-mode #newGameView .acNgScroll::-webkit-scrollbar-thumb{background:#7a5c12;}' +
-        'body.acTagMod #newGameView .acNgScroll::-webkit-scrollbar-thumb{background:#b9c4cc;}' +
-        'body.acTagMod.dark-mode #newGameView .acNgScroll::-webkit-scrollbar-thumb{background:#50545c;}';
+        '#newGameView .acNgScroll{overflow-y:auto;overflow-x:hidden;}';
     document.head.appendChild(_panelCss);
 
     ACM.patch(UI, "showModalContent", function (original, selector, opts) {
@@ -4463,7 +4482,7 @@ $(function () {
         }, "drmEnginePartsFilter");
     }
 
-    // RAM crisis: dev costs +20 % while it lasts (30/5/1 - 31/8/3), +30 % from
+    // RAM crisis: dev costs +20 % while it lasts (30/5/1 - 31/11/3), +30 % from
     // 30/11/3; the factor comes from events.js (ACM.ramCrisisFactor).
     if (Research.getDevCost) {
         ACM.patch(Research, "getDevCost", function (original, a, b) {
@@ -4636,6 +4655,68 @@ $(function () {
 
 
 
+
+// ─────────────────────────────────────────────────────────────────────────
+// ESC MENU WITHOUT FLICKER
+// 1. The game opens and closes its menu on every keydown of ESC, and Windows
+//    repeats the keydown about 30 times a second while the key is held: the
+//    menu and what is behind it went on and off as fast. Only the first one
+//    of a press counts. A keyup that never came (another window took the
+//    focus) cannot lock the key: the longest wait before Windows repeats a
+//    key is a second, so a later keydown is a new press.
+// 2. Without TAG the grey over the office came and went in one frame, a flash
+//    over the whole screen, while the menu itself fades. It now fades too,
+//    for the menu opened over the office and closed back to it.
+// TAG's own background is in tagTheme.js.
+// ─────────────────────────────────────────────────────────────────────────
+(function () {
+    var held = false, last = 0;
+    window.addEventListener("keydown", function (e) {
+        if (e.which !== 27) return;
+        var now = Date.now(), again = held && now - last < 1200;
+        held = true; last = now;
+        if (!again) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+    }, true);
+    window.addEventListener("keyup", function (e) { if (e.which === 27) held = false; }, true);
+    window.addEventListener("blur", function () { held = false; });
+
+    var OPEN = 0.25, SHUT = 0.18;
+    function overlay() { return $(".ui-widget-overlay:visible").last(); }
+    GDT.on(GDT.eventKeys.mod.allLoaded, function () {
+        var $menu = $("#mainMenu"), look = null;
+        if (typeof tagMod !== "undefined" || !$menu.length || $menu.data("acFade") || typeof TweenMax === "undefined") return;
+        $menu.data("acFade", true);
+        $menu.bind("dialogopen.acFade", function () {
+            try {
+                if ($(".ui-widget-overlay:visible").length !== 1) return;
+                var o = overlay()[0], to = parseFloat(window.getComputedStyle(o).opacity);
+                // jQuery UI keeps the element for the next dialog.
+                TweenMax.fromTo(o, OPEN, { opacity: 0 }, { opacity: to, onComplete: function () { o.style.opacity = ""; } });
+            } catch (e) {}
+        });
+        $menu.bind("dialogbeforeclose.acFade", function () {
+            look = null;
+            try {
+                var o = overlay()[0];
+                if (!o) return;
+                var cs = window.getComputedStyle(o);
+                look = { opacity: cs.opacity, backgroundColor: cs.backgroundColor, backgroundImage: cs.backgroundImage, zIndex: 9000 };
+                TweenMax.killTweensOf(o);
+                o.style.opacity = "";
+            } catch (e) {}
+        });
+        $menu.bind("dialogclose.acFade", function () {
+            try {
+                if (!look || $(".ui-widget-overlay:visible").length) return;
+                var g = $("<div></div>").css({ position: "fixed", left: 0, top: 0, width: "100%", height: "100%", pointerEvents: "none" }).css(look).appendTo("body");
+                TweenMax.to(g[0], SHUT, { opacity: 0 });
+                setTimeout(function () { g.remove(); }, SHUT * 1000 + 60);
+            } catch (e) {}
+        });
+    });
+})();
 
 // ─────────────────────────────────────────────────────────────────────────
 // NUDGE OUT OF THINKING

@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: newsArchive.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   In-game "News Archive": the last 100 notifications the player was shown,
@@ -151,10 +151,12 @@
                 return;
             }
             if (hasEntry(arc, n.id)) return;
+            // A made mod's notices (modMaker.js) keep the words the player wrote.
+            var own = function (t) { return n.acMaker ? t : parody(t); };
             push(arc, {
                 id: n.id, week: week,
-                header: parody(String(n.header)),
-                text: parody(cleanText(n.text)),
+                header: own(String(n.header)),
+                text: own(cleanText(n.text)),
                 image: cleanImage(n.image || n.previewImage),
                 kind: kindOf(n),
                 options: (n.options && n.options.length > 1) ? n.options.slice() : null,
@@ -249,6 +251,7 @@
             closeBtn.className = "acCloseBtn";
             closeBtn.textContent = "Close".localize();
             win.appendChild(closeBtn);
+            if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { closeBtn.onclick(); });
 
             function findEntry(id) {
                 for (var i = 0; i < arc.length; i++) if (arc[i].id === id) return arc[i];

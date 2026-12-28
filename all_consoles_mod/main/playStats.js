@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: playStats.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Play statistics without names from singleplayer games, sent to the
@@ -190,7 +190,9 @@
         // mod's platform (any other name the mod does not define).
         for (var i = 0; g.platforms && i < g.platforms.length && i < 6; i++) {
             var p = g.platforms[i];
-            if (p) pl.push(p.isCustom && !p.acPeerOwner ? "Own console" : p.name);
+            // One made in the Mod Maker carries a name the player typed too, but
+            // it is a mod's platform.
+            if (p) pl.push(p.isCustom && !p.acPeerOwner ? "Own console" : p.acMaker ? "Other mod platform" : p.name);
         }
         var row = {
             key: String(g.id || ""),
@@ -281,6 +283,8 @@
             try { if (yNow !== null && co.getDate(rg.releaseWeek).year < yNow - 1) u.reportsMissed++; } catch (eR) {}
         }
         u.reportNags = (f.acReportNag && f.acReportNag.shown) || 0;
+        // How many mods the player has made in the Mod Maker, never their names.
+        try { u.modMaker = (window.ACM && ACM.modMaker && ACM.modMaker.count()) || 0; } catch (eM) {}
         return u;
     }
     // The mod's own settings (ESC > Settings > All The Consoles). Unset keys
@@ -678,6 +682,8 @@
                 var m = list[i];
                 if (!m || !m.active || !m.id || m.id === "allconsoles2026" || m.id === "gdt-modAPI") continue;
                 var id = String(m.id).slice(0, 60);
+                // Mods made in the Mod Maker have random ids; they count as one.
+                if (id.indexOf("modmaker-") === 0) { if (ids.indexOf("modmaker") < 0) { ids.push("modmaker"); detail.push({ id: "modmaker", ws: null, sev: "" }); } continue; }
                 var ws = /(?:^|[\\\/])mods_ws[\\\/](\d{4,12})_/.exec(String(m.folder || ""));
                 var sev = "";
                 try { if (window.ACM && typeof ACM.modCompatVerdict === "function") sev = ACM.modCompatVerdict(m) || ""; } catch (e) {}
@@ -841,9 +847,6 @@
             "#acStatsAsk .acStatsDetails { margin: 6px 0 0; font-size: 11pt; line-height: 1.4; }\n" +
             "#acStatsAsk .acStatsDetails ul { margin: 0 0 0 20px; padding: 0; }\n" +
             "#acStatsAsk .acStatsDetails li { margin: 3px 0; }\n" +
-            "#acStatsAsk .acStatsDetails::-webkit-scrollbar { width: 8px; }\n" +
-            "#acStatsAsk .acStatsDetails::-webkit-scrollbar-track { background: transparent; }\n" +
-            "#acStatsAsk .acStatsDetails::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.5); border-radius: 4px; }\n" +
             "#acStatsAsk .acStatsFoot { margin-top: 12px; text-align: center; font-size: 10.5pt; opacity: 0.75; }\n";
         var st = document.createElement("style");
         st.id = "acStatsCss";

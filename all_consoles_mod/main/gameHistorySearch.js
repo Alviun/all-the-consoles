@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: gameHistorySearch.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Type-to-find in the Game History dialog (also the Select Game picker used
@@ -35,18 +35,16 @@
         "#gameHistoryDialog > .acGhSearchWrap { top: 14px; left: 18px; flex-direction: column; align-items: flex-start; }\n" +
         "#gameHistoryDialog > .acGhSearchWrap .acGhSearchCount { margin: 2px 0 0 3px; }\n" +
         ".acGhSearch { width: 150px; padding: 3px 6px; font: inherit; font-size: 10pt; " +
-        "  border: 1px solid #FFD17B; border-radius: 3px; background: #FFF9EF; color: #212121; outline: none; }\n" +
-        ".acGhSearch:focus { border-color: #F47A20; }\n" +
+        "  border: 1px solid #b7b7b7; background: #fff; color: #212121; }\n" +
         ".acGhSearchCount { margin-left: 6px; font-size: 8.5pt; opacity: 0.7; white-space: nowrap; }\n" +
-        "body.ac-dark-mode .acGhSearch { background: #201d15; border-color: #7a5c12; color: #ddd5b5; }\n" +
+        "body.ac-dark-mode .acGhSearch { background: #201d15; border-color: #5a5040; color: #ddd5b5; }\n" +
         // TAG: a row of its own between the panel title and the list (the panel
         // is a flex column whose list takes the rest); inside the 250 px title
         // the field covered "History".
         ".tm-modal-side-panel-left .acGhSearchWrap { position: static; -webkit-flex-shrink: 0; flex-shrink: 0; margin: 8px 4px 0; }\n" +
         "body.acTagMod .acGhSearch { -webkit-flex: 1; flex: 1; width: auto; min-width: 0; font-family: 'Roboto', 'Open Sans', sans-serif; " +
-        "  background: #fff; border-color: #b9c4cc; color: #4c5660; }\n" +
-        "body.acTagMod .acGhSearch:focus { border-color: #00aeef; }\n" +
-        "body.acTagMod.dark-mode .acGhSearch { background: #363940; border-color: #232323; color: #c1cedf; }\n";
+        "  background: #fff; border: 0; border-radius: 5px; padding: 8px 10px; font-weight: 600; outline: none; box-shadow: 0 1px 1px rgba(0,0,0,0.3); color: #4c5660; }\n" +
+        "body.acTagMod.dark-mode .acGhSearch { background: rgba(255,255,255,0.1); color: #c1cedf; }\n";
 
     function ensureCss() {
         if (document.getElementById(STYLE_ID)) return;

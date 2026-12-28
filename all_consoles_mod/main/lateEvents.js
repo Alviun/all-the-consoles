@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: lateEvents.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // Three late-game events that cost money and ask for a real decision, since

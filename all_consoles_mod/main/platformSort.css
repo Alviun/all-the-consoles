@@ -1,6 +1,6 @@
 /* ******************************************************************************************
    FILE: platformSort.css
-   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+   MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
    ******************************************************************************************
    Sort buttons for the develop-game platform picker. Absolute-positioned in
    the overlay's title area (.selectionOverlayContainer is position:absolute
@@ -29,12 +29,13 @@
     font-weight: bold;
     text-align: center;
     cursor: pointer;
-    border-radius: 3px;
     /* Idle look, vanilla: white pill with the orangeButton border grey. */
     background: #FFFFFF;
     border: 1px solid #b7b7b7;
-    color: #212121;
+    color: black;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
 }
+body.acTagMod #acPlatformSortBar .acSortBtn { border-radius: 5px; }
 
 /* Active: the vanilla orange accent gradient, stated explicitly. Relying on
    the game's bare .orangeButton class does not work here: the idle rule above
@@ -43,41 +44,41 @@
 #acPlatformSortBar .acSortBtn.acSortActive {
     background: linear-gradient(to bottom, #FAA51A 0%, #F47A20 100%);
     background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%);
-    border-color: transparent;
-    color: #FFFFFF;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+    border-color: #b7b7b7;
+    color: black;
 }
 
 /* ── ACM dark mode (vanilla + darkMode.js) ─────────────────────── */
 body.ac-dark-mode #acPlatformSortBar .acSortBtn {
-    background: #201d15;
-    border-color: #7a5c12;
+    background: #2e2818;
+    border-color: #5a5040;
     color: #ddd5b5;
+    background-image: -webkit-linear-gradient(top left, #352e1c 0%, #221d12 100%);
 }
 /* Active keeps the vanilla orange gradient (warm accents stay in ACM
    dark); stated explicitly for the same specificity reason as above. */
 body.ac-dark-mode #acPlatformSortBar .acSortBtn.acSortActive {
-    background: linear-gradient(to bottom, #FAA51A 0%, #F47A20 100%);
-    background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%);
-    border-color: transparent;
-    color: #FFFFFF;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+    background: #c04f00;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%);
+    border-color: #8a3800;
+    color: #fff5e0;
 }
 
 /* ── TAG light ─────────────────────────────────────────────────── */
 body.acTagMod #acPlatformSortBar .acSortBtn {
-    background: #FFFFFF;
-    border-color: #d0d3d5;
+    background: linear-gradient(to bottom, #f2f2f2 0%, #e5eef3 100%);
     color: #4c5660;
     height: 22px;
     line-height: 22px;
+    background-image: -webkit-linear-gradient(top, #f2f2f2 0%, #e5eef3 100%);
+    border: 0;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
 }
 /* TAG's own orangeButton is near-white, so active uses TAG's blue
    primary-action gradient (same as its selected states). */
 body.acTagMod #acPlatformSortBar .acSortBtn.acSortActive {
     background: linear-gradient(to bottom, #6dcff6 0%, #00aeef 100%);
     background-image: -webkit-linear-gradient(top, #6dcff6 0%, #00aeef 100%);
-    border-color: transparent;
     color: #eceff1;
     text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
 }
@@ -86,12 +87,10 @@ body.acTagMod #acPlatformSortBar .acSortBtn.acSortActive {
 body.acTagMod.dark-mode #acPlatformSortBar .acSortBtn {
     background: linear-gradient(to bottom, #474b53 0%, #363940 100%);
     background-image: -webkit-linear-gradient(top, #474b53 0%, #363940 100%);
-    border-color: #232323;
     color: #c1cedf;
 }
 body.acTagMod.dark-mode #acPlatformSortBar .acSortBtn.acSortActive {
-    background: linear-gradient(to bottom, #50545c 0%, #40434a 100%);
-    background-image: -webkit-linear-gradient(top, #50545c 0%, #40434a 100%);
-    border-color: transparent;
+    background: linear-gradient(to bottom, #6dcff6 0%, #00aeef 100%);
+    background-image: -webkit-linear-gradient(top, #6dcff6 0%, #00aeef 100%);
     color: #eceff1;
 }

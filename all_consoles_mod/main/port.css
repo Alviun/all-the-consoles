@@ -16,12 +16,13 @@
     font-size: 8.5pt;
     font-weight: 600;
     color: #fff;
-    background: linear-gradient(135deg, #00b1ff, #004977);
-    border-radius: 10px;
+    background: #004E8D;
     vertical-align: middle;
     line-height: 1.3;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
+body.acTagMod .acPortBadge { background: linear-gradient(135deg, #00b1ff, #004977); }
+body.acTagMod .acPortBadge { border-radius: 10px; }
 .acPortBadgeIcon {
     width: 14px;
     height: 14px;
@@ -51,7 +52,7 @@ body.dark-mode .acPortSubline { color: #c1cedf; }
 .acPortBackdrop {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(102, 102, 102, 0.5);
     z-index: 49999;
 }
 .acPortWorkshop {
@@ -70,26 +71,26 @@ body.dark-mode .acPortSubline { color: #c1cedf; }
     overflow: visible;
     background: #FFF9EF;
     border: 5px solid #FFD17B;
-    border-radius: 4px;
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
     color: #212121;
-    box-shadow: 0 0 30px rgba(255, 209, 123, 0.25), 0 4px 16px rgba(0,0,0,0.3);
     z-index: 50000;
 }
+body.acTagMod .acPortWorkshop { border-radius: 5px; }
 /* Header follows vanilla's .windowTitle: no title bar, text on the window
    background with the blue 1px underline. */
 .acPortWorkshop .pw-header {
     background: transparent;
-    padding: 8px 14px;
+    padding: 5px 0 6px;
     border-bottom: 1px solid #004E8D;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    text-align: center;
+    margin: 0 50px;
 }
 .acPortWorkshop .pw-title {
-    font-weight: bold;
-    font-size: 14pt;
+    font-weight: bolder;
+    font-size: 20pt;
     color: #252525;
+    line-height: 1.36;
+    letter-spacing: 0.02em;
 }
 .acPortWorkshop .pw-subtitle {
     font-size: 9.5pt;
@@ -105,18 +106,18 @@ body.dark-mode .acPortSubline { color: #c1cedf; }
 .acPortWorkshop .closeDialogButton { z-index: 50001; cursor: pointer; }
 .acPortWorkshop .pw-buttons {
     display: flex;
-    padding: 8px 14px;
-    background: rgba(249, 229, 197, 0.5);
-    border-top: 1px solid #FFD17B;
-    justify-content: flex-end;
+    padding: 10px 14px 12px;
+    background: none;
+    border-top: 0;
+    justify-content: center;
 }
 .acPortWorkshop .pw-buttons > * + * { margin-left: 10px; }
 .acPortWorkshop .acPortBtn {
-    padding: 6px 18px;
-    font-size: 10.5pt;
-    font-weight: bold;
+    padding: 6px 22px;
+    font-size: 14pt;
+    font-weight: normal;
     cursor: pointer;
-    min-width: 120px;
+    min-width: 150px;
     text-align: center;
     box-sizing: border-box;
 }
@@ -141,28 +142,26 @@ body.dark-mode .acPortSubline { color: #c1cedf; }
     flex: 1;
     padding: 6px 10px;
     background: #fff;
-    border: 2px solid #b7b7b7;
-    border-radius: 4px;
+    border: 1px solid #b7b7b7;
     font-size: 10pt;
     font-family: 'Segoe UI', sans-serif;
     color: #212121;
     cursor: pointer;
 }
+body.acTagMod .acPortWorkshop .pw-pickerSelect { border-radius: 5px; }
 .acPortWorkshop .pw-pickerInfo {
     margin-top: 6px;
     padding: 6px 10px;
     background: #F9E5C5;
-    border-radius: 3px;
     font-size: 9.5pt;
     color: #212121;
     opacity: 0.7;
 }
+body.acTagMod .acPortWorkshop .pw-pickerInfo { border-radius: 5px; }
 .acPortWorkshop .pw-section h4 {
     margin: 0 0 4px;
-    font-size: 9.5pt;
+    font-size: 11pt;
     color: #212121;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     font-weight: bold;
 }
 .acPortWorkshop .pw-sliderRow {
@@ -177,39 +176,32 @@ body.dark-mode .acPortSubline { color: #c1cedf; }
 }
 .acPortWorkshop .pw-sliderTrack {
     flex: 1;
-    height: 20px;
-    background: #F9E5C5;
-    border: 1px solid #b7b7b7;
-    border-radius: 10px;
+    height: 18px;
+    background: #eeeeee;
+    border: 1px solid #dddddd;
     position: relative;
     cursor: pointer;
 }
 .acPortWorkshop .pw-sliderFill {
     height: 100%;
-    background: linear-gradient(to right, #FAA51A, #F47A20);
-    border-radius: 9px;
+    background: orange;
 }
 /* Per-slider fill colours so the three roles are visually distinct.
    Dev = orange (hammer / building), Polish = teal (clean / shiny),
    Hype = purple (marketing / buzz). Mirrors vanilla's role-colour
    convention (Design orange / Speed green / Research purple). */
-.acPortWorkshop .pw-sliderKey-dev    .pw-sliderFill { background: linear-gradient(to right, #f7941d, #ed6620); }
-.acPortWorkshop .pw-sliderKey-polish .pw-sliderFill { background: linear-gradient(to right, #2bc4b0, #16a085); }
-.acPortWorkshop .pw-sliderKey-hype   .pw-sliderFill { background: linear-gradient(to right, #ce93d8, #8b61ff); }
-.acPortWorkshop .pw-sliderKey-dev    .pw-sliderThumb { border-color: #b04e10; }
-.acPortWorkshop .pw-sliderKey-polish .pw-sliderThumb { border-color: #0e6a58; }
-.acPortWorkshop .pw-sliderKey-hype   .pw-sliderThumb { border-color: #5b3aae; }
+.acPortWorkshop .pw-sliderKey-dev    .pw-sliderFill { background: orange; }
+.acPortWorkshop .pw-sliderKey-polish .pw-sliderFill { background: deepskyblue; }
+.acPortWorkshop .pw-sliderKey-hype   .pw-sliderFill { background: #F66; }
 .acPortWorkshop .pw-sliderThumb {
     position: absolute;
     top: -4px;
-    width: 28px;
-    height: 28px;
-    background: #fff;
-    border: 2px solid #b7b7b7;
-    border-radius: 50%;
-    transform: translateX(-14px);
-    -webkit-transform: translateX(-14px);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    width: 16px;
+    height: 24px;
+    background: #f6f6f6;
+    border: 1px solid #cccccc;
+    transform: translateX(-9px);
+    -webkit-transform: translateX(-9px);
     cursor: grab;
 }
 .acPortWorkshop .pw-sliderTrack:active .pw-sliderThumb,
@@ -225,8 +217,9 @@ body.dark-mode .acPortSubline { color: #c1cedf; }
     color: #212121;
     opacity: 0.7;
     padding-left: 120px;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     font-style: italic;
+    margin-top: 4px;
 }
 /* The shelf holds one card per employee, so its height grew with the
    studio and pushed the whole dialog past the bottom of smaller screens,
@@ -242,37 +235,18 @@ body.dark-mode .acPortSubline { color: #c1cedf; }
     overflow-x: hidden;
 }
 .acPortWorkshop .pw-staffShelf > * { margin: 0 8px 8px 0; }
-
-/* Scrollbar for the capped shelf, themed for all four display modes.
-   Chromium 30 renders an unstyled scrollbar as a wide grey control that
-   reads as broken against the dark palettes. */
-.acPortWorkshop .pw-staffShelf::-webkit-scrollbar { width: 9px; }
-.acPortWorkshop .pw-staffShelf::-webkit-scrollbar-track {
-    background: #F9E5C5;
-    border-radius: 4px;
-    margin: 2px;
-}
-.acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb {
-    background: #fcb540;
-    border-radius: 4px;
-}
-body.ac-dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-track { background: #252015; }
-body.ac-dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb { background: #5a5040; }
-body.acTagMod .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-track { background: #e8eef2; }
-body.acTagMod .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb { background: #b8c4cf; }
-body.dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-track { background: #2c2f35; }
-body.dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb { background: #50545c; }
 .acPortWorkshop .pw-staffCard {
-    background: #fff;
-    border: 2px solid #b7b7b7;
-    border-radius: 5px;
+    background: white;
+    border: 1px solid #b7b7b7;
     padding: 5px 7px;
     width: 96px;
     cursor: grab;
     user-select: none;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     font-size: 9pt;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
 }
+body.acTagMod .acPortWorkshop .pw-staffCard { border-radius: 5px; }
 .acPortWorkshop .pw-staffCardInSlot { opacity: 0.4; cursor: default; }
 /* Staff who just finished a task and are now in auto-polish from another
    active port — still draggable here but flagged so the player knows
@@ -299,8 +273,7 @@ body.dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb { backgro
 .pw-staffCard.ui-draggable-helper,
 .pw-staffCard.ui-draggable-dragging {
     background: #fff;
-    border: 2px solid #b7b7b7;
-    border-radius: 5px;
+    border: 1px solid #b7b7b7;
     padding: 5px 7px;
     width: 96px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.35);
@@ -309,6 +282,7 @@ body.dark-mode .acPortWorkshop .pw-staffShelf::-webkit-scrollbar-thumb { backgro
     z-index: 50050 !important;
     pointer-events: none;
 }
+body.acTagMod .pw-staffCard.ui-draggable-helper, body.acTagMod .pw-staffCard.ui-draggable-dragging { border-radius: 5px; }
 /* TAG palette for the dragged clone (matches TAG's .tm-staff-card styling
    in TAG's own UI). Picked up automatically because the clone retains the
    pw-staffCardTag class set on the original. */
@@ -372,13 +346,13 @@ body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-staffName
 }
 .acPortWorkshop .pw-tasksGrid > * + * { margin-left: 8px; }
 .acPortWorkshop .pw-task {
-    background: #fff;
-    border: 2px solid #b7b7b7;
-    border-radius: 5px;
+    background: none;
+    border: 1px solid #212121;
     padding: 6px 8px;
     flex: 1;
     min-width: 0;
 }
+body.acTagMod .acPortWorkshop .pw-task { border-radius: 5px; }
 .acPortWorkshop .pw-taskHeader {
     display: block;
     font-size: 9.5pt; margin-bottom: 4px;
@@ -386,9 +360,9 @@ body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-staffName
 .acPortWorkshop .pw-taskName { font-weight: bold; display: block; margin-bottom: 2px; }
 .acPortWorkshop .pw-taskStats { display: block; font-size: 9pt; color: #212121; opacity: 0.7; }
 .acPortWorkshop .pw-statTag {
-    display: inline-block; padding: 1px 6px; background: #F9E5C5;
-    border-radius: 3px; margin-left: 3px; font-size: 8.5pt; font-weight: bold;
+    display: inline-block; padding: 1px 6px; background: #F9E5C5; margin-left: 3px; font-size: 8.5pt; font-weight: bold;
 }
+body.acTagMod .acPortWorkshop .pw-statTag { border-radius: 3px; }
 .acPortWorkshop .pw-statTag-T { background: #d4e1f5; color: #1a5499; }
 .acPortWorkshop .pw-statTag-D { background: #f5d8c0; color: #b56b1a; }
 .acPortWorkshop .pw-statTag-S { background: #d4f0d8; color: #1a7a3a; }
@@ -396,17 +370,17 @@ body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-staffName
 .acPortWorkshop .pw-slot {
     background: #F9E5C5;
     border: 2px dashed #b7b7b7;
-    border-radius: 4px;
     padding: 6px;
     min-height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
+body.acTagMod .acPortWorkshop .pw-slot { border-radius: 5px; }
 .acPortWorkshop .pw-slotFilled {
-    border-style: solid;
     background: #fff;
     cursor: pointer;
+    border: 1px solid #b7b7b7;
 }
 .acPortWorkshop .pw-slotHover {
     background: #F9CE89;
@@ -428,13 +402,13 @@ body.dark-mode .pw-staffCard.pw-staffCardTag.ui-draggable-dragging .pw-staffName
 .acPortWorkshop .pw-preview {
     background: #F9E5C5;
     border: 1px solid #FFD17B;
-    border-radius: 4px;
     padding: 8px 14px;
     font-size: 11pt;
     display: flex;
     align-items: center;
     justify-content: center;
 }
+body.acTagMod .acPortWorkshop .pw-preview { border-radius: 5px; }
 .acPortWorkshop .pw-preview > * + * { margin-left: 30px; }
 .acPortWorkshop .pw-previewRow {
     display: flex;
@@ -449,7 +423,6 @@ body.ac-dark-mode .acPortWorkshop {
     background: #201d15;
     border-color: #7a5c12;
     color: #ddd5b5;
-    box-shadow: 0 0 30px rgba(122, 92, 18, 0.16), 0 4px 16px rgba(0, 0, 0, 0.55);
 }
 body.ac-dark-mode .acPortWorkshop .pw-header {
     background: transparent;
@@ -489,8 +462,7 @@ body.ac-dark-mode .acPortWorkshop .pw-pickerInfo {
     color: #a89a72;
 }
 body.ac-dark-mode .acPortWorkshop .pw-buttons {
-    background: rgba(255, 240, 190, 0.04);
-    border-top-color: #5a5040;
+    background: none;
 }
 body.ac-dark-mode .acPortWorkshop .pw-section { border-bottom-color: rgba(255, 220, 150, 0.18); }
 body.ac-dark-mode .acPortWorkshop .pw-section h4,
@@ -515,13 +487,15 @@ body.ac-dark-mode .acPortWorkshop .pw-fitGreat { color: #6cdd97; }
 body.ac-dark-mode .acPortWorkshop .pw-fitOk { color: #e3a15b; }
 body.ac-dark-mode .acPortWorkshop .pw-fitPoor { color: #ef766a; }
 body.ac-dark-mode .acPortWorkshop .pw-pickPlatformBtn {
-    background: #252015;
+    background: #2e2818;
     border-color: #5a5040;
     color: #ddd5b5;
+    background-image: none;
 }
 body.ac-dark-mode .acPortWorkshop .pw-pickPlatformBtn:hover {
-    background: #3d3418;
-    border-color: #7a5c12;
+    background: #3d3520;
+    border-color: #5a5040;
+    background-image: none;
 }
 body.ac-dark-mode .pw-staffCard.ui-draggable-helper,
 body.ac-dark-mode .pw-staffCard.ui-draggable-dragging {
@@ -594,17 +568,21 @@ body.ac-dark-mode .acPortWorkshop .pw-emptyHint { opacity: 1; }
 .acPortWorkshop.acPortWorkshopTag .pw-header {
     background: transparent;
     border: 0;
-    border-bottom: 2px solid #d0d3d5;
+    border-bottom: 1px solid #bdc0c2;
     padding: 15px 0 !important;
     display: block;
     text-align: center;
     position: relative;
+    margin: 0;
+    box-shadow: 0 1px 0 #fff;
 }
 .acPortWorkshop.acPortWorkshopTag .pw-title {
     color: #4c5660 !important;
     font-weight: 600 !important;
     font-size: 1.1rem;
     text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
 }
 .acPortWorkshop.acPortWorkshopTag .pw-subtitle {
     color: #8a9398;
@@ -636,9 +614,10 @@ body.ac-dark-mode .acPortWorkshop .pw-emptyHint { opacity: 1; }
 /* Sections: just bottom-border, no own background. TAG dialogs are
    one flat pane. */
 .acPortWorkshop.acPortWorkshopTag .pw-section {
-    border-bottom: 2px solid #d0d3d5;
+    border-bottom: 1px solid #bdc0c2;
     background: transparent;
     padding: 12px 18px;
+    box-shadow: 0 1px 0 #fff;
 }
 .acPortWorkshop.acPortWorkshopTag .pw-section h4 {
     color: #4c5660;
@@ -732,6 +711,7 @@ body.ac-dark-mode .acPortWorkshop .pw-emptyHint { opacity: 1; }
     font-weight: 600;
     padding: 10px 15px;
     font-size: 0.8rem;
+    min-width: 120px;
 }
 
 /* ── TAG dark ─ TAG itself adds body.dark-mode when its dark mode is on.
@@ -741,12 +721,14 @@ body.dark-mode .acPortWorkshop.acPortWorkshopTag {
     color: #c1cedf !important;
 }
 body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-header {
-    border-bottom-color: #232323 !important;
+    border-bottom-color: #34313d !important;
+    box-shadow: 0 1px 0 #5a5d63;
 }
 body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-title { color: #c1cedf !important; }
 body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-subtitle { color: #8a9398 !important; }
 body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-section {
-    border-bottom-color: #232323 !important;
+    border-bottom-color: #34313d !important;
+    box-shadow: 0 1px 0 #5a5d63;
 }
 body.dark-mode .acPortWorkshop.acPortWorkshopTag h4,
 body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-section h4 {
@@ -844,24 +826,23 @@ body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-statTag-R { color: #ce93d8;
 .acPortWorkshop .pw-platformCard {
     flex: 0 0 auto;
     width: 92px;
-    background: #fff;
-    border: 2px solid #b7b7b7;
-    border-radius: 5px;
+    background: white;
+    border: 1px solid #b7b7b7;
     padding: 4px;
     cursor: pointer;
     text-align: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.10);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
 }
+body.acTagMod .acPortWorkshop .pw-platformCard { border-radius: 5px; }
 .acPortWorkshop .pw-platformCard:hover {
-    border-color: #FAA51A;
-    background: #F9CE89;
-    transform: translateY(-1px);
+    background: #ededed;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
 }
 .acPortWorkshop .pw-platformCard[data-selected="1"] {
-    border-color: #1a7a3a;
-    background: #e8f5ec;
-    box-shadow: 0 2px 6px rgba(26, 122, 58, 0.3);
+    background: #8CE2FF;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 .acPortWorkshop .pw-platformImgBox {
     height: 44px;
@@ -948,19 +929,20 @@ body.dark-mode .acPortWorkshop.acPortWorkshopTag .pw-platformShare { color: #8a9
 .acPortWorkshop .pw-pickPlatformBtn {
     display: block;
     width: 100%;
-    background: #fff;
-    border: 2px solid #b7b7b7;
-    border-radius: 5px;
+    background: white;
+    border: 1px solid #b7b7b7;
     padding: 6px 10px;
     cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     text-align: left;
     font-family: inherit;
     transition: background 0.15s, border-color 0.15s;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
 }
+body.acTagMod .acPortWorkshop .pw-pickPlatformBtn { border-radius: 5px; }
 .acPortWorkshop .pw-pickPlatformBtn:hover {
-    background: #F9CE89;
-    border-color: #FAA51A;
+    background: #ededed;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
 }
 .acPortWorkshop .pw-pickPlatformInner {
     display: flex;
@@ -1060,23 +1042,24 @@ body.acTagMod #acPortPickerDialog .platformButton[data-selected="1"] {
     vertical-align: middle;
     margin-left: 10px;
     padding: 4px 7px;
-    border-radius: 3px;
-    background: rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(0, 0, 0, 0.18);
+    background: white;
+    border: 1px solid #b7b7b7;
     line-height: 0;
-    color: inherit;
+    color: #212121;
     cursor: pointer;
-    opacity: 0.75;
+    opacity: 1;
     -webkit-user-select: none;
     -webkit-transition: opacity 0.15s ease, background 0.15s ease;
     transition: opacity 0.15s ease, background 0.15s ease;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
 }
+body.acTagMod .acPortWorkshop .pw-titleEdit { border-radius: 5px; }
 .acPortWorkshop .pw-titleEdit svg {
     display: block;
 }
 .acPortWorkshop .pw-titleEdit:hover {
-    opacity: 1;
-    background: rgba(0, 0, 0, 0.16);
+    background: #ededed;
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
 }
 .acPortWorkshop .pw-titleInput {
     display: inline-block;
@@ -1087,26 +1070,24 @@ body.acTagMod #acPortPickerDialog .platformButton[data-selected="1"] {
     font-size: 14pt;
     font-weight: bold;
     color: inherit;
-    background: rgba(255, 255, 255, 0.55);
+    background: #fff;
     border: 1px solid #b7b7b7;
-    border-radius: 3px;
     padding: 4px 10px;
     margin: 0;
-    outline: none;
     box-sizing: border-box;
 }
-.acPortWorkshop .pw-titleInput:focus {
-    border-color: #F47A20;
-    background: rgba(255, 255, 255, 0.85);
-}
+body.acTagMod .acPortWorkshop .pw-titleInput { border-radius: 5px; }
 
 /* ACM dark mode (vanilla cream theme darkened) */
 body.ac-dark-mode .acPortWorkshop .pw-titleEdit {
-    background: rgba(255, 255, 255, 0.10);
+    background: #2e2818;
     border-color: #5a5040;
+    background-image: none;
+    color: #ddd5b5;
 }
 body.ac-dark-mode .acPortWorkshop .pw-titleEdit:hover {
-    background: rgba(255, 255, 255, 0.18);
+    background: #3d3520;
+    background-image: none;
 }
 body.ac-dark-mode .acPortWorkshop .pw-titleInput {
     background: rgba(255, 240, 190, 0.06);
@@ -1135,6 +1116,7 @@ body.ac-dark-mode .acPortWorkshop .pw-titleInput:focus {
     border-radius: 5px;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
     color: #4c5660;
+    outline: none;
 }
 .acPortWorkshop.acPortWorkshopTag .pw-titleInput:focus {
     background: #fff;

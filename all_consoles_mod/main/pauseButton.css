@@ -1,6 +1,6 @@
 /* ************************************************************************************
  * FILE: pauseButton.css
- * MOD:  All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+ * MOD:  All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
  * ************************************************************************************
  * Pause, play and double speed in the status bar (pauseButton.js) and
  * vanilla's "Paused" overlay as the mod shows it, in the four display modes.
@@ -28,6 +28,15 @@
 }
 /* The cash text reaches the buttons (pauseButton.js fitCashLine). */
 #statusBar.acSpdRow { padding-bottom: 27px; }
+/* The week's cash list under the status box: vanilla gives the amounts 31% of
+   the width, too little where a language writes out "thousand" and "million"
+   (translations.js sets the class): the unit fell to a line of its own and
+   the amounts no longer stood beside their labels. The smaller type keeps
+   the longest single word of a label inside the box. */
+.acLongAmounts #cashLogContainer { font-size: 12.5pt; }
+.acLongAmounts .cashLogItem { display: flex; }
+.acLongAmounts .cashLogAmount { flex: 0 0 auto; width: auto; min-width: 42%; padding-right: 4px; white-space: nowrap; }
+.acLongAmounts .cashLogLabel { flex: 1 1 0; width: auto; min-width: 0; }
 #acSpeedCtl .acSpd {
     display: inline-block;
     position: relative;

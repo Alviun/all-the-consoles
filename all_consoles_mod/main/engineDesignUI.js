@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: engineDesignUI.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // The engine builder (engineDesign.js has the data and rules).
 //
@@ -376,7 +376,7 @@
             ".tm-select-content-label .acEdNoteTag{display:block;font-size:9pt;line-height:1.25em;opacity:.75;white-space:normal}" +
             ".selectableGameFeatureItem.acEdLocked{opacity:.5;cursor:default}" +
             ".acEdMeter{margin:2px 6px 6px 6px}" +
-            ".acEdMeterBar{height:6px;border-radius:3px;background:rgba(128,128,128,.3);overflow:hidden}" +
+            ".acEdMeterBar{height:6px;background:rgba(128,128,128,.3);overflow:hidden}" +
             ".acEdMeterFill{height:100%;width:0}" +
             ".acEdMeterFill.ok{background:#3fa34d}.acEdMeterFill.over{background:#d9a400}.acEdMeterFill.far{background:#d0453b}" +
             ".acEdMeterText{font-size:9pt;line-height:1.3em;opacity:.8;margin-top:2px}" +

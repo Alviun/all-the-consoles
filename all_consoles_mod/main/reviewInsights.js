@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: reviewInsights.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Reviews and game reports that say more often why a game scored what it did.
 //

@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: verity.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // Verity: an easter egg on the Variety, the yellow LCD handheld of 1983.

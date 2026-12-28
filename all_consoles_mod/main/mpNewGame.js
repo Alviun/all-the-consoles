@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: mpNewGame.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   A multiplayer game is chosen from the start: a
@@ -350,6 +350,7 @@
             return '<div class="acMpNowCell" data-k="' + k + '" title="' + esc(tip) + '"><b>0</b><small>' + esc(label) + '</small></div>';
         };
         return '<div id="acMpNow" class="acMpNow" style="display:none">' +
+            '<div class="acMpNowDown" style="display:none"></div>' +
             '<div class="acMpNowHead"><span class="acMpNowDot"></span>' + esc("Playing now".localize()) + '</div>' +
             '<div class="acMpNowCells">' +
             cell("gdt", "Game Dev Tycoon", "Game Dev Tycoon players on Steam right now, with or without mods.".localize()) +
@@ -385,15 +386,28 @@
             $cell.toggle(has);
             if (has && v !== nowShown[k]) countTo($cell.find("b"), k, v, k === "acm");
         }
+        $board.find(".acMpNowDown").hide();
+        $board.find(".acMpNowHead, .acMpNowCells").show();
         $board.show();
         if (!nowPulse && typeof TweenMax !== "undefined") {
             try { nowPulse = TweenMax.to($board.find(".acMpNowDot")[0], 0.9, { opacity: 0.25, repeat: -1, yoyo: true }); } catch (e) {}
         }
     }
+    // The server is down for the day: the board says until when instead.
+    function showDown(text) {
+        var $board = $("#acMpNow");
+        if (!$board.length) return;
+        $board.find(".acMpNowHead, .acMpNowCells").hide();
+        $board.find(".acMpNowDown").text(text).show();
+        $board.show();
+    }
     function fetchNow() {
         var m = mp();
         if (!m || typeof m.now !== "function") return;
-        m.now(serverAddress(), function (err, d) { if (!err && d) showNow(d); });
+        m.now(serverAddress(), function (err, d) {
+            if (err === "down") showDown(m.downText(d.until));
+            else if (!err && d) showNow(d);
+        });
     }
     function startNow() {
         if (nowTimer) return;
@@ -757,6 +771,7 @@
         // The space matches the whitespace between Save and Load in vanilla's
         // markup (inline-block buttons), so both rows line up.
         $pair.append($new.addClass("mainMenuButtonSmall")).append(document.createTextNode(" ")).append($b.addClass("mainMenuButtonSmall"));
+        ACM.fitMenuLabel($b[0]);
     }
 
     function wrapStartNewGame() {

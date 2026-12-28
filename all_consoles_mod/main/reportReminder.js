@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: reportReminder.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // Reminds a player who stopped making game reports. A report is the game's
@@ -192,7 +192,7 @@
         var off = el.css("overflow") === "visible" ? "-4px" : "0";
         var ring = $("<div class='acReportPulse'></div>").css({
             position: "absolute", left: off, top: off, right: off, bottom: off,
-            border: "3px solid #D32F2F", "border-radius": "6px", "pointer-events": "none",
+            border: "3px solid #D32F2F", "border-radius": $("body").hasClass("acTagMod") ? "5px" : "0", "pointer-events": "none",
             "box-sizing": "border-box"
         });
         el.append(ring);

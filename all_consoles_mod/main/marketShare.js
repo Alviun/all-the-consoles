@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: marketShare.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   1. Creates a small custom sidebar on the left edge of the screen.
@@ -515,6 +515,7 @@
         win.appendChild(title);
         win.appendChild(chartArea);
         win.appendChild(closeBtn);
+        if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { closeBtn.onclick(); });
 
         document.body.appendChild(backdrop);
         document.body.appendChild(win);
@@ -695,6 +696,7 @@
         win.appendChild(title);
         win.appendChild(chartArea);
         win.appendChild(closeBtn);
+        if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { closeBtn.onclick(); });
         document.body.appendChild(backdrop);
         document.body.appendChild(win);
 
@@ -785,12 +787,12 @@
 
         var svCanvas = document.createElement("canvas");
         svCanvas.width = FIELD_W; svCanvas.height = FIELD_H;
-        svCanvas.style.cssText = "display:block;width:100%;border-radius:4px;cursor:crosshair;";
+        svCanvas.style.cssText = "display:block;width:100%;cursor:crosshair;";
         container.appendChild(svCanvas);
 
         var hueCanvas = document.createElement("canvas");
         hueCanvas.width = FIELD_W; hueCanvas.height = HUE_H;
-        hueCanvas.style.cssText = "display:block;width:100%;border-radius:4px;margin-top:8px;margin-bottom:14px;cursor:pointer;";
+        hueCanvas.style.cssText = "display:block;width:100%;margin-top:8px;margin-bottom:14px;cursor:pointer;";
         container.appendChild(hueCanvas);
 
         var svCtx = svCanvas.getContext("2d");
@@ -988,7 +990,7 @@
         var preview = document.createElement('canvas');
         preview.width = 372;
         preview.height = 60;
-        preview.style.cssText = 'display:block;width:100%;border-radius:4px;margin-bottom:14px;';
+        preview.style.cssText = 'display:block;width:100%;margin-bottom:14px;';
         body.appendChild(preview);
         var previewCtx = preview.getContext('2d');
         function updatePreview() {

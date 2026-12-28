@@ -4,12 +4,22 @@
 [b]To play:[/b] subscribe, turn the mod on under Mods and restart the game. Your old saves work too.
 
 [img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_new.png[/img]
-[b]New in 7.3.0[/b]
+[b]New in 8.0.0[/b]
 [list]
-[*][b]Bets in multiplayer:[/b] whose next game gets the better reviews, or sells more? The winner takes the pot.
-[*][b]Press quotes:[/b] beat a friend's game and a reporter wants a quote. Your friend reads it, and can answer.
-[*][b]Nex Playground[/b] joins the list, and about 200 platform pictures are redone or cleaned up.
-[*][b]Brazilian Portuguese[/b] is now complete, just like Spanish.
+[*][b]Mod Maker:[/b] make your own consoles, topics and events inside the game, without code.
+[*][b]Russian[/b] is now complete, just like Spanish and Brazilian Portuguese.
+[*][b]FM Towns[/b] joins the list, the first home computer with a CD-ROM drive as standard.
+[*][b]A longer memory shortage:[/b] it now lasts to the end of 2028, as the real one looks set to do.
+[*][b]A cleaner look:[/b] the mod's windows now match the game's own, or TAG's if you use it.
+[/list]
+
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_mod_maker.png[/img]
+[img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/mod_maker.png[/img]
+[list]
+[*][b]No code:[/b] choose a date, a picture and a tech level. The market and the prices are worked out for you.
+[*][b]Tell a story:[/b] answers can go wrong, or lead to something new months later.
+[*][b]Quick to start:[/b] change one of the finished events, press Try it and play it in your own game.
+[*][b]Share it:[/b] put your mod on the Workshop from the same window. Players do not need All the Consoles to use it.
 [/list]
 
 [img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_multiplayer.png[/img]
@@ -72,7 +82,7 @@ Play with up to three friends in one shared market. It is in beta, so rules may 
 [*][b]Faster:[/b] pause and double speed (P and F), instant reviews and about 100 fewer clicks per game.
 [*][b]Better overview:[/b] all your games in one table, a news archive, notes and a searchable guide.
 [*][b]Easy on the eyes:[/b] dark mode, and windows that fit both 4K and small laptops.
-[*][b]Languages:[/b] all in English, Spanish and Brazilian Portuguese. Menus and more in German, French, Polish, Russian, Turkish, Czech and Chinese.
+[*][b]Languages:[/b] all in English, Spanish, Brazilian Portuguese and Russian. Menus and more in German, French, Polish, Turkish, Czech and Chinese.
 [*][b]Music:[/b] three extra tracks by Alexander Lisenkov (melodyloops.com).
 [/list]
 

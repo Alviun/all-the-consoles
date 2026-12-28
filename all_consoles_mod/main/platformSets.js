@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: platformSets.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Data and definitions for the Platform Set dropdown on the new game screen.
@@ -104,7 +104,7 @@
         "CreatiVision", "Cybiko", "Digi Casse", "digiBLAST", "Dingoo A320",
         "Electronika BK", "Entex Adventure Vision",
         "Epoch Game Pocket Computer", "Etch A Sketch Animator 2000",
-        "Evercade Series", "Fairchild Channel F", "FM-7", "FM Towns Marty", "Gamate",
+        "Evercade Series", "Fairchild Channel F", "FM-7", "FM Towns", "FM Towns Marty", "Gamate",
         "Game Wave Family Entertainment System", "game.com", "GameKing",
         "GameStick", "GCW Zero", "Genesis Nomad", "Gizmondo", "Google Stadia", "GP2X", "GP32",
         "GX4000", "HyperScan", "IM-26", "InnoTab", "Interton VC 4000",

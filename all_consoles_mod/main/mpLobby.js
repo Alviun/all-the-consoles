@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: mpLobby.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Open Rooms: the relay's list of rooms other players have opened for anyone
@@ -142,7 +142,7 @@
             if (err) {
                 last = null;
                 $host.find(".acLobbyList").empty();
-                setStatus(err === "no_lobby" ? L("This server has no room list yet.") : L("Could not reach the server."), "acLobbyErr");
+                setStatus(err === "down" ? m.downText(data.until) : err === "no_lobby" ? L("This server has no room list yet.") : L("Could not reach the server."), "acLobbyErr");
                 return;
             }
             last = data;

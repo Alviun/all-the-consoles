@@ -10,7 +10,7 @@
 .acGsBackdrop {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(102, 102, 102, 0.5);
     z-index: 9500;
 }
 
@@ -28,7 +28,7 @@
     display: block;
     text-align: center;
     -webkit-flex-shrink: 0; flex-shrink: 0;
-    margin: 8px 24px 0;
+    margin: 5px 50px 0;
     padding-bottom: 6px;
     color: #252525;
     border-bottom: 1px solid #004E8D;
@@ -37,19 +37,8 @@
 #acGameStatsOverlay .acGsTitleSub { font-size: 8pt; opacity: 0.8; margin-top: 2px; }
 
 /* Tabs */
-#acGameStatsOverlay .acGsTabs { -webkit-flex-shrink: 0; flex-shrink: 0; margin: 8px 24px 0; }
-#acGameStatsOverlay .acGsTab {
-    display: inline-block;
-    padding: 5px 16px;
-    margin-right: 6px;
-    border-radius: 4px 4px 0 0;
-    cursor: pointer;
-    background: #F9E5C5;
-    color: #212121;
-    font-weight: bold;
-    font-size: 9.5pt;
-}
-#acGameStatsOverlay .acGsTabOn { background: #FAA51A; background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%); color: #fff; }
+#acGameStatsOverlay .acGsTabs { -webkit-flex-shrink: 0; flex-shrink: 0; margin: 8px 20px 0; font-size: 11pt; font-family: 'Segoe UI', 'Open Sans', sans-serif; }
+#acGameStatsOverlay .acGsTabs li, #acGameStatsOverlay .acGsTabs a { cursor: pointer; }
 
 #acGameStatsOverlay .acGsBody {
     display: -webkit-flex; display: flex;
@@ -68,22 +57,22 @@
     padding: 2px 8px;
     margin: 0 8px 0 0;
     font-size: 10pt;
-    border: 1px solid #FFD17B;
-    border-radius: 4px;
+    border: 1px solid #b7b7b7;
     background: #fff;
     color: #212121;
 }
+body.acTagMod #acGameStatsOverlay .acGsSearch { border-radius: 5px; }
 #acGameStatsOverlay .acGsSelect {
     width: auto;
     max-width: 220px;
     height: 26px;
     margin: 0 8px 0 0;
     font-size: 10pt;
-    border: 1px solid #FFD17B;
-    border-radius: 4px;
+    border: 1px solid #b7b7b7;
     background: #fff;
     color: #212121;
 }
+body.acTagMod #acGameStatsOverlay .acGsSelect { border-radius: 5px; }
 
 /* Table */
 #acGameStatsOverlay .acGsScroll {
@@ -97,7 +86,7 @@
 #acGameStatsOverlay .acGsSortable { cursor: pointer; -webkit-user-select: none; }
 #acGameStatsOverlay .acGsRow { border-bottom: 1px solid #F0E8D0; cursor: pointer; }
 #acGameStatsOverlay .acGsRowAlt { background: #FBF1DF; }
-#acGameStatsOverlay .acGsRowSel { background: #F9CE89; }
+#acGameStatsOverlay .acGsRowSel { background: #8CE2FF; }
 #acGameStatsOverlay .acGsCell { padding: 5px 6px; vertical-align: top; }
 /* "4,2 milhões" stays on one line; the title column wraps instead. */
 #acGameStatsOverlay .acGsNum { white-space: nowrap; }
@@ -109,13 +98,13 @@
     display: inline-block;
     margin-left: 6px;
     padding: 0 5px;
-    border-radius: 3px;
     font-size: 7pt;
     font-weight: normal;
     vertical-align: 1px;
     background: #27AE60;
     color: #fff;
 }
+body.acTagMod #acGameStatsOverlay .acGsOnSale { border-radius: 3px; }
 
 /* Detail under the table */
 #acGameStatsOverlay .acGsDetail {
@@ -131,7 +120,8 @@
 #acGameStatsOverlay .acGsChart { display: block; width: 430px; height: 110px; }
 #acGameStatsOverlay .acGsSplit { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 3px 0; font-size: 9pt; }
 #acGameStatsOverlay .acGsSplitName { width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px; }
-#acGameStatsOverlay .acGsSplitTrack { -webkit-flex: 1 1 auto; flex: 1 1 auto; height: 10px; border-radius: 3px; background: #F9E5C5; overflow: hidden; }
+#acGameStatsOverlay .acGsSplitTrack { -webkit-flex: 1 1 auto; flex: 1 1 auto; height: 10px; background: #F9E5C5; overflow: hidden; }
+body.acTagMod #acGameStatsOverlay .acGsSplitTrack { border-radius: 3px; }
 #acGameStatsOverlay .acGsSplitFill { display: block; height: 100%; background: #F47A20; background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%); }
 #acGameStatsOverlay .acGsSplitVal { width: 110px; text-align: right; padding-left: 6px; white-space: nowrap; }
 #acGameStatsOverlay .acGsNote { opacity: 0.75; padding: 6px 0; }
@@ -141,48 +131,37 @@
 #acGameStatsOverlay .acGsSumGrid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-content: flex-start; align-content: flex-start; }
 #acGameStatsOverlay .acGsSumBox { width: 48%; margin: 0 2% 14px 0; box-sizing: border-box; }
 
-/* Scrollbar (Regel 4) */
-#acGameStatsOverlay .acGsScroll::-webkit-scrollbar { width: 10px; }
-#acGameStatsOverlay .acGsScroll::-webkit-scrollbar-track { background: #F9E5C5; border-radius: 5px; margin: 2px; }
-#acGameStatsOverlay .acGsScroll::-webkit-scrollbar-thumb { background: #F9CE89; border-radius: 5px; }
-
 /* ── ACM dark ── */
 body.ac-dark-mode #acGameStatsOverlay { color: #ddd5b5; background-color: #201d15; border-color: #7a5c12; }
 body.ac-dark-mode #acGameStatsOverlay .acGsTitle { color: #ddd5b5; border-bottom-color: #1b4878; }
-body.ac-dark-mode #acGameStatsOverlay .acGsTab { background: #2c271c; color: #ddd5b5; }
-body.ac-dark-mode #acGameStatsOverlay .acGsTabOn { background: #7a5c12; background-image: none; color: #fff3cf; }
 body.ac-dark-mode #acGameStatsOverlay .acGsSearch,
-body.ac-dark-mode #acGameStatsOverlay .acGsSelect { background: #2c271c; color: #ddd5b5; border-color: #7a5c12; }
+body.ac-dark-mode #acGameStatsOverlay .acGsSelect { background: #2c271c; color: #ddd5b5; border-color: #5a5040; }
 body.ac-dark-mode #acGameStatsOverlay .acGsHead { background: #201d15; border-bottom-color: #7a5c12; }
 body.ac-dark-mode #acGameStatsOverlay .acGsTh { color: #ddd5b5; }
 body.ac-dark-mode #acGameStatsOverlay .acGsRow { border-bottom-color: rgba(122, 92, 18, 0.35); }
 body.ac-dark-mode #acGameStatsOverlay .acGsRowAlt { background: rgba(255, 255, 255, 0.03); }
-body.ac-dark-mode #acGameStatsOverlay .acGsRowSel { background: rgba(139, 105, 20, 0.35); }
+body.ac-dark-mode #acGameStatsOverlay .acGsRowSel { background: #0e2e45; color: #a0d0ec; }
 body.ac-dark-mode #acGameStatsOverlay .acGsMuted { color: #b8aa85; opacity: 1; }
 body.ac-dark-mode #acGameStatsOverlay .acGsBest { color: #e8c06a; }
 body.ac-dark-mode #acGameStatsOverlay .acGsLoss { color: #e57368; }
 body.ac-dark-mode #acGameStatsOverlay .acGsDetail { border-top-color: #7a5c12; }
 body.ac-dark-mode #acGameStatsOverlay .acGsSplitTrack { background: #2c271c; }
 body.ac-dark-mode #acGameStatsOverlay .acGsSplitFill { background: #e8c06a; background-image: none; }
-body.ac-dark-mode #acGameStatsOverlay .acGsScroll::-webkit-scrollbar-track { background: #2c271c; }
-body.ac-dark-mode #acGameStatsOverlay .acGsScroll::-webkit-scrollbar-thumb { background: #7a5c12; }
 
 /* ── TAG light (frame in tagTheme.css) ── */
 body.acTagMod #acGameStatsOverlay { font-size: .8rem; }
 body.acTagMod #acGameStatsOverlay .acGsTitle {
     margin: 0;
-    padding: 12px 20px;
+    padding: 15px 20px 12px;
     color: #4c5660;
-    border-bottom: 2px solid #bdc0c2;
-    box-shadow: inset 0 -1px 0 #fff;
+    border-bottom: 1px solid #bdc0c2;
+    box-shadow: 0 1px 0 #fff;
 }
 body.acTagMod #acGameStatsOverlay .acGsTitleMain { font-family: 'Roboto', 'Open Sans', sans-serif; font-size: 1.1rem; font-weight: 600; line-height: normal; letter-spacing: 0; }
 body.acTagMod #acGameStatsOverlay .acGsTitleSub { color: #8a9398; opacity: 1; font-size: .7rem; }
-body.acTagMod #acGameStatsOverlay .acGsTabs { margin: 8px 20px 0; }
-body.acTagMod #acGameStatsOverlay .acGsTab { background: #e5eef3; color: #4c5660; border-radius: 5px 5px 0 0; font-weight: 600; }
-body.acTagMod #acGameStatsOverlay .acGsTabOn { background: #00aeef; background-image: -webkit-linear-gradient(top, #6dcff6 0%, #00aeef 100%); color: #fff; }
+body.acTagMod #acGameStatsOverlay .acGsTabs { margin: 0; font-family: 'Roboto', 'Open Sans', sans-serif; }
 body.acTagMod #acGameStatsOverlay .acGsSearch,
-body.acTagMod #acGameStatsOverlay .acGsSelect { border: 0; border-radius: 5px; background: #fff; color: #4c5660; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+body.acTagMod #acGameStatsOverlay .acGsSelect { border: 0; border-radius: 5px; background: #fff; color: #4c5660; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); font-weight: 600; outline: none; }
 body.acTagMod #acGameStatsOverlay .acGsHead { background: #e5eef3; border-bottom-color: #bdc0c2; }
 body.acTagMod #acGameStatsOverlay .acGsTh { color: #4c5660; }
 body.acTagMod #acGameStatsOverlay .acGsRow { border-bottom-color: #d0d3d5; }
@@ -193,15 +172,11 @@ body.acTagMod #acGameStatsOverlay .acGsBest { color: #c8a84b; }
 body.acTagMod #acGameStatsOverlay .acGsDetail { border-top-color: #bdc0c2; }
 body.acTagMod #acGameStatsOverlay .acGsSplitTrack { background: #d0d3d5; }
 body.acTagMod #acGameStatsOverlay .acGsSplitFill { background: #00aeef; background-image: -webkit-linear-gradient(top, #6dcff6 0%, #00aeef 100%); }
-body.acTagMod #acGameStatsOverlay .acGsScroll::-webkit-scrollbar-track { background: #e5eef3; }
-body.acTagMod #acGameStatsOverlay .acGsScroll::-webkit-scrollbar-thumb { background: #bdc0c2; }
 
 /* ── TAG dark ── */
-body.acTagMod.dark-mode #acGameStatsOverlay .acGsTitle { color: #c1cedf; border-bottom-color: #34313d; box-shadow: inset 0 -1px 0 #5a5d63; }
-body.acTagMod.dark-mode #acGameStatsOverlay .acGsTab { background: #363940; color: #c1cedf; }
-body.acTagMod.dark-mode #acGameStatsOverlay .acGsTabOn { background: #00aeef; background-image: -webkit-linear-gradient(top, #6dcff6 0%, #00aeef 100%); color: #fff; }
+body.acTagMod.dark-mode #acGameStatsOverlay .acGsTitle { color: #c1cedf; border-bottom-color: #34313d; box-shadow: 0 1px 0 #5a5d63; }
 body.acTagMod.dark-mode #acGameStatsOverlay .acGsSearch,
-body.acTagMod.dark-mode #acGameStatsOverlay .acGsSelect { background: #2c2f35; color: #c1cedf; }
+body.acTagMod.dark-mode #acGameStatsOverlay .acGsSelect { background: #565b65; color: #c1cedf; }
 body.acTagMod.dark-mode #acGameStatsOverlay .acGsHead { background: #363940; border-bottom-color: #5a5d63; }
 body.acTagMod.dark-mode #acGameStatsOverlay .acGsTh { color: #c1cedf; }
 body.acTagMod.dark-mode #acGameStatsOverlay .acGsRow { border-bottom-color: #232323; }
@@ -212,5 +187,3 @@ body.acTagMod.dark-mode #acGameStatsOverlay .acGsLoss { color: #e57368; }
 body.acTagMod.dark-mode #acGameStatsOverlay .acGsDetail { border-top-color: #5a5d63; }
 body.acTagMod.dark-mode #acGameStatsOverlay .acGsSplitTrack { background: #2c2f35; }
 body.acTagMod.dark-mode #acGameStatsOverlay .acGsSplitFill { background: #6dcff6; background-image: none; }
-body.acTagMod.dark-mode #acGameStatsOverlay .acGsScroll::-webkit-scrollbar-track { background: #2c2f35; }
-body.acTagMod.dark-mode #acGameStatsOverlay .acGsScroll::-webkit-scrollbar-thumb { background: #50545c; }

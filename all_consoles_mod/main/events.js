@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: events.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // PURPOSE:
 //   Defines custom in-game events and interactive notifications.
@@ -163,10 +163,10 @@
 //      20b. allconsoles2026-ram-price-surge (30/5/1)
 //           DRAM prices spike. Activates ramCrisisActive -> +20% devCost multiplier.
 //      20c. allconsoles2026-ram-stockpile-choice (30/7/1)
-//           Player choice: stockpile 24M (ends the crisis for the studio) or ride it out (+20K fans).
+//           Player choice: stockpile 29M (ends the crisis for the studio) or ride it out (+20K fans).
 //      20e. allconsoles2026-ram-worst-year (30/11/3)
 //           2027, the tightest year. Sets ramCrisisWorst -> +30% while the crisis lasts.
-//      20d. allconsoles2026-ram-resolution (31/8/3)
+//      20d. allconsoles2026-ram-resolution (31/11/3)
 //           Resolution. Stockpile -> 35% refund. Ride-out -> +50K fans. Ends multiplier.
 //
 //  21. PLATFORM DISCONTINUED MID-DEVELOPMENT (weekProceeded hook)
@@ -2002,7 +2002,11 @@
             // Use vanilla's own mid-dev check (same as firstAdultGame event)
             if (!company.isGameProgressBetween(0.35, 0.9)) return false;
             var title = company.currentGame.title || "";
-            return title.indexOf("Game #") === 0;
+            if (title.indexOf("Game #") === 0) return true;
+            // The game fills in its default title in the player's language
+            // ("Игра №1", "Juego#1"): the same words and nothing but a number.
+            var own = "Game #".localize("followed by number");
+            return !!own && title.indexOf(own) === 0 && /^\s*\d+$/.test(title.slice(own.length));
         },
         getNotification: function (company) {
             if (!company.flags) company.flags = {};
@@ -4065,20 +4069,21 @@
     // ─── RAM CRISIS CHAIN (5 events) ─────────────────────────────────────────
     // AI-driven memory supply pressure from late 2025. Conventional DRAM
     // contract prices rose every quarter from 4Q25 (+45-50 %, +93-98 % in 1Q26,
-    // still +10-15 % forecast for 4Q26); the makers call 2027 the tightest
-    // year, and Micron, Citi and Bernstein see relief only during 2028, when
-    // the new fabs (SK hynix M15X, Micron Idaho, Samsung P5) produce in volume.
+    // +10-15 % in 4Q26, +3-8 % forecast for 1Q27). Micron and Samsung expect
+    // tight supply through all of 2028, SK hynix until 2030, while TrendForce
+    // sees prices level out in late 2027 and fall during 2028, when the new
+    // fabs (SK hynix M15X, Micron Idaho, Samsung P5) produce in volume. The
+    // crisis therefore ends with 2028.
     // Dates: 30/4/1 Oct 2025, 30/5/1 Dec 2025, 30/7/1 Apr 2026, 30/11/3 Jan
-    // 2027, 31/8/3 mid-2028. Development costs rise by RAM_FACTOR, from the
+    // 2027, 31/11/3 end of 2028. Development costs rise by RAM_FACTOR, from the
     // start of 2027 by RAM_WORST_FACTOR (getDevCost patch in code_after.js;
     // the rivals' size cost in rivals.js).
     // ─────────────────────────────────────────────────────────────────────────
     var RAM_FACTOR = 1.2, RAM_WORST_FACTOR = 1.3;
-    var RAM_WORST_DATE = "30/11/3", RAM_END_DATE = "31/8/3";
-    // 24M: roughly what the extra cost of riding the crisis out adds over the
-    // large games of a crisis that runs from 30/7/1 to 31/8/3 (12M covered
-    // the earlier end at 30/10/1).
-    var RAM_STOCKPILE_COST = 24000000;
+    var RAM_WORST_DATE = "30/11/3", RAM_END_DATE = "31/11/3";
+    // 29M: roughly what the extra cost of riding the crisis out adds over the
+    // large games of a crisis that runs from 30/7/1 to 31/11/3.
+    var RAM_STOCKPILE_COST = 29000000;
     // The player pays while ramCrisisActive; a stockpile ends it early for the
     // studio. The rivals (market) keep paying until the crisis ends for all.
     window.ACM = window.ACM || {};
@@ -4194,8 +4199,8 @@
     });
 
     // Event 20e: The worst year (start of 2027). The memory makers expect the
-    // tightest supply ever in 2027, and Microsoft expects console memory to
-    // double in price again by the autumn of 2027. Raises the multiplier from
+    // tightest supply ever in 2027; contract prices still rise, but by less
+    // each quarter. Raises the multiplier from
     // RAM_FACTOR to RAM_WORST_FACTOR until the crisis ends.
     GDT.addEvent({
         id: "allconsoles2026-ram-worst-year",
@@ -4210,7 +4215,7 @@
         getNotification: function (company) {
             if (!company.flags) company.flags = {};
             company.flags.ramCrisisWorst = true;
-            var text = "The memory makers have warned that this year will be the tightest in the industry's history. Their new factories will not produce in volume before 2028, most of this year's output was sold before it was made, and console makers expect memory prices to double again before the autumn.".localize();
+            var text = "The memory makers have warned that this year will be the tightest in the industry's history. Their new factories will not produce in volume before 2028, and most of this year's output was sold before it was made. Memory prices are climbing more slowly than last year, but they are still climbing.".localize();
             if (company.flags.ramStockpiled) {
                 text += "\n\n" + "Your stockpile keeps your own costs where they are. Your rivals are not so lucky.".localize();
             } else {
@@ -4262,11 +4267,11 @@
             if (company.flags.ramStockpiled) {
                 var refund = ACM.luck.pay(Math.round((company.flags.ramStockpileCost || RAM_STOCKPILE_COST) * 0.35 / 1000) * 1000, company, 1000);
                 company.adjustCash(refund, "surplus memory sold".localize());
-                text = "New memory factories in Korea and the United States are finally producing in volume, and memory prices have started to fall for the first time in almost three years. A broker has found buyers for the unused portion of your memory stockpile, recouping {0}. Your studio no longer needs its crisis measures.".localize().format(UI.getShortNumberString(refund));
+                text = "New memory factories in Korea and the United States are finally producing in volume, and memory prices have started to fall for the first time in more than three years. A broker has found buyers for the unused portion of your memory stockpile, recouping {0}. Your studio no longer needs its crisis measures.".localize().format(UI.getShortNumberString(refund));
                 button = "Vindication.";
             } else {
                 company.adjustFans(50000);
-                text = "New memory factories in Korea and the United States are finally producing in volume, and memory prices have started to fall for the first time in almost three years. After two years of higher infrastructure costs, your studio's costs are finally back to normal. You held the line on game prices throughout the squeeze, and the goodwill has stuck. Your studio now has a reputation for standing by customers when it would have been easy to pass the costs on.".localize();
+                text = "New memory factories in Korea and the United States are finally producing in volume, and memory prices have started to fall for the first time in more than three years. After years of higher infrastructure costs, your studio's costs are finally back to normal. You held the line on game prices throughout the squeeze, and the goodwill has stuck. Your studio now has a reputation for standing by customers when it would have been easy to pass the costs on.".localize();
                 button = "Authentic wins.";
             }
 

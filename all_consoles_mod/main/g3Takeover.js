@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: g3Takeover.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // The end of G3. E3, the convention G3 stands for, was cancelled in 2020,

@@ -10,7 +10,7 @@
 #acNotesBackdrop {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(102, 102, 102, 0.5);
     z-index: 9998;
 }
 
@@ -70,7 +70,7 @@
     display: flex;
     height: 62vh;
     margin: 10px 14px 0;
-    border: 1px solid rgba(0, 78, 141, 0.25);
+    border: 1px solid #FFD17B;
 }
 
 /* ─── LEFT PANE: NEW-NOTE BOX + LIST ─────────────────────────── */
@@ -79,31 +79,34 @@
     display: flex;
     flex-direction: column;
     background: rgba(0, 0, 0, 0.03);
-    border-right: 1px solid rgba(0, 78, 141, 0.25);
+    border-right: 1px solid #FFD17B;
 }
 
 .acNotesNewBox {
     flex: none;
     margin: 8px;
-    padding: 11px 8px;
+    padding: 8px;
     text-align: center;
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
-    font-size: 10.5pt;
-    font-weight: bold;
-    color: #9a6a00;
-    background: rgba(255, 209, 123, 0.25);
-    border: 2px dashed #FFD17B;
-    border-radius: 4px;
+    font-size: 12pt;
+    font-weight: normal;
+    color: black;
+    background: white;
+    border: 1px solid #b7b7b7;
     cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
 }
+body.acTagMod .acNotesNewBox { border-radius: 5px; color: #4c5660; background: linear-gradient(to bottom, #f2f2f2 0%, #e5eef3 100%); border: 0; font-size: .8rem; font-weight: 600; padding: 10px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); }
 
     .acNotesNewBox:hover {
-        background: rgba(255, 209, 123, 0.5);
-    }
+    background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
+}
 
     .acNotesNewBox:active {
-        background: rgba(255, 209, 123, 0.7);
-    }
+    background-image: -webkit-linear-gradient(top left, #ededed 0%, #fff 100%);
+    color: #999;
+}
 
 .acNotesRows {
     flex: 1;
@@ -118,9 +121,9 @@
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
     font-size: 10.5pt;
     color: #212121;
-    padding: 5px 8px 5px 15px;
+    padding: 5px 4px 5px 15px;
     cursor: pointer;
-    border-left: 3px solid transparent;
+    border-right: 8px solid transparent;
 }
 
     .acNotesRow:hover {
@@ -128,11 +131,10 @@
     }
 
     .acNotesRowActive {
-        background: rgba(255, 209, 123, 0.6);
-        border-left-color: #FFD17B;
-        color: #111;
-        font-weight: bold;
-    }
+        background: #8CE2FF;
+        color: #212121;
+        border-right-color: #4E7E8E;
+}
 
 .acNotesRowLabel {
     flex: 1;
@@ -156,8 +158,8 @@
     color: #c0392b;
     opacity: 0;
     cursor: pointer;
-    border-radius: 3px;
 }
+body.acTagMod .acNotesDelBtn { border-radius: 5px; }
 
     .acNotesRow:hover .acNotesDelBtn {
         opacity: 0.7;
@@ -200,11 +202,10 @@
     font-size: 12pt;
     font-weight: bold;
     border: 1px solid #b7b7b7;
-    border-radius: 3px;
     background: #fff;
     color: #212121;
-    outline: none;
 }
+body.acTagMod .acNotesTitleInput { border-radius: 5px; }
 
 .acNotesBodyArea {
     flex: 1;
@@ -215,12 +216,11 @@
     font-size: 10.5pt;
     line-height: 1.5;
     border: 1px solid #b7b7b7;
-    border-radius: 3px;
     background: #fff;
     color: #212121;
-    outline: none;
     resize: none;
 }
+body.acTagMod .acNotesBodyArea { border-radius: 5px; }
 
 .acNotesEmpty {
     margin: auto;
@@ -236,29 +236,27 @@
 #acNotesWindow .acCloseBtn {
     display: block;
     width: 200px;
-    height: 38px;
+    height: 46px;
     margin: 10px auto 14px;
     outline: none;
     cursor: pointer;
-    font-size: 14pt;
+    font-size: 16pt;
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
-    line-height: 38px;
+    line-height: 46px;
     text-align: center;
     box-shadow: 0 1px 2px rgba(0,0,0,0.2);
     color: black;
     border: solid 1px #b7b7b7;
     background: white;
-    background-image: -webkit-linear-gradient(top left, #fff 0%, #ededed 100%);
+    background-image: -webkit-linear-gradient(top, #FAA51A 0%, #F47A20 100%);
 }
 
     #acNotesWindow .acCloseBtn:hover {
-        background: #ededed;
-        background-image: -webkit-linear-gradient(top left, #fff 0%, #dcdcdc 100%);
+        background-image: -webkit-linear-gradient(top, #FFC561 0%, #FF8000 100%);
     }
 
     #acNotesWindow .acCloseBtn:active {
-        color: #999;
-        background-image: -webkit-linear-gradient(top left, #ededed 0%, #fff 100%);
+        background-image: -webkit-linear-gradient(top, #FFE563 0%, #FF8000 100%);
     }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -273,14 +271,9 @@ body.acTagMod .acNotesBody {
     border-color: #d0d3d5;
 }
 
-body.acTagMod .acNotesNewBox {
-    color: #1f6391;
-    background: rgba(168, 216, 234, 0.3);
-    border-color: #2980b9;
-}
 
     body.acTagMod .acNotesNewBox:hover {
-        background: rgba(168, 216, 234, 0.55);
+        background: linear-gradient(#cff0ff, #bdecff);
     }
 
 body.acTagMod .acNotesRow {
@@ -295,9 +288,9 @@ body.acTagMod .acNotesRow {
     body.acTagMod .acNotesRowActive {
         background: linear-gradient(to bottom, #cff0ff 0%, #bdecff 100%);
         background-image: -webkit-linear-gradient(top, #cff0ff 0%, #bdecff 100%);
-        border-left-color: #00aeef;
         color: #4c5660;
-    }
+        border-right-color: transparent;
+}
 
 /* Mirrors TAG forms.css input[type=text] (border 0, 5px radius, soft
    shadow, slate text) so the textarea matches the title input above it,
@@ -309,6 +302,7 @@ body.acTagMod .acNotesBodyArea {
     border-radius: 5px;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
     color: #4c5660;
+    outline: none;
 }
 
 body.acTagMod .acNotesEmpty {
@@ -328,13 +322,12 @@ body.acTagMod.dark-mode .acNotesBody {
 }
 
 body.acTagMod.dark-mode .acNotesNewBox {
-    color: #7fc4ef;
-    background: rgba(0, 150, 220, 0.15);
-    border-color: #4aa3df;
+    color: #c1cedf;
+    background: linear-gradient(to bottom, #50545c 0%, #40434a 100%);
 }
 
     body.acTagMod.dark-mode .acNotesNewBox:hover {
-        background: rgba(0, 150, 220, 0.3);
+        background: linear-gradient(#5f646e, #4c5058);
     }
 
 body.acTagMod.dark-mode .acNotesRow {
@@ -349,14 +342,12 @@ body.acTagMod.dark-mode .acNotesRow {
     body.acTagMod.dark-mode .acNotesRowActive {
         background: linear-gradient(to bottom, #50545c 0%, #40434a 100%);
         background-image: -webkit-linear-gradient(top, #50545c 0%, #40434a 100%);
-        border-left-color: #00aeef;
         color: #c1cedf;
     }
 
 body.acTagMod.dark-mode .acNotesTitleInput,
 body.acTagMod.dark-mode .acNotesBodyArea {
-    background: #2b2e34;
-    border-color: #232323;
+    background: rgba(255, 255, 255, 0.1);
     color: #c1cedf;
 }
 

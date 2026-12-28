@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: gameStats.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 //
 // "Your Games": statistics to compare releases, see what earned the most and
@@ -162,7 +162,7 @@
         // Self-centring under CSS zoom, as the Industry Overview (percent
         // offsets are not scaled by zoom, px lengths are).
         win.style.cssText = "position:fixed;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);" +
-            "width:" + W + "px;z-index:9501;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow:hidden";
+            "width:" + W + "px;z-index:9501;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column";
 
         var totalRev = 0, totalProfit = 0;
         all.forEach(function (x) { totalRev += x.rev; totalProfit += x.profit; });
@@ -182,16 +182,24 @@
         title.appendChild(tl);
 
         var tabs = document.createElement("div");
-        tabs.className = "acGsTabs";
-        var tabGames = document.createElement("span"), tabSum = document.createElement("span");
-        tabGames.className = "acGsTab"; tabGames.textContent = L("Games");
-        tabSum.className = "acGsTab"; tabSum.textContent = L("Summary");
-        tabs.appendChild(tabGames); tabs.appendChild(tabSum);
+        // The classes jQuery UI gives the tabs in the game's Mods and Settings
+        // windows, so the game, the mod's dark mode and TAG paint these too.
+        tabs.className = "acGsTabs ui-tabs ui-widget ui-widget-content";
+        var tabList = document.createElement("ul");
+        tabList.className = "ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header";
+        var tabGames = document.createElement("li"), tabSum = document.createElement("li");
+        [[tabGames, "Games"], [tabSum, "Summary"]].forEach(function (t) {
+            t[0].appendChild(document.createElement("a")).textContent = L(t[1]);
+            tabList.appendChild(t[0]);
+        });
+        tabs.appendChild(tabList);
+        function tabClass(on) { return "acGsTab ui-state-default ui-corner-top" + (on ? " acGsTabOn ui-tabs-selected ui-state-active" : ""); }
 
         var body = document.createElement("div");
         body.className = "acGsBody";
 
         win.appendChild(title); win.appendChild(tabs); win.appendChild(body); win.appendChild(xBtn);
+        if (window.ACM && ACM.addCloseX) ACM.addCloseX(win, function () { xBtn.onclick(); });
         document.body.appendChild(backdrop);
         document.body.appendChild(win);
 
@@ -216,13 +224,13 @@
             if (e.target && e.target.tagName === "INPUT" && win.contains(e.target)) e.stopPropagation();
         }
         document.addEventListener("keydown", onKey, true);
-        xBtn.onclick = close;
+        xBtn.onclick = function () { try { Sound.click(); } catch (e) {} close(); };
         backdrop.onclick = close;
 
         function setTab(t) {
             tab = t;
-            tabGames.className = "acGsTab" + (t === "games" ? " acGsTabOn" : "");
-            tabSum.className = "acGsTab" + (t === "summary" ? " acGsTabOn" : "");
+            tabGames.className = tabClass(t === "games");
+            tabSum.className = tabClass(t === "summary");
             body.innerHTML = "";
             if (!all.length) {
                 var empty = document.createElement("div");

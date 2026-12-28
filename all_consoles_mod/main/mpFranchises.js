@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: mpFranchises.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // The award show of the Franchises add-on, with the other studios of a
 // multiplayer room among the nominees.

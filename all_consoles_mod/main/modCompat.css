@@ -16,7 +16,7 @@
     z-index: 99999;
     pointer-events: auto;
     isolation: isolate;
-    width: 290px;
+    width: 300px;
     /* Cap the height so the panel stays on screen when many mods are
        flagged. overflow-y:auto adds an inline scrollbar; overflow-x:hidden
        prevents long mod names from triggering a horizontal scroll. */
@@ -27,26 +27,25 @@
        other ACM panels (marketShare, helpGuide). Pure white clashes with
        GDT's tinted aesthetic and stands out as too bright. */
     background: #FFF9EF;
-    border: 2px solid #FFD17B;
-    border-radius: 6px;
-    padding: 14px 16px;
-    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+    border: 5px solid #FFD17B;
+    padding: 8px 12px 12px;
     font-family: 'Segoe UI', 'Open Sans', sans-serif;
     color: #252525;
     box-sizing: border-box;
 }
+body.acTagMod #acModCompatPanel { border-radius: 5px; }
 
 .acModCompatTitle {
-    font-size: 11pt;
+    font-size: 14pt;
     font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.02em;
     color: #252525;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-    padding-bottom: 6px;
-    margin-bottom: 4px;
+    border-bottom: 1px solid #004E8D;
+    padding-bottom: 4px;
     display: flex;
     align-items: center;
+    justify-content: center;
+    margin: 0 10px 6px;
 }
 
 .acModCompatLogo {
@@ -58,18 +57,18 @@
 }
 
 .acModCompatSubtitle {
-    font-size: 8.5pt;
+    font-size: 9.5pt;
     color: #212121;
     opacity: 0.7;
-    font-style: italic;
     margin-bottom: 10px;
+    text-align: center;
 }
 
 .acModCompatRow {
-    border-radius: 4px;
     padding: 9px 11px;
     margin-bottom: 8px;
 }
+body.acTagMod .acModCompatRow { border-radius: 5px; }
 
 #acModCompatPanel .acModCompatRow:last-child,
 #acModCompatPanel .acModCompatReload:last-child {
@@ -94,15 +93,13 @@
 
 .acModCompatBadge {
     float: right;
-    font-size: 7.5pt;
+    font-size: 8pt;
     font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     padding: 1px 6px;
-    border-radius: 3px;
     line-height: 1.5;
     margin-top: 1px;
 }
+body.acTagMod .acModCompatBadge { border-radius: 3px; }
 
 .acModCompatBadge-on {
     background: rgba(46, 204, 113, 0.18);
@@ -122,12 +119,10 @@
 .acModCompatReload {
     margin-top: 2px;
     margin-bottom: 12px;
-    padding: 10px 14px;
+    padding: 8px 14px;
     text-align: center;
-    font-size: 10pt;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: 12pt;
+    font-weight: normal;
     /* Vanilla .orangeButton values (layout.css): black text, 1px #b7b7b7
        border, #FAA51A to #F47A20 gradient, square corners. */
     color: black;
@@ -268,12 +263,11 @@ body.ac-dark-mode #acModCompatPanel:not(.acTagMod) {
     background: #201d15;
     border-color: #7a5c12;
     color: #ddd5b5;
-    box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.55);
 }
 
 body.ac-dark-mode #acModCompatPanel:not(.acTagMod) .acModCompatTitle {
     color: #ddd5b5;
-    border-bottom-color: rgba(255, 220, 150, 0.18);
+    border-bottom-color: #1b4878;
 }
 
 body.ac-dark-mode #acModCompatPanel:not(.acTagMod) .acModCompatSubtitle {
@@ -315,15 +309,15 @@ body.ac-dark-mode #acModCompatPanel:not(.acTagMod) .acModCompatBadge-off {
 }
 
 body.ac-dark-mode #acModCompatPanel:not(.acTagMod) .acModCompatReload {
-    background: linear-gradient(135deg, #4a3a18 0%, #2c220e 100%);
-    background-image: -webkit-linear-gradient(135deg, #4a3a18 0%, #2c220e 100%);
-    border-color: #7a5c12;
-    color: #ddd5b5;
+    background: #c04f00;
+    background-image: -webkit-linear-gradient(top, #d45800 0%, #a04200 100%);
+    border-color: #8a3800;
+    color: #fff5e0;
 }
 
     body.ac-dark-mode #acModCompatPanel:not(.acTagMod) .acModCompatReload:hover {
-        background: linear-gradient(135deg, #5a4720 0%, #3a2c14 100%);
-        background-image: -webkit-linear-gradient(135deg, #5a4720 0%, #3a2c14 100%);
+        background: #e07000;
+        background-image: -webkit-linear-gradient(top, #f08010 0%, #c86000 100%);
     }
 
 /* ─── TAG mod (light) ───────────────────────────────────────── */
@@ -339,11 +333,19 @@ body.ac-dark-mode #acModCompatPanel:not(.acTagMod) .acModCompatReload {
        so anchoring the panel to wrapper.top puts it level with that X. Drop
        the panel 30px so it sits below the close button instead. */
     margin-top: 30px;
+    padding: 0 10px 10px;
 }
 
 #acModCompatPanel.acTagMod .acModCompatTitle {
     color: #4c5660;
-    border-bottom-color: rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid #bdc0c2;
+    box-shadow: 0 1px 0 #fff;
+    justify-content: flex-start;
+    margin: 0 -10px 8px;
+    padding: 10px 15px;
+    font-size: 1rem;
+    font-weight: normal;
+    letter-spacing: 0;
 }
 
 #acModCompatPanel.acTagMod .acModCompatSubtitle {
@@ -381,7 +383,8 @@ body.dark-mode #acModCompatPanel.acTagMod {
 
 body.dark-mode #acModCompatPanel.acTagMod .acModCompatTitle {
     color: #c1cedf;
-    border-bottom-color: rgba(255, 255, 255, 0.08);
+    border-bottom-color: #34313d;
+    box-shadow: 0 1px 0 #5a5d63;
 }
 
 body.dark-mode #acModCompatPanel.acTagMod .acModCompatSubtitle {
@@ -420,6 +423,9 @@ body.dark-mode #acModCompatPanel.acTagMod .acModCompatBadge-off {
     color: #eceff1;
     text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    font-size: .8rem;
+    font-weight: 600;
 }
 
     #acModCompatPanel.acTagMod .acModCompatReload:hover {
@@ -439,26 +445,10 @@ body.dark-mode #acModCompatPanel.acTagMod .acModCompatReload {
         background-image: -webkit-linear-gradient(top, #6dcff6 0%, #00aeef 100%);
     }
 
-
-/* Scrollbar: the panel scrolls inside its own rounded box, and Chromium 30
-   clips a default scrollbar thumb against the rounded corners (the right
-   edge gets cut and a painted sliver sticks at the top). An explicit
-   scrollbar with a track margin keeps the thumb clear of both corners. */
-#acModCompatPanel::-webkit-scrollbar { width: 8px; }
-#acModCompatPanel::-webkit-scrollbar-track { background: transparent; margin: 8px 0; }
-#acModCompatPanel::-webkit-scrollbar-thumb { background: #e0cf9e; border-radius: 4px; }
-#acModCompatPanel::-webkit-scrollbar-thumb:hover { background: #d4bf82; }
-body.ac-dark-mode #acModCompatPanel:not(.acTagMod)::-webkit-scrollbar-thumb { background: #7a5c12; }
-#acModCompatPanel.acTagMod::-webkit-scrollbar-thumb { background: #b2b2b2; }
-#acModCompatPanel.acTagMod::-webkit-scrollbar-thumb:hover { background: #a0a0a0; }
-body.dark-mode #acModCompatPanel.acTagMod::-webkit-scrollbar-thumb { background: #50545c !important; }
-body.dark-mode #acModCompatPanel.acTagMod::-webkit-scrollbar-thumb:hover { background: #5c616a !important; }
-
 /* ─── Red-mod warning window (modCompat.js showRedModWarning) ───────────── */
 /* A gdDialog on vanilla's .windowBorder/.windowTitle and the game's button  */
 /* classes, so all four modes colour it; text colour is inherited. Geometry  */
-/* only, plus the list's scrollbar per mode (Chromium 30 needs explicit      */
-/* styling; flexbox has no gap, so the buttons use margins).                 */
+/* only (flexbox has no gap in Chromium 30, so the buttons use margins).      */
 #acRedModWarn .acRedModBody { width: 600px; padding: 4px 24px 16px; line-height: 1.45; font-size: 12pt; }
 #acRedModWarn .acRedModBody p { margin: 8px 0; }
 #acRedModWarn .acRedModList { max-height: 300px; overflow-y: auto; margin: 6px 0 0; padding-right: 8px; }
@@ -498,9 +488,3 @@ body.acTagMod #acRedModWarn .acRedModBtns .baseButton { height: auto; padding: 1
 #acFloppyBubble .acFloppyDot { position: absolute; left: 2px; top: 0.45em; width: 12px; height: 12px; border-radius: 50%;
     background: #2F6FE0; box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.35), inset 2px 2px 3px rgba(255, 255, 255, 0.6); }
 #acRedModWarn .acRedModBtns .acRedModPlayHeld { opacity: 0.45; pointer-events: none; -webkit-filter: grayscale(1); }
-#acRedModWarn .acRedModList::-webkit-scrollbar { width: 8px; }
-#acRedModWarn .acRedModList::-webkit-scrollbar-track { background: transparent; margin: 4px 0; }
-#acRedModWarn .acRedModList::-webkit-scrollbar-thumb { background: #F9CE89; border-radius: 4px; }
-body.ac-dark-mode #acRedModWarn .acRedModList::-webkit-scrollbar-thumb { background: #7a5c12; }
-body.acTagMod #acRedModWarn .acRedModList::-webkit-scrollbar-thumb { background: #b2b2b2; }
-body.acTagMod.dark-mode #acRedModWarn .acRedModList::-webkit-scrollbar-thumb { background: #50545c; }

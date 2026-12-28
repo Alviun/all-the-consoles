@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: engineDesignFit.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 7.3.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
 // ******************************************************************************************
 // Fit between a game and its design options (rules in engineDesignData.js).
 //
