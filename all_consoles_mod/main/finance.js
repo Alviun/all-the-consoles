@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: finance.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 //
 // Money trouble and office offers. Vanilla can bankrupt a studio right after

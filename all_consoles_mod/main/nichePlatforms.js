@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: nichePlatforms.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // Niche Platform Incentives — 4-layer risk-reward system that makes platforms
 // with < 6% market share attractive strategic targets.

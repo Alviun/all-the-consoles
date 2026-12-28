@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: tagTheme.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // PURPOSE:
 //   Loads tagTheme.css, the shared TAG-mod theming for the mod's centered modal

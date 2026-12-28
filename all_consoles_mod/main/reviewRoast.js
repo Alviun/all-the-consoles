@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: reviewRoast.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 //
 // Review roast: an easter egg for the rare review where one outlet scores a

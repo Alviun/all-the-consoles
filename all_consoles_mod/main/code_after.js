@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: code_after.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // PURPOSE:
 //   Vanilla-facing layer of the mod. Overrides the ~28 vanilla consoles (real
@@ -263,7 +263,7 @@
                         }
                     } catch (e2) {}
                     CustomAlert.warn(
-                        "ACM (All the Consoles v8.0.0): getPlatformsOnMarket threw.\n\n" +
+                        "ACM (All the Consoles v8.0.1): getPlatformsOnMarket threw.\n\n" +
                         "Message: " + (e && e.message ? e.message : e) + "\n\n" +
                         "Stack: " + (e && e.stack ? e.stack : "(no stack)") + "\n\n" +
                         "licencedPlatforms snapshot: " + ids.join(" | ")

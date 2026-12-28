@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: gameStats.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 //
 // "Your Games": statistics to compare releases, see what earned the most and

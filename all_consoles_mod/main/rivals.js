@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: rivals.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // Rival Studio system: 6 AI studios, drawn from 7 per game, compete with the player across
 // the whole game timeline; the one left out may enter later when a studio has left.

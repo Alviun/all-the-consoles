@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: darkMode.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // PURPOSE:
 //   Dark Mode + the mod's Settings tab (ESC -> Settings -> All The Consoles).

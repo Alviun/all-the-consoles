@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: modMakerUI.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 //
 // The Mod Maker window, opened from the main menu beside Mods. A list of the
@@ -134,6 +134,7 @@
         window.addEventListener("dragover", eat, true);
         window.addEventListener("drop", onDrop, true);
         window.addEventListener("resize", fit, false);
+        M().noteUse("open");
         // Nothing made yet: straight to the first choice.
         if (M().list().length) showList(); else newMod();
     }
@@ -164,6 +165,9 @@
         window.removeEventListener("resize", fit, false);
         [S.win, S.back].forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); });
         S = null;
+        // The statistics report goes out from the menu too: a player can make a
+        // mod without playing.
+        try { M().noteUse(""); ACM.playStats.soon(); } catch (e) {}
     }
     // Keys typed here stay out of the game's own handlers; ESC closes the
     // question, else the window.
@@ -496,6 +500,7 @@
             var d = add(el("acMmExample"), add(el("acMmGrow"), el("acMmExampleName", L(x[0].title)), el("acMmExampleText acMmMuted", L(x[0].text))));
             d.onclick = function () {
                 click();
+                M().noteUse("ex" + i);
                 var list = M().example(i, L);
                 list.forEach(function (e) { p.events.push(e); });
                 touch(); select("event", list[0]);
@@ -870,6 +875,7 @@
             try { if (GameManager.company) text += (/[。！？]$/.test(text) ? "" : " ") + L("Progress since your last save is lost."); } catch (e2) {}
             ask(text, steam ? L("Restart now") : L("Close the game"), function () {
                 M().turnOn(S.p);
+                M().noteUse("tries");
                 close();
                 try { ACM.modCompat.restartForMods(); } catch (e) {}
             }, L("Not now"));

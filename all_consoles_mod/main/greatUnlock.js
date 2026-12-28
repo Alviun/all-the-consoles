@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: greatUnlock.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 //
 // The Great Unlock: an event chain for 2026 and the years after, the size of

@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: mainMenuBadge.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // PURPOSE:
 //   Puts an "All the Consoles is active" badge on the GDT main-menu screen, and makes
@@ -36,7 +36,7 @@
         document.head.appendChild(link);
     })();
 
-    var MOD_VERSION = "8.0.0";  // bump on a version change
+    var MOD_VERSION = "8.0.1";  // bump on a version change
     // The version of the copy that is running, for the statistics and the
     // multiplayer version check (multiplayer.js modVersion). validate.ps1
     // checks that it matches package.json.

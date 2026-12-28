@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: rivalTitles.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // Words for the AI studios' game titles, one set per topic (the game's 66 and this mod's
 // 12), so a title can say what the game is about. rivals.js genTitle uses a set for about

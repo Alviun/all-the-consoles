@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: releaseDescriptions.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // Custom platform release notification descriptions.
 // These replace the vanilla "Today the new game platform X has been released." text.

@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: killerApps.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // Killer apps on small platforms. An exclusive with a good review average on
 // a platform under 6 percent of the market makes the platform itself grow:

@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: helpGuide.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // PURPOSE:
 //   In-game "Mod Guide" panel. A two-pane window with a searchable category/topic

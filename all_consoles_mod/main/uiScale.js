@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: uiScale.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // PURPOSE:
 //   High-resolution UI scaling for the DOM dialog layer. Vanilla scales the

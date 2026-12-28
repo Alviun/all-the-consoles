@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: playStats.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // PURPOSE:
 //   Play statistics without names from singleplayer games, sent to the
@@ -27,7 +27,8 @@
 //   counts of the mod features used (ports, remakes, own consoles, R&D,
 //   rival actions and more). Per install: the mod version, the game
 //   language, window and monitor size, UI scale, this mod's settings,
-//   whether TAG runs and the other active mods' ids. Uncaught error
+//   whether TAG runs, the other active mods' ids and how the Mod Maker was
+//   used (counts and kinds, never names, texts or pictures). Uncaught error
 //   messages and the game's own error alerts, with file names and line
 //   numbers (folders stripped, so no Windows user name). Never game titles,
 //   studio or player names, Steam names or anything else that identifies a
@@ -42,6 +43,8 @@
 
     var K_ON = "share-stats", K_ASKED = "share-stats-asked", K_SHOWN = "share-stats-shown", K_ID = "stats-install", K_QUEUE = "acStatsQueue";
     var K_PAUSE = "stats-pause-until";
+    // The Mod Maker use the last report carried (modMaker.js usedAt).
+    var K_MAKER = "stats-maker-at";
     // Install numbers whose data the relay still has to delete (the player
     // turned the statistics off; sendForget).
     var K_FORGET = "stats-forget";
@@ -298,6 +301,22 @@
             out[SETTING_KEYS[i]] = v === undefined ? null : v;
         }
         return out;
+    }
+    // What was made in the Mod Maker, as numbers (modMaker.js usage()). Read
+    // from the made mods' files, so only again when it was used since.
+    var makerSeen = { at: -1, use: null };
+    function makerOf() {
+        try {
+            var M = window.ACM && ACM.modMaker;
+            if (!M || !M.usage) return null;
+            var at = M.usedAt();
+            if (makerSeen.at !== at) makerSeen = { at: at, use: M.usage() };
+            return makerSeen.use;
+        } catch (e) { return null; }
+    }
+    // Used since the last report: worth a report of its own, also from the menu.
+    function makerNew() {
+        try { return ACM.modMaker.usedAt() > (+settings()[K_MAKER] || 0); } catch (e) { return false; }
     }
     // Window size in CSS pixels (NW 0.8 is not DPI aware, so a 4K screen at
     // 200 % reports 1920x1080), the monitor and the dialog scale in use.
@@ -742,12 +761,13 @@
         var bank = (queue.bank || []).slice(0, SEND_MAX_BANK);
         var dec = (queue.dec || []).slice(0, SEND_MAX_DEC);
         var wal = (queue.wal || []).slice(0, SEND_MAX_WAL);
-        if (!games.length && !errors.length && !prog && !bank.length && !dec.length && !wal.length) return;
+        var made = makerNew(), madeAt = made ? ACM.modMaker.usedAt() : 0;
+        if (!games.length && !errors.length && !prog && !bank.length && !dec.length && !wal.length && !made) return;
         var am = activeMods();
         var body = {
             v: PROTO, install: installId(), save: target || null,
             mod: modVersion(), lang: language(), tag: typeof tagMod !== "undefined", mods: am.ids, modx: am.detail,
-            set: settingsOf(), screen: screenOf(),
+            set: settingsOf(), screen: screenOf(), mm: makerOf(),
             cfg: own ? (single ? cfgOf(co) : null) : (queue.cfg && queue.cfg[target]) || {}, prog: own ? prog : {}, use: own && single ? usageOf(co) : null,
             games: games, errors: errors, bank: bank, dec: dec, wal: wal
         };
@@ -767,6 +787,7 @@
                 return;
             }
             if (status === 200) {
+                if (madeAt) { settings()[K_MAKER] = madeAt; saveSettings(); }
                 queue.games = queue.games.filter(function (e) { return games.indexOf(e) < 0; });
                 if (queue.cfg) {
                     var left = {};
@@ -982,6 +1003,7 @@
             "For each game also its design options, its engine (your own, licensed or none) and how mature the engine was.",
             "Your game settings, how far the save has come (year, fans, cash at the start of each year, office, staff, minutes played, bank loans and bankruptcy), the choices you make in events and which mod features you use, such as ports, remakes, own consoles and rival actions.",
             "Game language, screen size, mod version, your settings for this mod, whether TAG is installed and which other mods are active.",
+            "How you use the Mod Maker: how many consoles, topics and events you have made, which effects and conditions they have, and whether you tried or uploaded them. What you write and your pictures are never sent.",
             "Error messages with file name and line number. Folder names are removed.",
             "In a multiplayer room, the same for your studio: its progress and the games it releases.",
             "Never sent: game titles, studio or player names and Steam names. Your IP address is not saved with the statistics.",
@@ -1050,10 +1072,12 @@
         noteMenuChoice: noteMenuChoice,
         walletEvents: function () { return (queue.wal || []).slice(); },
         noteWallet: function (y) { noteWallet(company(), y); },
+        // Something was made or uploaded in the Mod Maker.
+        soon: function () { if (enabled()) scheduleFlush(15000); },
         // What one report would carry for the current save (no sending).
         preview: function () {
             var co = company();
-            return { use: co ? usageOf(co) : null, set: settingsOf(), screen: screenOf(), mods: activeMods().detail, game: co && co.gameLog && co.gameLog.length ? gameRow(co, co.gameLog[co.gameLog.length - 1]) : null };
+            return { use: co ? usageOf(co) : null, set: settingsOf(), screen: screenOf(), maker: makerOf(), mods: activeMods().detail, game: co && co.gameLog && co.gameLog.length ? gameRow(co, co.gameLog[co.gameLog.length - 1]) : null };
         },
         post: post
     };

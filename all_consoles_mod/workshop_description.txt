@@ -4,13 +4,14 @@
 [b]To play:[/b] subscribe, turn the mod on under Mods and restart the game. Your old saves work too.
 
 [img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_new.png[/img]
-[b]New in 8.0.0[/b]
+[b]New in 8.0[/b]
 [list]
 [*][b]Mod Maker:[/b] make your own consoles, topics and events inside the game, without code.
 [*][b]Russian[/b] is now complete, just like Spanish and Brazilian Portuguese.
 [*][b]FM Towns[/b] joins the list, the first home computer with a CD-ROM drive as standard.
 [*][b]A longer memory shortage:[/b] it now lasts to the end of 2028, as the real one looks set to do.
 [*][b]A cleaner look:[/b] the mod's windows now match the game's own, or TAG's if you use it.
+[*][b]8.0.1:[/b] mods you have put on the Workshop can now be updated from inside the game.
 [/list]
 
 [img]https://raw.githubusercontent.com/Alviun/all-the-consoles/main/images/title_mod_maker.png[/img]

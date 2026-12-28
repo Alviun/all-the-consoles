@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: vacation.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // PURPOSE: Adds "Send All on Vacation" context menu and minimalist native desk timers.
 

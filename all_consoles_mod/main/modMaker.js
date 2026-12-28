@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: modMaker.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 //
 // Mod Maker, the part without a window (modMakerUI.js draws it): players make
@@ -1262,6 +1262,51 @@
             fillFileField("#ugcModImageUpd", cover);
         }, 300);
     }
+    // ── What the statistics say ─────────────────────────────────────────────
+    // playStats.js sends these for a player who shares statistics: how often
+    // the Mod Maker was used, and how many of each kind of thing were made
+    // with it. Numbers only, never a name, a text, a picture or an item.
+    var USE = "modmaker-use";
+    function useStore() { try { return GDT.getDataStore("allconsoles2026").settings; } catch (e) { return null; } }
+    // what: open, tries, uploads, updates or ex0 ... (a ready-made event taken);
+    // "" only says that something was made or changed.
+    function noteUse(what) {
+        var s = useStore();
+        if (!s) return;
+        var u = s[USE] && typeof s[USE] === "object" ? s[USE] : (s[USE] = {});
+        if (what) u[what] = (u[what] || 0) + 1;
+        u.t = Date.now();
+        try { DataStore.saveSettings(); } catch (e) {}
+    }
+    // When it was last used, so that a report goes out for it (0 = never).
+    function usedAt() { var s = useStore(); return (s && s[USE] && s[USE].t) || 0; }
+    function usage() {
+        var s = useStore(), u = (s && s[USE]) || {}, o = { open: u.open || 0, tries: u.tries || 0, uploads: u.uploads || 0, updates: u.updates || 0,
+            mods: 0, shared: 0, on: 0, consoles: 0, topics: 0, events: 0, left: 0, models: 0, pics: 0, leads: 0, wrong: 0, fx: {}, ifs: {}, when: {}, ex: {} };
+        function one(t, k) { t[k] = (t[k] || 0) + 1; }
+        for (var i = 0; i < EXAMPLES.length; i++) if (u["ex" + i]) o.ex["e" + i] = u["ex" + i];
+        list().forEach(function (x) {
+            var p = x.project;
+            if (!p) return;
+            o.mods++;
+            if (p.ws) o.shared++;
+            if (isOn(p)) o.on++;
+            o.consoles += p.consoles.length; o.topics += p.topics.length; o.events += p.events.length;
+            o.left += finished(p).left;
+            o.pics += pictured(p).filter(function (q) { return q.img; }).length;
+            p.consoles.forEach(function (c) { if (c.model) o.models++; });
+            p.events.forEach(function (e) {
+                one(o.when, e.when);
+                e.ifs.forEach(function (q) { one(o.ifs, q.k); });
+                var out = outcomes(e);
+                if (out.some(function (q) { return q.next; })) o.leads++;
+                if (e.answers.some(function (a) { return a.bad; })) o.wrong++;
+                out.forEach(function (q) { q.fx.forEach(function (f) { one(o.fx, f.k); }); });
+            });
+        });
+        return o;
+    }
+
     // Remembers which Workshop item a made mod became.
     function noteUpload(folder, id) {
         try {
@@ -1270,6 +1315,7 @@
             if (n < 0) n += 4294967296;
             p.ws = String(n);
             writeFile(projectFile(dir), JSON.stringify(p, null, 1));
+            noteUse("uploads");
         } catch (e) {}
     }
     // The item is gone from the Workshop: the next upload makes a new one.
@@ -1289,10 +1335,44 @@
         };
         w._acMm = true;
         Greenworks.createArchiveAndPublish = w;
+        // A made mod's update, for the statistics.
+        var update = Greenworks.createArchiveAndPublishUpdate;
+        if (typeof update !== "function") return;
+        Greenworks.createArchiveAndPublishUpdate = function (a, status, ok) {
+            var made = !!(a && a.folder && readProject(nodePath().resolve(String(a.folder))));
+            return update.call(this, a, status, function () {
+                if (made) noteUse("updates");
+                if (ok) return ok.apply(this, arguments);
+            });
+        };
+    }
+
+    // The game's Steam library returns an item's number as a signed 32-bit
+    // integer and reads the number it is given as text. An item above 2^31,
+    // as every new one is, then comes back as "-429644012", which is no item:
+    // the update changes nothing and still ends with "Update done", and the
+    // item's page does not open. The number is written out before each call.
+    function itemId(v) { var n = Number(v); return n < 0 && n >= -2147483648 ? String(n + 4294967296) : v; }
+    function wrapItemIds() {
+        if (typeof Greenworks === "undefined" || !Greenworks) return;
+        ["createArchiveAndPublishUpdate", "showOverlay", "unsubscribe"].forEach(function (name) {
+            var orig = Greenworks[name];
+            if (typeof orig !== "function" || orig._acItemId) return;
+            var w = function (a) {
+                var args = Array.prototype.slice.call(arguments);
+                if (args.length) {
+                    if (a && typeof a === "object") { args[0] = $.extend({}, a, { pid: itemId(a.pid) }); }
+                    else args[0] = itemId(a);
+                }
+                return orig.apply(this, args);
+            };
+            w._acItemId = true;
+            Greenworks[name] = w;
+        });
     }
 
     if (typeof GDT !== "undefined" && GDT.on && GDT.eventKeys) {
-        GDT.on(GDT.eventKeys.mod.allLoaded, function () { wrapPublish(); try { list().forEach(function (x) { if (x.project) tidy(x.project); }); } catch (e) {} });
+        GDT.on(GDT.eventKeys.mod.allLoaded, function () { wrapPublish(); wrapItemIds(); try { list().forEach(function (x) { if (x.project) tidy(x.project); }); } catch (e) {} });
     }
 
     ACM.modMaker = {
@@ -1302,7 +1382,7 @@
         readNumber: readNumber, topicVerdict: topicVerdict, gameTopics: gameTopics, gameConsoles: gameConsoles, pictured: pictured, leadersOf: leadersOf, unlink: unlink, byId: byId,
         list: list, readProject: readProject, save: save, copy: copy, remove: remove, finished: finished, modsDir: modsDir,
         importPicture: importPicture, pictureUrl: pictureUrl, drawCover: drawCover,
-        isOn: isOn, turnOn: turnOn, canUpload: canUpload, openUpload: openUpload, noteUpload: noteUpload, forgetUpload: forgetUpload, wrapPublish: wrapPublish,
+        isOn: isOn, turnOn: turnOn, canUpload: canUpload, openUpload: openUpload, noteUpload: noteUpload, forgetUpload: forgetUpload, wrapPublish: wrapPublish, wrapItemIds: wrapItemIds, itemId: itemId, noteUse: noteUse, usedAt: usedAt, usage: usage,
         count: function () { return made; }
     };
 })();

@@ -1,6 +1,6 @@
 // ******************************************************************************************
 // FILE: errorRecovery.js
-// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.0
+// MOD: All the Consoles – Definitive Edition | ID: allconsoles937_UME | Ver: 8.0.1
 // ******************************************************************************************
 // Recovers GDT from the "small error pauses the game and it cannot be played again" state.
 // Root cause: an exception between GameManager.pause() and the matching resume() leaves
